@@ -16,6 +16,10 @@ export default function Footer() {
       href: "/services/google-ads-agency-for-small-business",
     },
     {
+      name: "Bing Advertising Experts for Small Business",
+      href: "/services/bing-advertising-experts-for-small-business",
+    },
+    {
       name: "SEO for Small Business",
       href: "/services/seo-for-small-business",
     },
