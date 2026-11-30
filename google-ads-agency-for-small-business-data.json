@@ -35,9 +35,7 @@
             "name": "Sam",
             "company": "SBH Outdoor Cleaning",
             "snippet": "",
-            "platform": [
-              "Bark"
-            ],
+            "platform": ["Bark"],
             "component": "testimonial",
             "testimonial": "Just finished our first full month with BunkerDigital and the only thing we can say is wow 20 jobs in April and at a very good price."
           }
@@ -1544,7 +1542,7 @@
                     "focus": "",
                     "title": "HGM Logo Design",
                     "source": "",
-                    "filename": "https://a.storyblok.com/f/288302830974942/239x89/78c10bd07c/hgm-logo.png",
+                    "filename": "https://a.storyblok.com/f/288302830974942/239x89/78c10bd07c/hgm-logo.svg",
                     "copyright": "",
                     "fieldtype": "asset",
                     "meta_data": {
@@ -1660,7 +1658,7 @@
                         "attrs": {
                           "id": 111340188830772,
                           "alt": "HGM logo design",
-                          "src": "https://a.storyblok.com/f/288302830974942/239x89/0defab638b/hgm-logo.png",
+                          "src": "https://a.storyblok.com/f/288302830974942/239x89/0defab638b/hgm-logo.svg",
                           "title": "HGM logo design",
                           "source": "",
                           "copyright": "",
