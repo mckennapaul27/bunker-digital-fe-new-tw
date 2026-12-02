@@ -12,6 +12,26 @@ interface LegalPageProps {
   params: Promise<{ slug: string }>;
 }
 
+/** Used when Storyblok meta_data has no description. 120–158 characters. */
+const LEGAL_PAGE_DESCRIPTIONS: Record<string, string> = {
+  "privacy-policy":
+    "How Bunker Digital Limited collects, uses and protects personal data from clients and website visitors, and the rights you have over it.",
+};
+
+function resolveLegalDescription(
+  slug: string,
+  title: string,
+  cmsDescription?: string,
+): string {
+  const fromCms = cmsDescription?.trim();
+  if (fromCms) return fromCms;
+
+  return (
+    LEGAL_PAGE_DESCRIPTIONS[slug] ??
+    `${title} for Bunker Digital Limited. This page sets out how it applies to our clients and visitors to this website.`
+  );
+}
+
 // Helper function to extract meta data from legal page
 function getMetaData(page: LegalPage): MetaDataComponent | null {
   const metaData = page.content?.blocks?.find(
@@ -53,7 +73,11 @@ export async function generateMetadata({
 
   const metaData = getMetaData(legalPage);
   const title = metaData?.title || legalPage.content?.title || legalPage.name;
-  const description = metaData?.description || "";
+  const description = resolveLegalDescription(
+    slug,
+    title,
+    metaData?.description,
+  );
 
   return {
     title,

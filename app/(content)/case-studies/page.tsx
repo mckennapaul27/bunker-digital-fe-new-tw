@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     follow: true,
   },
   alternates: {
-    canonical: "https://bunkerdigital.co.uk/case-studies",
+    canonical: "https://www.bunkerdigital.co.uk/case-studies",
   },
 };
 
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
 function getCompanyDetails(study: CaseStudy): CompanyDetailsComponent | null {
   const companyDetails = study.content?.body?.find(
     (item): item is CompanyDetailsComponent =>
-      item.component === "company_details"
+      item.component === "company_details",
   );
   return companyDetails || null;
 }
@@ -51,7 +51,7 @@ function getCompanyDetails(study: CaseStudy): CompanyDetailsComponent | null {
 function getServices(study: CaseStudy): string[] {
   const projectDetails = study.content?.body?.find(
     (item): item is ProjectDetailsComponent =>
-      item.component === "project_details"
+      item.component === "project_details",
   );
   return projectDetails?.skills || [];
 }

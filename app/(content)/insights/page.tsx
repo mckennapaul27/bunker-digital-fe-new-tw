@@ -30,14 +30,14 @@ export const metadata: Metadata = {
     follow: true,
   },
   alternates: {
-    canonical: "https://bunkerdigital.co.uk/insights",
+    canonical: "https://www.bunkerdigital.co.uk/insights",
   },
 };
 
 // Helper function to extract meta data from blog post
 function getMetaData(post: BlogPost): MetaDataComponent | null {
   const metaData = post.content?.blocks?.find(
-    (item): item is MetaDataComponent => item.component === "meta_data"
+    (item): item is MetaDataComponent => item.component === "meta_data",
   );
   return metaData || null;
 }
