@@ -1,35 +1,24 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ComponentType } from "react";
 import FAQStatic from "./static";
-import dynamic from "next/dynamic";
-
-interface FAQItem {
-  question: string;
-  answer: string;
-}
-
-interface FAQProps {
-  faqs: FAQItem[];
-  heading?: string;
-  subheading?: string;
-  className?: string;
-  embedded?: boolean;
-}
+import type { FAQProps } from "./layout";
 
 export default function FAQWrapper(props: FAQProps) {
-  const [isClient, setIsClient] = useState(false);
+  const [DynamicFAQ, setDynamicFAQ] = useState<ComponentType<FAQProps> | null>(
+    null
+  );
 
   useEffect(() => {
-    setIsClient(true);
+    let active = true;
+    void import("./dynamic").then((mod) => {
+      if (active) setDynamicFAQ(() => mod.default);
+    });
+    return () => {
+      active = false;
+    };
   }, []);
 
-  const FAQDynamic = dynamic(() => import("./dynamic"), {
-    loading: () => <FAQStatic {...props} />,
-    ssr: false,
-  });
-
-  return (
-    <div>{isClient ? <FAQDynamic {...props} /> : <FAQStatic {...props} />}</div>
-  );
+  const View = DynamicFAQ ?? FAQStatic;
+  return <View {...props} />;
 }
