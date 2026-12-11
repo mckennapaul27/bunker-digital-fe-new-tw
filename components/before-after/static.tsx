@@ -1,4 +1,5 @@
 import Image from "next/image";
+import BeforeAfterCaption from "./caption";
 
 interface ImageProps {
   imageUrl: string;
@@ -36,11 +37,7 @@ export default function BeforeAfterStatic({
           />
         </figure>
       </div>
-      {caption && (
-        <figcaption className="text-sm text-gray-600 mt-3 text-left">
-          {caption}
-        </figcaption>
-      )}
+      <BeforeAfterCaption caption={caption} />
     </div>
   );
 }

@@ -5,7 +5,7 @@ import Link from "next/link";
 export default function NavbarTouchStatic() {
   return (
     <div className="relative z-[100] top-0 left-0 w-full">
-      <nav className="bg-black">
+      <nav className="bg-[#1A1614]">
         <div className="container mx-auto px-6 xl:px-12">
           <div className="flex items-center justify-between py-4">
             {/* Logo Section */}

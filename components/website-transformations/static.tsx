@@ -1,60 +1,173 @@
-import Image from "next/image";
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import type { StoryblokAsset } from "@/lib/storyblok-types";
+import type { ReactNode } from "react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import type { BeforeAfterPairComponent } from "@/lib/storyblok-types";
+import { cn } from "@/lib/utils";
+import {
+  pageCount,
+  projectsFrom,
+  toggleButtonClass,
+  toggleTrackClass,
+  TransformationCard,
+} from "./shared";
 
-interface ImageCarouselProps {
-  images: StoryblokAsset[];
-  alt: string;
-}
+export default function TransformationsStatic({
+  pairs,
+}: {
+  pairs: BeforeAfterPairComponent[];
+}) {
+  const projects = projectsFrom(pairs);
+  const pages = pageCount(projects.length);
+  const pageProjects = projects.slice(0, 2);
 
-export default function ImageCarouselStatic({
-  images,
-  alt,
-}: ImageCarouselProps) {
-  if (images.length === 0) {
-    return null;
-  }
+  if (projects.length === 0) return null;
 
   return (
-    <div className="relative mt-6">
-      <div className="overflow-hidden">
-        <div className="flex">
-          {images.map((image, index) => (
-            <div
-              key={image.id || index}
-              className="flex-[0_0_100%] min-w-0 relative aspect-[280/179] rounded-lg overflow-hidden cursor-pointer "
-            >
-              <Image
-                src={image.filename}
-                alt={image.alt || alt || `Image ${index + 1}`}
-                fill
-                className="object-cover shadow-lg rounded-lg cursor-pointer"
-                sizes="(max-width: 768px) 100vw, 50vw"
-              />
-            </div>
-          ))}
+    <Section
+      pageLabel={`1 / ${pages}`}
+      showPaging={pages > 1}
+      desktop={pageProjects.map((project) => (
+        <TransformationCard
+          key={project.id}
+          project={project}
+          showAfter={false}
+          variant="desktop"
+          toggle={<Toggle showAfter={false} variant="overlay" />}
+        />
+      ))}
+      mobile={projects.map((project) => (
+        <TransformationCard
+          key={project.id}
+          project={project}
+          showAfter={false}
+          variant="mobile"
+          toggle={<Toggle showAfter={false} variant="bar" />}
+        />
+      ))}
+      dots={projects.map((project, index) => (
+        <span
+          key={project.id}
+          className={cn(
+            "h-1.5 rounded-full bg-[#1F1A17]",
+            index === 0 ? "w-6" : "w-1.5 opacity-25"
+          )}
+        />
+      ))}
+    />
+  );
+}
+
+function Section({
+  pageLabel,
+  showPaging,
+  desktop,
+  mobile,
+  dots,
+}: {
+  pageLabel: string;
+  showPaging: boolean;
+  desktop: ReactNode;
+  mobile: ReactNode;
+  dots: ReactNode;
+}) {
+  return (
+    <section className="relative z-50 bg-white py-16 lg:py-20 xl:py-28">
+      <div className="container mx-auto flex flex-col gap-7 px-6 lg:gap-14 xl:px-12">
+        <Header pageLabel={pageLabel} showPaging={showPaging} />
+        <div className="hidden items-stretch gap-8 lg:grid lg:grid-cols-2">{desktop}</div>
+        <div className="lg:hidden">
+          <div className="-mx-6 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-6 px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {mobile}
+          </div>
+          <div className="mt-7 flex items-center justify-center gap-1.5">{dots}</div>
         </div>
       </div>
-      <p className="text-sm text-white italic font-body text-center mt-4">
-        Use the arrows to see the transformation
-      </p>
-      {/* Navigation Buttons */}
-      {images.length > 1 && (
-        <div className="flex justify-center gap-2 mt-4">
-          <button
-            className="p-2 rounded-full bg-[var(--color-primary)] hover:bg-[var(--color-primary)]/80 border border-charcoal/20 transition-colors cursor-pointer"
-            aria-label="Previous slide"
-          >
-            <ChevronLeft className="w-5 h-5 text-white" />
-          </button>
-          <button
-            className="p-2 rounded-full bg-[var(--color-primary)] hover:bg-[var(--color-primary)]/80 border border-charcoal/20 transition-colors cursor-pointer"
-            aria-label="Next slide"
-          >
-            <ChevronRight className="w-5 h-5 text-white" />
-          </button>
+    </section>
+  );
+}
+
+function Header({
+  pageLabel,
+  showPaging,
+}: {
+  pageLabel: string;
+  showPaging: boolean;
+}) {
+  return (
+    <div className="flex items-end justify-between gap-12">
+      <div className="flex max-w-[900px] flex-col gap-3.5 lg:gap-5">
+        <p className="flex items-center gap-2 font-heading text-xs font-semibold tracking-[0.14em] text-[#1A1614] uppercase lg:gap-2.5 lg:text-sm">
+          <span aria-hidden="true" className="size-[7px] rounded-full bg-[#FA7D54] lg:size-2" />
+          Website transformations
+        </p>
+        <h2 className="font-heading text-[1.75rem] leading-[1.2] font-bold tracking-[-0.02em] text-balance text-[#1A1614] lg:text-[3.25rem] lg:leading-[1.12]">
+          See the dramatic improvements we&apos;ve made to our clients&apos; websites
+        </h2>
+      </div>
+      {showPaging ? (
+        <div className="hidden shrink-0 items-center gap-4 lg:flex">
+          <span className="font-heading text-[15px] font-semibold text-[#6B615B]">
+            {pageLabel}
+          </span>
+          <CycleButton label="Previous projects">
+            <ArrowLeft className="size-5" aria-hidden="true" />
+          </CycleButton>
+          <CycleButton label="Next projects" filled>
+            <ArrowRight className="size-5" aria-hidden="true" />
+          </CycleButton>
         </div>
+      ) : null}
+    </div>
+  );
+}
+
+function CycleButton({
+  label,
+  filled = false,
+  children,
+}: {
+  label: string;
+  filled?: boolean;
+  children: ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      className={cn(
+        "grid size-[52px] place-items-center rounded-full transition-colors",
+        filled
+          ? "bg-[#1F1A17] text-[#FFF6F1]"
+          : "border border-[#E3D3C9] text-[#1F1A17]"
       )}
+    >
+      {children}
+    </button>
+  );
+}
+
+function Toggle({
+  showAfter,
+  variant,
+}: {
+  showAfter: boolean;
+  variant: "overlay" | "bar";
+}) {
+  return (
+    <div className={toggleTrackClass(variant)}>
+      <button
+        type="button"
+        aria-pressed={!showAfter}
+        className={toggleButtonClass(!showAfter, "before", variant)}
+      >
+        Before
+      </button>
+      <button
+        type="button"
+        aria-pressed={showAfter}
+        className={toggleButtonClass(showAfter, "after", variant)}
+      >
+        After
+      </button>
     </div>
   );
 }

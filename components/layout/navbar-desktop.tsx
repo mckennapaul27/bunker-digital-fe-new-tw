@@ -8,7 +8,7 @@ export default function NavbarDesktop() {
   return (
     <>
       <NavbarStickyDesktopWrapper />
-      <nav className="block bg-black relative z-50 top-0 left-0 w-full z-50">
+      <nav className="relative top-0 left-0 z-50 block w-full bg-[#1A1614]">
         <div className="container mx-auto px-6 xl:px-12">
           <div className="flex items-center justify-between py-5">
             {/* Logo Section */}
@@ -57,7 +57,7 @@ export default function NavbarDesktop() {
                   What we do
                   <ChevronDown className="w-4 h-4 transition-transform group-hover:rotate-180" />
                 </button>
-                <div className="absolute top-full left-0 mt-2 w-64 bg-black border border-charcoal/80 rounded-lg shadow-lg py-2 z-50 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                <div className="invisible absolute top-full left-0 z-50 mt-2 w-64 rounded-lg border border-charcoal/80 bg-[#1A1614] py-2 opacity-0 shadow-lg transition-all duration-200 group-hover:visible group-hover:opacity-100">
                   {navServices.map((service) => (
                     <Link
                       key={service.href}

@@ -7,17 +7,26 @@ import type {
   MetaDataComponent,
   CTAComponent,
 } from "@/lib/storyblok-types";
+import { caseStudyHeadings } from "@/lib/case-study-document";
+import { insightCategory, insightReadTime } from "@/lib/insight-document";
 import CTA from "@/components/sections/cta";
 import NavbarDesktop from "@/components/layout/navbar-desktop";
 import NavbarTouchWrapper from "@/components/layout/navbar-touch/wrapper";
+import AuthorBox, { AUTHOR, AuthorPhoto } from "@/components/insights/author-box";
+import InsightRail from "@/components/insights/rail";
+import ReadingProgress from "@/components/insights/progress";
+import InsightTakeaways from "@/components/insights/takeaways";
+import ShareLinks from "@/components/insights/share-links";
+import { jetbrains } from "@/components/insights/font";
 import Script from "next/script";
 import Image from "next/image";
+import Link from "next/link";
+import { Calendar, ChevronRight, Clock } from "lucide-react";
 
 interface BlogPostPageProps {
   params: Promise<{ slug: string }>;
 }
 
-// Helper function to extract meta data from blog post
 function getMetaData(post: BlogPost): MetaDataComponent | null {
   const metaData = post.content?.blocks?.find(
     (item): item is MetaDataComponent => item.component === "meta_data",
@@ -25,7 +34,6 @@ function getMetaData(post: BlogPost): MetaDataComponent | null {
   return metaData || null;
 }
 
-// Helper function to extract CTA from blog post
 function getCTA(post: BlogPost): CTAComponent | null {
   const cta = post.content?.blocks?.find(
     (item): item is CTAComponent => item.component === "cta",
@@ -33,7 +41,6 @@ function getCTA(post: BlogPost): CTAComponent | null {
   return cta || null;
 }
 
-// Helper function to format date for JSON-LD
 function formatDateForSchema(dateString?: string): string {
   if (!dateString) return "";
   try {
@@ -44,7 +51,17 @@ function formatDateForSchema(dateString?: string): string {
   }
 }
 
-// Build BlogPosting JSON-LD schema
+function formatDisplayDate(dateString?: string) {
+  if (!dateString) return "";
+  const date = new Date(dateString);
+  if (Number.isNaN(date.getTime())) return "";
+  return date.toLocaleDateString("en-GB", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+}
+
 function buildBlogPostingSchema({
   slug,
   title,
@@ -90,9 +107,7 @@ function buildBlogPostingSchema({
   };
 }
 
-// Generate static params for all blog posts at build time
 export async function generateStaticParams() {
-  // Skip static generation in development
   if (process.env.NODE_ENV === "development") {
     return [];
   }
@@ -108,7 +123,6 @@ export async function generateStaticParams() {
   }));
 }
 
-// Generate metadata for the page
 export async function generateMetadata({
   params,
 }: BlogPostPageProps): Promise<Metadata> {
@@ -125,7 +139,8 @@ export async function generateMetadata({
   const title = metaData?.title || blogPost.content?.title || blogPost.name;
   const description =
     metaData?.description || blogPost.content?.description || "";
-  const ogImage = metaData?.og_image?.filename;
+  const ogImage =
+    metaData?.og_image?.filename || blogPost.content?.bg_image?.filename;
 
   return {
     title,
@@ -172,12 +187,20 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const cta = getCTA(blogPost);
   const title = blogPost.content?.title || blogPost.name;
   const description = blogPost.content?.description || "";
-  const bgImage = blogPost.content?.bg_image?.filename;
-  const ogImage = metaData?.og_image?.filename;
+  const category = insightCategory(blogPost.content?.category);
+  const featuredImage = blogPost.content?.bg_image?.filename;
+  const ogImage = metaData?.og_image?.filename || featuredImage;
   const publishedAt = blogPost.first_published_at || blogPost.published_at;
   const updatedAt = blogPost.published_at || blogPost.first_published_at;
+  const displayDate = formatDisplayDate(publishedAt);
+  const readTime = insightReadTime([
+    blogPost.content?.intro,
+    blogPost.content?.takeaways,
+    blogPost.content?.body,
+  ]);
+  const headings = caseStudyHeadings(blogPost.content?.body);
+  const shareUrl = `https://www.bunkerdigital.co.uk/insights/${slug}`;
 
-  // Build JSON-LD schema
   const jsonLd = buildBlogPostingSchema({
     slug: `/insights/${slug}`,
     title,
@@ -185,11 +208,11 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     featuredImage: ogImage,
     publishedAt: formatDateForSchema(publishedAt),
     updatedAt: formatDateForSchema(updatedAt),
+    tags: category ? [category] : [],
   });
 
   return (
     <>
-      {/* JSON-LD Schema */}
       <Script
         id="blog-posting-schema"
         type="application/ld+json"
@@ -201,116 +224,127 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       <div className="xl:hidden">
         <NavbarTouchWrapper />
       </div>
+      <ReadingProgress headings={headings} />
 
-      {/* Hero Section */}
-      <section
-        className={`relative overflow-hidden py-16 xl:py-24 ${
-          bgImage ? "" : "bg-charcoal"
-        }`}
-      >
-        {bgImage && (
-          <>
-            <Image
-              src={bgImage}
-              alt=""
-              fill
-              className="object-cover"
-              priority
-              sizes="100vw"
-            />
-            <div className="absolute inset-0 bg-black/80" />
-          </>
-        )}
-        <div className="container relative z-10 mx-auto px-6 xl:px-12">
-          <div className="max-w-4xl mx-auto">
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-6 leading-tight">
+      <header className="relative bg-[#FFF6F1]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 overflow-hidden"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/pricing/bunker-mark.svg"
+            alt=""
+            className="absolute -top-20 -right-[120px] hidden w-[520px] opacity-[0.08] lg:block"
+          />
+        </div>
+        <div className="container relative mx-auto px-6 pt-9 xl:px-12 lg:pt-[72px]">
+          <div className="flex max-w-[900px] flex-col gap-4 lg:gap-6">
+            <nav className="flex items-center gap-1.5 text-[13px] text-[#8A7F78] lg:gap-2 lg:text-sm">
+              <Link href="/insights" className="hover:text-[#4A4440]">
+                Insights
+              </Link>
+              {category ? (
+                <>
+                  <ChevronRight className="size-3 lg:size-3.5" aria-hidden="true" />
+                  <span className="text-[#4A4440]">{category}</span>
+                </>
+              ) : null}
+            </nav>
+            <h1 className="font-heading text-[1.875rem] leading-[1.12] font-bold tracking-[-0.02em] text-balance text-[#1A1614] lg:text-[3.5rem] lg:leading-[1.08] lg:tracking-[-0.025em]">
               {title}
             </h1>
-            {description && (
-              <p className="text-white/80 text-lg lg:text-xl mb-6">
+            {description ? (
+              <p className="max-w-[760px] font-body text-base leading-[1.6] text-[#4A4440] lg:text-xl">
                 {description}
               </p>
-            )}
-            <div className="flex items-center gap-4 text-white/70 text-sm">
-              <span>By Paul McKenna</span>
-              {publishedAt && (
-                <>
-                  <span>•</span>
-                  <span>
-                    {new Date(publishedAt).toLocaleDateString("en-GB", {
-                      year: "numeric",
-                      month: "long",
-                      day: "numeric",
-                    })}
-                  </span>
-                </>
-              )}
+            ) : null}
+            <div className="flex items-center gap-3 pb-7 lg:gap-5 lg:pb-12">
+              <AuthorPhoto className="size-9 lg:size-11" />
+              <div className="flex min-w-0 flex-col">
+                <span className="font-heading text-sm font-semibold text-[#1A1614] lg:text-[15px]">
+                  {AUTHOR.name}
+                </span>
+                <span className="font-body text-xs text-[#6B615B] lg:hidden">
+                  {[displayDate, readTime].filter(Boolean).join(" · ")}
+                </span>
+                <span className="hidden font-body text-[13px] text-[#6B615B] lg:inline">
+                  {AUTHOR.role}
+                </span>
+              </div>
+              <span className="hidden h-8 w-px bg-[#EADBD1] lg:block" aria-hidden="true" />
+              {displayDate ? (
+                <span className="hidden items-center gap-2 font-body text-sm text-[#4A4440] lg:flex">
+                  <Calendar className="size-4 text-[#D2552B]" aria-hidden="true" />
+                  {displayDate}
+                </span>
+              ) : null}
+              <span className="hidden items-center gap-2 font-body text-sm text-[#4A4440] lg:flex">
+                <Clock className="size-4 text-[#D2552B]" aria-hidden="true" />
+                {readTime}
+              </span>
             </div>
+          </div>
+        </div>
+        {featuredImage ? (
+          <div className="relative z-10 h-[200px] lg:-mb-40 lg:h-[440px]">
+            <div className="relative h-full lg:container lg:mx-auto lg:px-6 xl:px-12">
+            <div className="relative h-full overflow-hidden lg:rounded-[2px] lg:shadow-[0_40px_80px_-48px_rgba(31,26,23,0.45)]">
+              <Image
+                src={featuredImage}
+                alt={title}
+                fill
+                priority
+                sizes="100vw"
+                className="object-cover"
+                unoptimized={featuredImage.includes("a.storyblok.com")}
+              />
+            </div>
+            </div>
+          </div>
+        ) : null}
+      </header>
+
+      <section
+        className={`relative z-0 bg-white ${jetbrains.variable} ${
+          featuredImage ? "py-8 lg:pt-[232px] lg:pb-28" : "py-10 lg:py-28"
+        }`}
+      >
+        <div className="container mx-auto px-6 xl:px-12">
+          <div className="lg:grid lg:grid-cols-[260px_minmax(0,1fr)] lg:items-start lg:gap-16">
+            <InsightRail headings={headings} shareUrl={shareUrl} shareTitle={title} />
+            <article className="min-w-0 max-w-[720px]">
+              <div className="flex flex-col gap-4 lg:gap-[22px]">
+                {blogPost.content?.intro
+                  ? renderStoryblokRichText({
+                      content: blogPost.content.intro,
+                      variant: "insight-lead",
+                    })
+                  : null}
+                {blogPost.content?.takeaways ? (
+                  <InsightTakeaways content={blogPost.content.takeaways} />
+                ) : null}
+                {blogPost.content?.body
+                  ? renderStoryblokRichText({
+                      content: blogPost.content.body,
+                      variant: "insight",
+                    })
+                  : null}
+              </div>
+              <div className="mt-8 flex flex-col gap-3 lg:hidden">
+                <span className="font-heading text-[13px] font-semibold tracking-[0.12em] text-[#8A7F78] uppercase">
+                  Share this insight
+                </span>
+                <ShareLinks url={shareUrl} title={title} layout="grid" />
+              </div>
+              <AuthorBox />
+            </article>
           </div>
         </div>
       </section>
 
-      {/* Featured Image */}
-      {ogImage && (
-        <section className="relative w-full h-64 md:h-96 lg:h-[500px]">
-          <Image
-            src={ogImage}
-            alt={title}
-            fill
-            className="object-cover"
-            priority
-            sizes="100vw"
-          />
-        </section>
-      )}
-
-      {/* Intro Section */}
-      {blogPost.content?.intro && (
-        <section className="bg-white py-12 xl:py-16">
-          <div className="container mx-auto px-6 xl:px-12">
-            <div className="max-w-4xl mx-auto">
-              {renderStoryblokRichText({
-                content: blogPost.content.intro,
-                className:
-                  "prose-headings:text-[var(--color-charcoal)] prose-p:text-gray-700 prose-strong:text-[var(--color-charcoal)] prose-ul:text-gray-700 prose-lg",
-              })}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* Takeaways Section */}
-      {blogPost.content?.takeaways && (
-        <section className="bg-beige py-12 xl:py-16">
-          <div className="container mx-auto px-6 xl:px-12">
-            <div className="max-w-4xl mx-auto">
-              {renderStoryblokRichText({
-                content: blogPost.content.takeaways,
-                className:
-                  "prose-headings:text-[var(--color-charcoal)] prose-p:text-gray-700 prose-strong:text-[var(--color-charcoal)] prose-ul:text-gray-700 prose-lg",
-              })}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* Body Content Section */}
-      {blogPost.content?.body && (
-        <section className="bg-white py-12 xl:py-16">
-          <div className="container mx-auto px-6 xl:px-12">
-            <div className="max-w-4xl mx-auto">
-              {renderStoryblokRichText({
-                content: blogPost.content.body,
-                className:
-                  "prose-headings:text-[var(--color-charcoal)] prose-p:text-gray-700 prose-strong:text-[var(--color-charcoal)] prose-ul:text-gray-700 prose-lg",
-              })}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* CTA Section */}
       <CTA
+        variant="dark"
         title={cta?.title || "Let's discuss your project"}
         description={
           cta?.description ||
@@ -318,6 +352,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         }
         primaryLinkText={cta?.link_text || "Discuss your project"}
         primaryHref={cta?.href || "/discuss-project"}
+        secondaryLinkText={cta?.secondary_link_text}
+        secondaryHref={cta?.secondary_href}
+        highlight={cta?.highlight}
       />
     </>
   );

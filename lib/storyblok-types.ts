@@ -65,6 +65,10 @@ export interface CTAComponent extends StoryblokComponent {
   description?: string;
   link_text?: string;
   href?: string;
+  secondary_link_text?: string;
+  secondary_href?: string;
+  variant?: "" | "big-type" | "dark" | "orange-split";
+  highlight?: string;
 }
 
 export interface CaseStudyContent {
@@ -83,6 +87,9 @@ export interface CaseStudy {
   name: string;
   slug: string;
   uuid: string;
+  created_at?: string;
+  published_at?: string | null;
+  first_published_at?: string | null;
   content: CaseStudyContent;
   [key: string]: unknown;
 }
@@ -206,6 +213,7 @@ export interface FeatureGridComponent extends StoryblokComponent {
   overline?: string;
   heading?: string;
   subheading?: string;
+  bg_color?: string;
   columns?: FeatureItemComponent[];
 }
 
@@ -240,6 +248,8 @@ export interface ServiceCTAComponent extends StoryblokComponent {
   href?: string;
   secondary_link_text?: string;
   secondary_href?: string;
+  variant?: "" | "big-type" | "dark" | "orange-split";
+  highlight?: string;
 }
 
 export interface FAQItemComponent extends StoryblokComponent {
@@ -305,8 +315,36 @@ export interface ServicesListComponent extends StoryblokComponent {
   component: "services_list";
   overline?: string;
   heading?: string;
+  highlight?: string;
   subheading?: string;
   items?: ServiceListItemComponent[];
+}
+
+export interface AboutStatComponent extends StoryblokComponent {
+  component: "about_stat";
+  value?: string;
+  label?: string;
+}
+
+export interface AboutTagComponent extends StoryblokComponent {
+  component: "about_tag";
+  label?: string;
+}
+
+export interface AboutSectionComponent extends StoryblokComponent {
+  component: "about_section";
+  overline?: string;
+  heading?: string;
+  highlight?: string;
+  body?: any;
+  photo?: StoryblokAsset;
+  name?: string;
+  role?: string;
+  location?: string;
+  stats?: AboutStatComponent[];
+  stack?: AboutTagComponent[];
+  cta_label?: string;
+  cta_href?: string;
 }
 
 export interface TextImageSectionComponent extends StoryblokComponent {
@@ -349,6 +387,7 @@ export interface HowWeHelpComponent extends StoryblokComponent {
   component: "how_we_help";
   eyebrow?: string;
   heading?: string;
+  intro?: string;
   items?: HowWeHelpItemComponent[];
 }
 
@@ -360,6 +399,7 @@ export interface HomeServiceBulletComponent extends StoryblokComponent {
 export interface HomeServiceCardComponent extends StoryblokComponent {
   component: "home_service_card";
   title?: string;
+  tagline?: string;
   icon_code?: string;
   href?: string;
   cta_text?: string;

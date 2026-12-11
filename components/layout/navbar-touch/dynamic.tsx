@@ -27,7 +27,7 @@ export default function NavbarTouchDynamic() {
 
   return (
     <div className="relative z-[100] top-0 left-0 w-full">
-      <nav className="bg-black">
+      <nav className="bg-[#1A1614]">
         <div className="container mx-auto px-6 xl:px-12">
           <div className="flex items-center justify-between py-4">
             {/* Logo Section */}
@@ -64,7 +64,7 @@ export default function NavbarTouchDynamic() {
 
       {/* Slide-in Menu */}
       <div
-        className={`fixed top-0 left-0 h-full w-[80%] sm:w-[80%] lg:w-[60%] bg-black z-[100] transform transition-transform duration-300 ease-in-out ${
+        className={`fixed top-0 left-0 z-[100] h-full w-[80%] transform bg-[#1A1614] transition-transform duration-300 ease-in-out sm:w-[80%] lg:w-[60%] ${
           isOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >

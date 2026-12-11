@@ -1,11 +1,15 @@
 import { getBlogPosts } from "@/lib/storyblok";
 import Link from "next/link";
-import Image from "next/image";
-import { Button } from "@/components/ui/button";
-import { ArrowRight, Calendar } from "lucide-react";
 import type { BlogPost, MetaDataComponent } from "@/lib/storyblok-types";
+import { insightCategory, insightReadTime } from "@/lib/insight-document";
 import NavbarDesktop from "@/components/layout/navbar-desktop";
 import NavbarTouchWrapper from "@/components/layout/navbar-touch/wrapper";
+import CTA from "@/components/sections/cta";
+import InsightGrid from "@/components/insights/index-grid";
+import {
+  InsightFeatured,
+  type InsightCardModel,
+} from "@/components/insights/index-cards";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -34,7 +38,10 @@ export const metadata: Metadata = {
   },
 };
 
-// Helper function to extract meta data from blog post
+interface InsightsPageProps {
+  searchParams: Promise<{ category?: string | string[] }>;
+}
+
 function getMetaData(post: BlogPost): MetaDataComponent | null {
   const metaData = post.content?.blocks?.find(
     (item): item is MetaDataComponent => item.component === "meta_data",
@@ -42,23 +49,65 @@ function getMetaData(post: BlogPost): MetaDataComponent | null {
   return metaData || null;
 }
 
-// Helper function to format date
-function formatDate(dateString?: string): string {
+function formatDate(dateString?: string) {
   if (!dateString) return "";
-  try {
-    const date = new Date(dateString);
-    return date.toLocaleDateString("en-GB", {
-      year: "numeric",
-      month: "long",
-      day: "numeric",
-    });
-  } catch {
-    return "";
-  }
+  const date = new Date(dateString);
+  if (Number.isNaN(date.getTime())) return "";
+  return date.toLocaleDateString("en-GB", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
 }
 
-export default async function InsightsPage() {
-  const blogPosts = await getBlogPosts();
+function toCard(post: BlogPost): InsightCardModel {
+  const meta = getMetaData(post);
+  return {
+    slug: post.slug,
+    title: post.content?.title || post.name,
+    excerpt: post.content?.description || "",
+    category: insightCategory(post.content?.category),
+    date: formatDate(post.first_published_at || post.published_at),
+    readTime: insightReadTime([
+      post.content?.intro,
+      post.content?.takeaways,
+      post.content?.body,
+    ]),
+    image: post.content?.bg_image?.filename || meta?.og_image?.filename,
+  };
+}
+
+function categoryHref(category?: string) {
+  if (!category) return "/insights";
+  return `/insights?category=${encodeURIComponent(category)}`;
+}
+
+export default async function InsightsPage({ searchParams }: InsightsPageProps) {
+  const { category: categoryParam } = await searchParams;
+  const requested = Array.isArray(categoryParam)
+    ? categoryParam[0]
+    : categoryParam;
+  const posts = (await getBlogPosts()).map(toCard);
+  const featured = posts[0];
+  const rest = posts.slice(1);
+  const categories = rest.reduce<string[]>((list, post) => {
+    if (post.category && !list.includes(post.category)) list.push(post.category);
+    return list;
+  }, []);
+  const active =
+    requested && categories.includes(requested) ? requested : undefined;
+  const visible = active
+    ? rest.filter((post) => post.category === active)
+    : rest;
+
+  const chips = [
+    { label: "All", category: undefined as string | undefined, count: rest.length },
+    ...categories.map((category) => ({
+      label: category,
+      category,
+      count: rest.filter((post) => post.category === category).length,
+    })),
+  ];
 
   return (
     <>
@@ -68,104 +117,98 @@ export default async function InsightsPage() {
       <div className="xl:hidden">
         <NavbarTouchWrapper />
       </div>
-      <div className="bg-beige min-h-screen py-16 xl:py-28 relative">
-        {/* Background Pattern */}
+
+      <header className="relative bg-[#FFF6F1]">
         <div
-          className="absolute inset-0 z-0 opacity-100"
-          style={{
-            backgroundImage: "url('/logo-svg-pattern.svg')",
-            backgroundRepeat: "no-repeat",
-            backgroundSize: "cover",
-          }}
-        />
-        <div className="container mx-auto px-6 xl:px-12 relative z-10">
-          {/* Heading Section */}
-          <div className="mb-12">
-            <p className="text-charcoal/90 text-sm mb-2 font-heading font-semibold uppercase tracking-widest">
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 overflow-hidden"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/pricing/bunker-mark.svg"
+            alt=""
+            className="absolute -top-[100px] -right-[140px] hidden w-[600px] opacity-[0.08] lg:block"
+          />
+        </div>
+        <div className="container relative mx-auto px-6 pt-10 pb-7 lg:pt-[88px] lg:pb-14 xl:px-12">
+          <div className="flex max-w-[760px] flex-col gap-3.5 lg:gap-5">
+            <p className="flex items-center gap-2 font-heading text-xs font-semibold tracking-[0.14em] text-[#1A1614] uppercase lg:gap-2.5 lg:text-sm">
+              <span
+                aria-hidden="true"
+                className="size-[7px] rounded-full bg-[#FA7D54] lg:size-2"
+              />
               Insights
             </p>
-            <h1 className="text-3xl lg:text-3xl xl:text-4xl font-bold text-[var(--color-charcoal)] leading-tight max-w-4xl xl:max-w-5xl">
+            <h1 className="font-heading text-[1.875rem] leading-[1.12] font-bold tracking-[-0.02em] text-balance text-[#1A1614] lg:text-[3.5rem] lg:leading-[1.08] lg:tracking-[-0.025em]">
               Latest insights, tips, and strategies to help your business grow
               online.
             </h1>
           </div>
-
-          {/* Blog Posts Grid */}
-          {blogPosts.length === 0 ? (
-            <p className="text-gray-600">No blog posts found.</p>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8 lg:gap-10">
-              {blogPosts.map((post: BlogPost) => {
-                const metaData = getMetaData(post);
-                const title = post.content?.title || post.name;
-                const description = post.content?.description || "";
-                const publishedDate =
-                  post.first_published_at || post.published_at;
-                const ogImage = metaData?.og_image?.filename;
-
-                return (
-                  <Link
-                    key={post.uuid}
-                    href={`/insights/${post.slug}`}
-                    className="group relative block"
-                  >
-                    {/* Card Container */}
-                    <div className="relative h-full rounded-lg overflow-hidden bg-white shadow-md hover:shadow-xl transition-shadow duration-300">
-                      {/* Featured Image */}
-                      {ogImage && (
-                        <div className="relative w-full h-48 overflow-hidden">
-                          <Image
-                            src={ogImage}
-                            alt={title}
-                            fill
-                            className="object-cover group-hover:scale-105 transition-transform duration-300"
-                            sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
-                          />
-                        </div>
-                      )}
-
-                      {/* Content */}
-                      <div className="p-6 lg:p-8 flex flex-col h-full">
-                        {/* Date */}
-                        {publishedDate && (
-                          <div className="flex items-center gap-2 text-sm text-gray-600 mb-3">
-                            <Calendar className="w-4 h-4" />
-                            <span>{formatDate(publishedDate)}</span>
-                          </div>
-                        )}
-
-                        {/* Title */}
-                        <div className="text-xl lg:text-2xl font-bold text-charcoal mb-4 leading-tight font-heading group-hover:text-[var(--color-primary)] transition-colors font-heading">
-                          {title}
-                        </div>
-
-                        {/* Description */}
-                        {description && (
-                          <div className="text-gray-700 text-base mb-6 line-clamp-3 flex-grow">
-                            {description}
-                          </div>
-                        )}
-
-                        {/* CTA Button */}
-                        <div className="mt-auto">
-                          <Button
-                            size="default"
-                            variant="outline"
-                            className="w-full"
-                          >
-                            Read Article
-                            <ArrowRight className="ml-2 w-4 h-4" />
-                          </Button>
-                        </div>
-                      </div>
-                    </div>
-                  </Link>
-                );
-              })}
+        </div>
+        {featured ? (
+          <div className="relative z-10 bg-[linear-gradient(#FFF6F1_50%,#FFFFFF_50%)] px-6 lg:bg-transparent lg:-mb-[120px] lg:px-0">
+            <div className="lg:container lg:mx-auto lg:px-6 xl:px-12">
+              <InsightFeatured card={featured} />
             </div>
+          </div>
+        ) : null}
+      </header>
+
+      <section
+        className={`relative z-0 bg-white ${
+          featured ? "pt-8 lg:pt-[184px] lg:pb-28" : "py-16 lg:py-28"
+        } pb-12`}
+      >
+        <div className="container mx-auto flex flex-col gap-6 px-6 lg:gap-10 xl:px-12">
+          {posts.length === 0 ? (
+            <p className="font-body text-[15px] text-[#6B615B]">
+              No insights yet.
+            </p>
+          ) : (
+            <>
+              <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
+                <h2 className="font-heading text-[1.75rem] font-bold tracking-[-0.02em] text-[#1A1614] lg:text-[2rem]">
+                  All insights
+                </h2>
+                {rest.length > 0 ? (
+                  <div className="-mx-6 flex gap-2 overflow-x-auto px-6 lg:mx-0 lg:flex-wrap lg:justify-end lg:overflow-visible lg:px-0">
+                    {chips.map((chip) => {
+                      const selected = chip.category === active;
+                      return (
+                        <Link
+                          key={chip.label}
+                          href={categoryHref(chip.category)}
+                          className={`inline-flex h-11 shrink-0 items-center gap-2 rounded-[2px] border px-3.5 font-heading text-[13px] font-semibold lg:px-4 lg:text-sm ${
+                            selected
+                              ? "border-[#1F1A17] bg-[#1F1A17] text-[#FFF6F1]"
+                              : "border-[#EADBD1] bg-white text-[#1A1614]"
+                          }`}
+                        >
+                          {chip.label}
+                          <span className="hidden text-xs opacity-60 lg:inline">
+                            {chip.count}
+                          </span>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                ) : null}
+              </div>
+              {visible.length > 0 || active ? (
+                <InsightGrid cards={visible} />
+              ) : null}
+            </>
           )}
         </div>
-      </div>
+      </section>
+
+      <CTA
+        variant="dark"
+        title="Let's discuss your project"
+        description="We'd love to hear about your project and see how we can help you."
+        primaryLinkText="Discuss your project"
+        primaryHref="/discuss-project"
+      />
     </>
   );
 }

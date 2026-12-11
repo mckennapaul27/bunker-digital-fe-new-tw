@@ -1,36 +1,31 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useState, useEffect } from "react";
-import ImageCarouselStatic from "./static";
-import { StoryblokAsset } from "@/lib/storyblok-types";
+import { useEffect, useState } from "react";
+import type { BeforeAfterPairComponent } from "@/lib/storyblok-types";
+import TransformationsStatic from "./static";
 
-interface ImageCarouselWrapperProps {
-  images: StoryblokAsset[];
-  alt: string;
+interface TransformationsWrapperProps {
+  pairs: BeforeAfterPairComponent[];
 }
 
-export default function ImageCarouselWrapper({
-  images,
-  alt,
-}: ImageCarouselWrapperProps) {
-  const [isClient, setIsClient] = useState(false);
+export default function TransformationsWrapper({
+  pairs,
+}: TransformationsWrapperProps) {
+  const [isMounted, setIsMounted] = useState(false);
+
   useEffect(() => {
-    setIsClient(true);
+    setIsMounted(true);
   }, []);
 
-  const ImageCarouselDynamicDynamic = dynamic(() => import("./dynamic"), {
-    loading: () => <ImageCarouselStatic images={images} alt={alt} />,
+  const TransformationsDynamic = dynamic(() => import("./dynamic"), {
+    loading: () => <TransformationsStatic pairs={pairs} />,
     ssr: false,
   });
 
-  return (
-    <div>
-      {isClient ? (
-        <ImageCarouselDynamicDynamic images={images} alt={alt} />
-      ) : (
-        <ImageCarouselStatic images={images} alt={alt} />
-      )}
-    </div>
-  );
+  if (!isMounted) {
+    return <TransformationsStatic pairs={pairs} />;
+  }
+
+  return <TransformationsDynamic pairs={pairs} />;
 }

@@ -53,15 +53,26 @@ async function storyblokVersionParams(): Promise<{
   return isPreview ? { version, cv: Date.now() } : { version };
 }
 
+function newestFirst(studies: CaseStudy[]): CaseStudy[] {
+  const time = (study: CaseStudy) =>
+    Date.parse(
+      study.first_published_at || study.published_at || study.created_at || "",
+    ) || 0;
+
+  return [...studies].sort((a, b) => time(b) - time(a));
+}
+
 // Fetch all case studies
 export async function getCaseStudies(): Promise<CaseStudy[]> {
   try {
     const { data } = await storyblokClient.get("cdn/stories", {
       starts_with: "case-studies/",
+      per_page: 100,
+      sort_by: "first_published_at:desc",
       ...(await storyblokVersionParams()),
     });
 
-    return (data.stories || []) as CaseStudy[];
+    return newestFirst((data.stories || []) as CaseStudy[]);
   } catch (error) {
     console.error("Error fetching case studies:", error);
     return [];
@@ -75,10 +86,12 @@ export async function getFeaturedCaseStudies(): Promise<CaseStudy[]> {
     // (Storyblok filter_query can be unreliable with nested content fields)
     const { data } = await storyblokClient.get("cdn/stories", {
       starts_with: "case-studies/",
+      per_page: 100,
+      sort_by: "first_published_at:desc",
       ...(await storyblokVersionParams()),
     });
 
-    const allCaseStudies = (data.stories || []) as CaseStudy[];
+    const allCaseStudies = newestFirst((data.stories || []) as CaseStudy[]);
 
     // Filter for featured case studies
     const featured = allCaseStudies.filter(

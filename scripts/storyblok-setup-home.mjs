@@ -87,7 +87,8 @@ const components = [
     schema: {
       eyebrow: text(0),
       heading: textarea(1),
-      items: bloks(2, ["how_we_help_item"]),
+      intro: textarea(2),
+      items: bloks(3, ["how_we_help_item"]),
     },
   },
   {
@@ -106,10 +107,11 @@ const components = [
     is_nestable: true,
     schema: {
       title: text(0),
-      icon_code: text(1),
-      href: text(2),
-      cta_text: text(3),
-      bullets: bloks(4, ["home_service_bullet"]),
+      tagline: text(1),
+      icon_code: text(2),
+      href: text(3),
+      cta_text: text(4),
+      bullets: bloks(5, ["home_service_bullet"]),
     },
   },
   {
@@ -313,26 +315,28 @@ function homeContent(heroAsset, ogAsset) {
       blok("how_we_help", {
         eyebrow: "How we can help",
         heading:
-          "Our approach is simple: design, ads, and SEO that work together to generate real enquiries and growth. Clear goals, transparent results, and lasting impact.",
+          "Design, ads and SEO that work together to generate real enquiries",
+        intro:
+          "Clear goals, transparent results and lasting impact. Our approach is simple.",
         items: [
           blok("how_we_help_item", {
             title: "Custom websites",
-            description: "Built for enquiries, not just decoration",
+            description: "Built for enquiries, not just decoration.",
             href: "/services/affordable-web-design-for-small-business",
           }),
           blok("how_we_help_item", {
-            title: "Website Maintenance",
-            description: "Fast hosting + support local businesses trust",
+            title: "Website maintenance",
+            description: "Fast hosting and support local businesses trust.",
             href: "/services/website-management-and-maintenance/",
           }),
           blok("how_we_help_item", {
-            title: "Paid Ads",
-            description: "Ads campaigns built for local services",
+            title: "Paid ads",
+            description: "Ad campaigns built for local services.",
             href: "/services/google-ads-agency-for-small-business",
           }),
           blok("how_we_help_item", {
-            title: "Local Growth Tools",
-            description: "SEO, automations, performance insights",
+            title: "Local growth tools",
+            description: "SEO, automations and performance insights.",
             href: "/services/seo-for-small-business",
           }),
         ],

@@ -32,6 +32,8 @@ export default function ServiceCTA({ data }: ServiceCTAProps) {
       primaryHref={data.href || "/contact"}
       secondaryLinkText={data.secondary_link_text}
       secondaryHref={data.secondary_href}
+      variant={data.variant}
+      highlight={data.highlight}
     />
   );
 }

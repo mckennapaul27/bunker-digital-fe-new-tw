@@ -12,6 +12,7 @@ import type {
   TextImageSectionComponent,
   TestimonialContainerComponent,
   ProseSectionComponent,
+  AboutSectionComponent,
 } from "@/lib/storyblok-types";
 import HeroService from "./hero-service";
 import FeatureGrid from "./feature-grid";
@@ -27,6 +28,7 @@ import WebsiteTransformations from "../website-transformations/website-transform
 import TestimonialContainer from "./testimonial-container";
 import TextImageSectionAlt from "./text-image-section-alt";
 import ProseSection from "./prose-section";
+import AboutSection from "../about/about-section";
 
 interface SectionRendererProps {
   sections: StoryblokComponent[];
@@ -117,6 +119,13 @@ export default function SectionRenderer({
               <TextImageSectionAlt
                 key={section._uid}
                 data={section as TextImageSectionComponent}
+              />
+            );
+          case "about_section":
+            return (
+              <AboutSection
+                key={section._uid}
+                data={section as AboutSectionComponent}
               />
             );
           case "before_after_container":

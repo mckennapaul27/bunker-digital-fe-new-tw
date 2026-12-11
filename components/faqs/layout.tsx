@@ -51,12 +51,14 @@ export default function FaqView({
           className={cn(
             "flex flex-col gap-y-5",
             !embedded &&
-              "lg:grid lg:grid-cols-[minmax(0,400px)_minmax(0,1fr)] lg:items-start lg:gap-x-12 lg:gap-y-0 xl:gap-x-24"
+              "lg:grid lg:grid-cols-[minmax(0,400px)_minmax(0,1fr)] lg:items-start lg:gap-x-12 lg:gap-y-0 xl:gap-x-24",
           )}
         >
           <div
             className={
-              embedded ? "contents" : "contents lg:flex lg:min-w-0 lg:flex-col lg:gap-6"
+              embedded
+                ? "contents"
+                : "contents lg:flex lg:min-w-0 lg:flex-col lg:gap-6"
             }
           >
             <div className="flex flex-col gap-5 lg:gap-6">
@@ -84,7 +86,7 @@ export default function FaqView({
             <div
               className={cn(
                 "order-3 mt-2",
-                !embedded && "lg:order-none lg:mt-4"
+                !embedded && "lg:order-none lg:mt-4",
               )}
             >
               <ContactCard href={ctaHref} />
@@ -95,7 +97,7 @@ export default function FaqView({
             <div
               className={cn(
                 "order-2 min-w-0 border-t border-[#EADBD1]",
-                !embedded && "lg:order-none"
+                !embedded && "lg:order-none",
               )}
             >
               {faqs.map((faq, index) => (
@@ -133,7 +135,7 @@ function ContactCard({ href }: { href: string }) {
           Still have a question?
         </p>
         <p className="hidden font-body text-[15px] leading-[1.55] text-[#C9BEB7] lg:block">
-          Speak to Paul directly. No call centres, no account handlers.
+          Speak to us directly. No call centres, no account handlers.
         </p>
         <Link
           href={href}
@@ -177,7 +179,7 @@ function FaqRow({
           className={cn(
             "grid w-full cursor-pointer grid-cols-[minmax(0,1fr)_44px] items-center gap-3.5 py-[18px] text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FA7D54]",
             numbered &&
-              "lg:grid-cols-[48px_minmax(0,1fr)_44px] lg:gap-5 lg:py-7"
+              "lg:grid-cols-[48px_minmax(0,1fr)_44px] lg:gap-5 lg:py-7",
           )}
         >
           {numbered ? (
@@ -185,7 +187,7 @@ function FaqRow({
               aria-hidden="true"
               className={cn(
                 "hidden font-heading text-sm font-semibold transition-colors duration-300 lg:block",
-                open ? "text-[#D2552B]" : "text-[#A0958E]"
+                open ? "text-[#D2552B]" : "text-[#A0958E]",
               )}
             >
               {number}
@@ -194,7 +196,7 @@ function FaqRow({
           <span
             className={cn(
               "min-w-0 font-heading text-base font-semibold leading-[1.35] text-[#1A1614]",
-              numbered && "lg:text-[21px]"
+              numbered && "lg:text-lg",
             )}
           >
             {faq.question}
@@ -205,13 +207,13 @@ function FaqRow({
               "grid size-11 shrink-0 place-items-center rounded-[2px] border transition-colors duration-300",
               open
                 ? "border-[#FA7D54] bg-[#FA7D54]"
-                : "border-[#EADBD1] bg-white"
+                : "border-[#EADBD1] bg-white",
             )}
           >
             <Plus
               className={cn(
                 "size-4 text-[#1F1A17] transition-transform duration-[350ms] ease-[cubic-bezier(0.2,0.7,0.2,1)] motion-reduce:transition-none lg:size-[18px]",
-                open && "rotate-45"
+                open && "rotate-45",
               )}
               strokeWidth={2}
             />
@@ -225,7 +227,7 @@ function FaqRow({
         aria-hidden={!open}
         className={cn(
           "grid transition-[grid-template-rows] duration-[450ms] ease-[cubic-bezier(0.2,0.7,0.2,1)] motion-reduce:transition-none",
-          open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+          open ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
         )}
       >
         <div className="min-h-0 overflow-hidden">
@@ -233,7 +235,7 @@ function FaqRow({
             className={cn(
               "pb-5 font-body text-[15px] leading-[1.65] whitespace-pre-line text-[#4A4440]",
               numbered &&
-                "lg:pr-16 lg:pb-7 lg:pl-[68px] lg:text-[17px] lg:leading-[1.7]"
+                "lg:pr-16 lg:pb-7 lg:pl-[68px] lg:text-[17px] lg:leading-[1.7]",
             )}
           >
             {faq.answer}

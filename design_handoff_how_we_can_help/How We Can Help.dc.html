@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#E9E2DD;font-family:'Open Sans',sans-serif;color:#1A1614;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:hover{color:#E2643A}
+</style>
+</helmet>
+<section style="padding:80px;display:flex;flex-direction:column;gap:40px">
+  <div style="display:flex;flex-direction:column;gap:8px;font-family:Poppins,sans-serif">
+    <div style="font-size:14px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#8A7F78">Component handoff · Overlapping panel</div>
+    <div style="font-size:32px;font-weight:700">How We Can Help</div>
+    <div style="font-size:16px;font-family:'Open Sans',sans-serif;color:#6B615B">The dark strip at the top of each frame is the bottom of the homepage hero, shown to illustrate the overlap.</div>
+  </div>
+    <div id="how-we-can-help" style="display:flex;flex-direction:column;gap:16px">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-family:Poppins,sans-serif">
+        <span style="background:#1A1614;color:#FFF6F1;font-weight:700;font-size:16px;padding:6px 12px;border-radius:8px;white-space:nowrap;flex:none">How We Can Help</span>
+        <span style="font-size:20px;font-weight:600;white-space:nowrap;flex:none">Desktop 1440 / Mobile 390</span>
+        <span style="font-size:16px;color:#6B615B">A white panel rises over the bottom of the hero, so the hero flows straight into the services. The four columns are split by thin dividers</span>
+      </div>
+      <div style="display:flex;gap:48px;align-items:flex-start">
+        <div style="width:1440px;flex:none;display:flex;flex-direction:column;background:#FFF6F1">
+          <div style="height:180px;background:#1A1614"></div>
+          <div style="padding:0 120px 112px;margin-top:-120px">
+            <div style="position:relative;overflow:hidden;background:#FFFFFF;border-radius:2px;box-shadow:0 40px 80px -40px rgba(31,26,23,.4);padding:56px;display:flex;flex-direction:column;gap:48px">
+              <img src="assets/bunker-mark.svg" alt="" aria-hidden="true" style="position:absolute;right:-60px;top:-60px;width:260px;height:auto;opacity:.06">
+              <div style="position:relative;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:80px;align-items:end">
+                <div style="display:flex;flex-direction:column;gap:18px">
+                  <div style="display:flex;align-items:center;gap:10px;font-family:Poppins,sans-serif;font-size:14px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase"><span style="width:8px;height:8px;border-radius:50%;background:#FA7D54"></span>How we can help</div>
+                  <h2 style="margin:0;font-family:Poppins,sans-serif;font-size:38px;line-height:1.15;font-weight:700;letter-spacing:-0.02em;text-wrap:balance">Design, ads and SEO that work together to generate real enquiries</h2>
+                </div>
+                <p style="margin:0;font-size:17px;line-height:1.6;color:#4A4440">Clear goals, transparent results and lasting impact. Our approach is simple.</p>
+              </div>
+              <div style="position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #F0E2D9">
+                <sc-for list="{{ servicesC }}" as="s" hint-placeholder-count="4">
+                  <a href="{{ s.href }}" style="padding:32px 28px 4px;border-left:{{ s.div }};display:flex;flex-direction:column;gap:10px" style-hover="color:#1A1614">
+                    <span style="width:32px;height:3px;background:#FA7D54"></span>
+                    <h3 style="margin:10px 0 0;font-family:Poppins,sans-serif;font-size:21px;line-height:1.2;font-weight:700">{{ s.title }}</h3>
+                    <p style="margin:0;font-size:15px;line-height:1.55;color:#4A4440">{{ s.tag }}</p>
+                    <span style="margin-top:8px;display:inline-flex;align-items:center;gap:8px;font-family:Poppins,sans-serif;font-size:14px;font-weight:600;color:#E2643A">Learn more<span aria-hidden="true" style="display:inline-block;width:16px;height:16px;background-color:currentColor;-webkit-mask:url(https://api.iconify.design/lucide/arrow-right.svg) center / contain no-repeat;mask:url(https://api.iconify.design/lucide/arrow-right.svg) center / contain no-repeat"></span></span>
+                  </a>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="width:390px;flex:none;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;background:#FFF6F1">
+          <div style="height:110px;background:#1A1614"></div>
+          <div style="padding:0 16px 56px;margin-top:-70px">
+            <div style="background:#FFFFFF;border-radius:2px;box-shadow:0 30px 60px -30px rgba(31,26,23,.4);padding:28px 22px;display:flex;flex-direction:column;gap:18px">
+              <div style="display:flex;align-items:center;gap:8px;font-family:Poppins,sans-serif;font-size:12px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase"><span style="width:7px;height:7px;border-radius:50%;background:#FA7D54"></span>How we can help</div>
+              <h2 style="margin:0;font-family:Poppins,sans-serif;font-size:25px;line-height:1.2;font-weight:700;letter-spacing:-0.02em">Design, ads and SEO that work together to generate real enquiries</h2>
+              <div style="display:flex;flex-direction:column">
+                <sc-for list="{{ services }}" as="s" hint-placeholder-count="4">
+                  <a href="{{ s.href }}" style="display:grid;grid-template-columns:minmax(0,1fr) 20px;gap:12px;align-items:center;padding:16px 0;border-top:1px solid #F0E2D9">
+                    <div style="display:flex;flex-direction:column;gap:3px"><span style="font-family:Poppins,sans-serif;font-size:17px;font-weight:700">{{ s.title }}</span><span style="font-size:14px;color:#4A4440">{{ s.tag }}</span></div>
+                    <span aria-hidden="true" style="display:inline-block;width:18px;height:18px;color:#E2643A;background-color:currentColor;-webkit-mask:url(https://api.iconify.design/lucide/arrow-right.svg) center / contain no-repeat;mask:url(https://api.iconify.design/lucide/arrow-right.svg) center / contain no-repeat"></span>
+                  </a>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const B = 'https://www.bunkerdigital.co.uk/services/';
+const SERVICES = [
+  { title: 'Custom websites', tag: 'Built for enquiries, not just decoration.', href: B + 'affordable-web-design-for-small-business' },
+  { title: 'Website maintenance', tag: 'Fast hosting and support local businesses trust.', href: B + 'website-management-and-maintenance' },
+  { title: 'Paid ads', tag: 'Ad campaigns built for local services.', href: B + 'google-ads' },
+  { title: 'Local growth tools', tag: 'SEO, automations and performance insights.', href: B + 'local-seo' }
+].map((s, i) => ({ ...s, num: String(i + 1).padStart(2, '0') }));
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      services: SERVICES,
+      servicesC: SERVICES.map((s, i) => ({ ...s, div: i ? '1px solid #F0E2D9' : 'none' })),
+      stars: [1, 2, 3, 4, 5],
+      quote: 'I would definitely recommend others to use Bunker Digital and we will certainly be continuing to work with them in the future.'
+    };
+  }
+}
+</script>
+</body>
+</html>

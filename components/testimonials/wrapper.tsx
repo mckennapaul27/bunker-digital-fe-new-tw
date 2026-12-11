@@ -1,34 +1,51 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useState, useEffect } from "react";
-import TestimonialsStatic from "./static";
+import { useEffect, useState } from "react";
 import type { TestimonialComponent } from "@/lib/storyblok-types";
-
-interface TestimonialsCarouselProps {
-  testimonials: TestimonialComponent[];
-}
+import TestimonialsStatic from "./static";
 
 export default function TestimonialsWrapper({
   testimonials,
-}: TestimonialsCarouselProps) {
-  const [isClient, setIsClient] = useState(false);
+  overline,
+  heading,
+}: {
+  testimonials: TestimonialComponent[];
+  overline: string;
+  heading: string;
+}) {
+  const [isMounted, setIsMounted] = useState(false);
+
   useEffect(() => {
-    setIsClient(true);
+    setIsMounted(true);
   }, []);
 
   const TestimonialsDynamic = dynamic(() => import("./dynamic"), {
-    loading: () => <TestimonialsStatic testimonials={testimonials} />,
+    loading: () => (
+      <TestimonialsStatic
+        testimonials={testimonials}
+        overline={overline}
+        heading={heading}
+      />
+    ),
     ssr: false,
   });
 
+  if (!isMounted) {
+    return (
+      <TestimonialsStatic
+        testimonials={testimonials}
+        overline={overline}
+        heading={heading}
+      />
+    );
+  }
+
   return (
-    <div>
-      {isClient ? (
-        <TestimonialsDynamic testimonials={testimonials} />
-      ) : (
-        <TestimonialsStatic testimonials={testimonials} />
-      )}
-    </div>
+    <TestimonialsDynamic
+      testimonials={testimonials}
+      overline={overline}
+      heading={heading}
+    />
   );
 }

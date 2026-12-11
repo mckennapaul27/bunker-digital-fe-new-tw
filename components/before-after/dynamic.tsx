@@ -1,6 +1,7 @@
 "use client";
 
 import { ImgComparisonSlider } from "@img-comparison-slider/react";
+import BeforeAfterCaption from "./caption";
 
 interface ImageProps {
   imageUrl: string;
@@ -62,11 +63,7 @@ export default function BeforeAfterSliderDynamic({
           </svg>
         </ImgComparisonSlider>
       </div>
-      {caption && (
-        <figcaption className="text-sm text-gray-600 mt-3 text-left">
-          {caption}
-        </figcaption>
-      )}
+      <BeforeAfterCaption caption={caption} />
     </div>
   );
 }

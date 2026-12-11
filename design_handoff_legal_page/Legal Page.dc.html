@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#E9E2DD;font-family:'Open Sans',sans-serif;color:#1A1614;-webkit-font-smoothing:antialiased}
+a{color:#1A1614;text-decoration:none}
+a:hover{color:#D2552B}
+</style>
+</helmet>
+<section style="padding:80px;display:flex;flex-direction:column;gap:40px">
+  <div style="display:flex;flex-direction:column;gap:8px;font-family:Poppins,sans-serif">
+    <div style="font-size:14px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#8A7F78">Page template handoff · Desktop 1440 / Mobile 390</div>
+    <div style="font-size:32px;font-weight:700">Legal Page</div>
+    <div style="font-size:16px;font-family:'Open Sans',sans-serif;color:#6B615B">Example: Privacy Policy. The same template serves Terms, Cookies and any other legal page.</div>
+  </div>
+  <div id="legal-page" style="display:flex;gap:64px;align-items:flex-start">
+
+    <div style="width:1440px;flex:none;background:#FFFFFF;display:flex;flex-direction:column">
+      <div style="height:84px;padding:0 120px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #F0E2D9">
+        <img src="assets/bunker-logo-dark.svg" alt="Bunker Digital" style="height:30px;width:auto">
+        <div style="display:flex;align-items:center;gap:32px;font-family:Poppins,sans-serif;font-size:15px;font-weight:500">
+          <a href="https://www.bunkerdigital.co.uk/">Home</a><a href="https://www.bunkerdigital.co.uk/case-studies">Case studies</a><a href="https://www.bunkerdigital.co.uk/work">Recent work</a><a href="https://www.bunkerdigital.co.uk/about">About</a><span>What we do</span>
+          <a href="https://www.bunkerdigital.co.uk/discuss-project" style="height:44px;padding:0 20px;display:flex;align-items:center;border-radius:2px;background:#1F1A17;color:#FFF6F1;font-weight:600">Discuss your project</a>
+        </div>
+      </div>
+
+      <div style="position:relative;background:#FFF6F1;padding:80px 120px 64px;border-bottom:1px solid #F0E2D9">
+        <div aria-hidden="true" style="position:absolute;inset:0;overflow:hidden;pointer-events:none"><img src="assets/bunker-mark.svg" alt="" style="position:absolute;right:-100px;top:-90px;width:460px;height:auto;opacity:.07"></div>
+        <div style="position:relative;display:flex;flex-direction:column;gap:20px;max-width:860px">
+          <div style="display:flex;align-items:center;gap:10px;font-family:Poppins,sans-serif;font-size:14px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase"><span style="width:8px;height:8px;border-radius:50%;background:#FA7D54"></span>Legal</div>
+          <h1 style="margin:0;font-family:Poppins,sans-serif;font-size:56px;line-height:1.08;font-weight:700;letter-spacing:-0.025em">Privacy Policy</h1>
+          <p style="margin:0;font-size:19px;line-height:1.6;color:#4A4440">How Bunker Digital Limited collects, uses and protects personal data from clients and website visitors, and the rights you have over it.</p>
+          <div style="display:flex;gap:10px;margin-top:8px">
+            <span style="display:inline-flex;align-items:center;gap:8px;background:#FFFFFF;border:1px solid #F0E2D9;border-radius:2px;padding:8px 14px;font-size:14px;color:#4A4440"><span aria-hidden="true" style="display:inline-block;width:15px;height:15px;color:#D2552B;background-color:currentColor;-webkit-mask:url(https://api.iconify.design/lucide/calendar.svg) center / contain no-repeat;mask:url(https://api.iconify.design/lucide/calendar.svg) center / contain no-repeat"></span>Last updated 21 November 2025</span>
+            <span style="display:inline-flex;align-items:center;gap:8px;background:#FFFFFF;border:1px solid #F0E2D9;border-radius:2px;padding:8px 14px;font-size:14px;color:#4A4440"><span aria-hidden="true" style="display:inline-block;width:15px;height:15px;color:#D2552B;background-color:currentColor;-webkit-mask:url(https://api.iconify.design/lucide/building-2.svg) center / contain no-repeat;mask:url(https://api.iconify.design/lucide/building-2.svg) center / contain no-repeat"></span>Company number 16762590</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="padding:88px 120px 120px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:96px;align-items:start">
+        <aside style="position:sticky;top:24px;display:flex;flex-direction:column;gap:14px">
+          <span style="font-family:Poppins,sans-serif;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#8A7F78">Contents</span>
+          <div style="display:flex;flex-direction:column;border-left:2px solid #F0E2D9">
+            <sc-for list="{{ toc }}" as="t" hint-placeholder-count="8">
+              <span onClick="{{ t.select }}" style="cursor:pointer;margin-left:-2px;display:grid;grid-template-columns:22px minmax(0,1fr);gap:6px;padding:9px 0 9px 16px;border-left:2px solid {{ t.border }};font-size:14px;line-height:1.4;font-weight:{{ t.weight }};color:{{ t.color }};transition:color .2s" style-hover="color:#1A1614"><span style="font-family:Poppins,sans-serif;font-size:12px;font-weight:600;color:#D2552B;padding-top:1px">{{ t.n }}</span>{{ t.title }}</span>
+            </sc-for>
+          </div>
+          <a href="mailto:info@bunkerdigital.co.uk" style="margin-top:12px;display:flex;align-items:center;gap:10px;padding:16px;background:#FFF6F1;border-radius:2px;font-size:14px;line-height:1.45"><span aria-hidden="true" style="display:inline-block;flex:none;width:18px;height:18px;color:#D2552B;background-color:currentColor;-webkit-mask:url(https://api.iconify.design/lucide/mail.svg) center / contain no-repeat;mask:url(https://api.iconify.design/lucide/mail.svg) center / contain no-repeat"></span>Questions? info@bunkerdigital.co.uk</a>
+        </aside>
+        <article style="display:flex;flex-direction:column;max-width:740px">
+          <sc-for list="{{ sections }}" as="s" hint-placeholder-count="8">
+            <div style="display:flex;flex-direction:column;gap:18px;padding:40px 0;border-top:{{ s.border }}">
+              <div style="display:flex;align-items:baseline;gap:16px">
+                <span style="font-family:Poppins,sans-serif;font-size:15px;font-weight:700;color:#D2552B;min-width:28px">{{ s.n }}</span>
+                <h2 style="margin:0;font-family:Poppins,sans-serif;font-size:28px;line-height:1.25;font-weight:700;letter-spacing:-0.01em">{{ s.title }}</h2>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:16px;padding-left:44px">
+                <sc-for list="{{ s.blocks }}" as="b" hint-placeholder-count="2">
+                  <sc-if value="{{ b.isH3 }}" hint-placeholder-val="{{ false }}"><h3 style="margin:8px 0 0;font-family:Poppins,sans-serif;font-size:18px;font-weight:600;display:flex;gap:10px"><span style="color:#8A7F78;font-weight:500">{{ b.n }}</span>{{ b.text }}</h3></sc-if>
+                  <sc-if value="{{ b.isP }}" hint-placeholder-val="{{ true }}"><p style="margin:0;font-size:17px;line-height:1.75;color:#4A4440;text-wrap:pretty">{{ b.text }}</p></sc-if>
+                  <sc-if value="{{ b.isUl }}" hint-placeholder-val="{{ false }}"><ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px"><sc-for list="{{ b.items }}" as="i" hint-placeholder-count="3"><li style="display:flex;gap:14px;font-size:17px;line-height:1.65;color:#4A4440"><span style="width:6px;height:6px;flex:none;background:#FA7D54;margin-top:11px"></span>{{ i }}</li></sc-for></ul></sc-if>
+                  <sc-if value="{{ b.isContact }}" hint-placeholder-val="{{ false }}">
+                    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
+                      <sc-for list="{{ contacts }}" as="c" hint-placeholder-count="3"><a href="{{ c.href }}" style="display:flex;flex-direction:column;gap:8px;padding:18px;border:1px solid #F0E2D9;border-radius:2px;transition:border-color .25s" style-hover="border-color:#FA7D54;color:#1A1614"><span aria-hidden="true" style="display:inline-block;width:20px;height:20px;color:#D2552B;background-color:currentColor;-webkit-mask:url(https://api.iconify.design/{{ c.icon }}.svg) center / contain no-repeat;mask:url(https://api.iconify.design/{{ c.icon }}.svg) center / contain no-repeat"></span><span style="font-size:13px;color:#6B615B">{{ c.label }}</span><span style="font-family:Poppins,sans-serif;font-size:15px;font-weight:600;word-break:break-word">{{ c.value }}</span></a></sc-for>
+                    </div>
+                  </sc-if>
+                </sc-for>
+              </div>
+            </div>
+          </sc-for>
+        </article>
+      </div>
+      <div style="background:#1A1614;color:#C9BEB7;padding:48px 120px;display:flex;justify-content:space-between;align-items:center;font-size:14px"><span>© 2026 Bunker Digital. All rights reserved.</span><span>Bank Chambers, Stockport SK1 1AR · 0161 383 8568</span></div>
+    </div>
+
+    <div style="width:390px;flex:none;background:#FFFFFF;display:flex;flex-direction:column;border-radius:24px;overflow:hidden">
+      <div style="height:64px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #F0E2D9">
+        <img src="assets/bunker-logo-dark.svg" alt="Bunker Digital" style="height:24px;width:auto">
+        <span style="width:44px;height:44px;display:grid;place-items:center"><span aria-hidden="true" style="display:inline-block;width:24px;height:24px;background-color:currentColor;-webkit-mask:url(https://api.iconify.design/lucide/menu.svg) center / contain no-repeat;mask:url(https://api.iconify.design/lucide/menu.svg) center / contain no-repeat"></span></span>
+      </div>
+      <div style="background:#FFF6F1;padding:40px 20px 32px;display:flex;flex-direction:column;gap:14px;border-bottom:1px solid #F0E2D9">
+        <div style="display:flex;align-items:center;gap:8px;font-family:Poppins,sans-serif;font-size:12px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase"><span style="width:7px;height:7px;border-radius:50%;background:#FA7D54"></span>Legal</div>
+        <h1 style="margin:0;font-family:Poppins,sans-serif;font-size:34px;line-height:1.1;font-weight:700;letter-spacing:-0.02em">Privacy Policy</h1>
+        <p style="margin:0;font-size:15px;line-height:1.6;color:#4A4440">How Bunker Digital Limited collects, uses and protects personal data, and the rights you have over it.</p>
+        <span style="font-size:13px;color:#6B615B">Last updated 21 November 2025 · Company number 16762590</span>
+      </div>
+      <div style="margin:20px 20px 0;border:1px solid #EADBD1;border-radius:2px">
+        <div onClick="{{ toggleM }}" style="cursor:pointer;display:flex;justify-content:space-between;align-items:center;height:52px;padding:0 16px;font-family:Poppins,sans-serif;font-size:15px;font-weight:600"><span>Contents</span><span aria-hidden="true" style="display:inline-block;width:18px;height:18px;background-color:currentColor;transform:rotate({{ chevM }}deg);transition:transform .3s;-webkit-mask:url(https://api.iconify.design/lucide/chevron-down.svg) center / contain no-repeat;mask:url(https://api.iconify.design/lucide/chevron-down.svg) center / contain no-repeat"></span></div>
+        <div style="display:grid;grid-template-rows:{{ rowsM }};transition:grid-template-rows .4s"><div style="overflow:hidden"><div style="display:flex;flex-direction:column;padding:0 8px 8px"><sc-for list="{{ toc }}" as="t" hint-placeholder-count="8"><span style="display:grid;grid-template-columns:22px minmax(0,1fr);gap:6px;padding:10px 8px;font-size:14px;border-top:1px solid #F5EDE8"><span style="font-family:Poppins,sans-serif;font-size:12px;font-weight:600;color:#D2552B">{{ t.n }}</span>{{ t.title }}</span></sc-for></div></div></div>
+      </div>
+      <article style="padding:8px 20px 48px;display:flex;flex-direction:column">
+        <sc-for list="{{ sections }}" as="s" hint-placeholder-count="8">
+          <div style="display:flex;flex-direction:column;gap:14px;padding:28px 0;border-top:{{ s.border }}">
+            <div style="display:flex;align-items:baseline;gap:10px"><span style="font-family:Poppins,sans-serif;font-size:14px;font-weight:700;color:#D2552B">{{ s.n }}</span><h2 style="margin:0;font-family:Poppins,sans-serif;font-size:21px;line-height:1.3;font-weight:700">{{ s.title }}</h2></div>
+            <sc-for list="{{ s.blocks }}" as="b" hint-placeholder-count="2">
+              <sc-if value="{{ b.isH3 }}" hint-placeholder-val="{{ false }}"><h3 style="margin:6px 0 0;font-family:Poppins,sans-serif;font-size:16px;font-weight:600"><span style="color:#8A7F78;font-weight:500">{{ b.n }}</span> {{ b.text }}</h3></sc-if>
+              <sc-if value="{{ b.isP }}" hint-placeholder-val="{{ true }}"><p style="margin:0;font-size:15px;line-height:1.75;color:#4A4440">{{ b.text }}</p></sc-if>
+              <sc-if value="{{ b.isUl }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:8px"><sc-for list="{{ b.items }}" as="i" hint-placeholder-count="3"><div style="display:flex;gap:12px;font-size:15px;line-height:1.6;color:#4A4440"><span style="width:6px;height:6px;flex:none;background:#FA7D54;margin-top:9px"></span>{{ i }}</div></sc-for></div></sc-if>
+              <sc-if value="{{ b.isContact }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:8px"><sc-for list="{{ contacts }}" as="c" hint-placeholder-count="3"><a href="{{ c.href }}" style="display:flex;align-items:center;gap:12px;min-height:52px;padding:0 14px;border:1px solid #F0E2D9;border-radius:2px;font-size:14px"><span aria-hidden="true" style="display:inline-block;width:18px;height:18px;color:#D2552B;background-color:currentColor;-webkit-mask:url(https://api.iconify.design/{{ c.icon }}.svg) center / contain no-repeat;mask:url(https://api.iconify.design/{{ c.icon }}.svg) center / contain no-repeat"></span><span style="font-weight:600">{{ c.value }}</span></a></sc-for></div></sc-if>
+            </sc-for>
+          </div>
+        </sc-for>
+      </article>
+      <div style="background:#1A1614;color:#C9BEB7;padding:28px 20px;font-size:13px">© 2026 Bunker Digital. All rights reserved.</div>
+    </div>
+
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const P = text => ({ isP: true, text }), H3 = (n, text) => ({ isH3: true, n, text }), UL = items => ({ isUl: true, items });
+const SECTIONS = [
+  ['Introduction', [P('At BUNKER DIGITAL LIMITED (the "Company", "we", "us", or "our"), we are committed to maintaining the trust and confidence of our clients and visitors to our website. In this Privacy Policy we provide detailed information on when and why we collect personal data, how we use it, how we keep it secure, and your rights in relation to it.')]],
+  ['Information we collect', [
+    H3('1.1', 'Personal data'), P('We may collect personal data such as your name, email address, postal address and telephone number when you:'),
+    UL(['Contact us to enquire about our services.', 'Sign up for our newsletter, download resources or otherwise provide information through our website.', 'Provide feedback or otherwise communicate with us via our website, email or telephone.']),
+    H3('1.2', 'Non-personal data'), P('We also collect non-personal data through cookies and analytics tools to improve our website experience. This includes data about your browsing patterns, device information, IP address (in anonymised or pseudonymised form) and the pages you visit.')]],
+  ['Use of your information', [
+    H3('2.1', 'To provide services'), P('Your personal information helps us respond to your requests, deliver the services you have engaged us for, and provide ongoing support.'),
+    H3('2.2', 'For marketing (with your consent)'), P('With your explicit consent, we may send you email communications about our services, new offerings, events, promotions and other updates.'),
+    H3('2.3', 'Website improvement'), P("We use non-personal data to optimise our website's functionality, improve user experience, adapt content and monitor usage trends.")]],
+  ['Sharing your information', [P('We do not sell, trade or rent your personal information to third parties. We may share your data with third-party service providers (such as IT hosting providers, email platforms, analytics services and other contractors) who assist us in running our website, conducting our business operations or servicing you, provided those parties agree to keep your information confidential and secure.')]],
+  ['Data security', [P('We take reasonable technical and organisational steps to protect your personal data against accidental or unlawful destruction, loss, alteration, unauthorised disclosure or access. However, please be aware that no method of transmission over the Internet or electronic storage can be guaranteed to be completely secure.')]],
+  ['Your rights', [
+    P('Under the UK and EU data protection laws (including the UK GDPR and Data Protection Act 2018) you have the following rights in respect of your personal data:'),
+    UL(['The right to access the personal data we hold about you.', 'The right to request correction of any inaccurate or incomplete personal data.', 'The right to request deletion of your personal data (in certain circumstances).', 'The right to object to our processing of your personal data (in certain circumstances).', 'The right to withdraw consent at any time (where processing is based on consent).']),
+    P('If you wish to exercise any of the above rights, please contact us (see section 7 below). We will respond without undue delay and in any event within the legally required timeframe.')]],
+  ['Changes to this policy', [P('We may update this Privacy Policy from time to time. If we make any material changes, we will notify you by posting the updated version on our website and update the "Last updated" date above. We encourage you to review this policy periodically for any changes.')]],
+  ['Contact us', [P('If you have any questions about this Privacy Policy or our data-protection practices, please contact us at:'), { isContact: true }, P('BUNKER DIGITAL LIMITED is an independent web-design and digital-marketing agency proudly serving small and local businesses across the UK.')]]
+].map(([title, blocks], i) => ({ title, blocks, n: i ? String(i) : '', border: i ? '1px solid #F0E2D9' : 'none' }));
+
+class Component extends DCLogic {
+  state = { active: 0, open: false };
+  renderVals() {
+    const a = this.state.active;
+    return {
+      sections: SECTIONS,
+      toc: SECTIONS.map((s, i) => ({ title: s.title, n: s.n, select: () => this.setState({ active: i }), border: i === a ? '#FA7D54' : 'transparent', color: i === a ? '#1A1614' : '#6B615B', weight: i === a ? 600 : 400 })),
+      contacts: [
+        { icon: 'lucide/mail', label: 'Email', value: 'info@bunkerdigital.co.uk', href: 'mailto:info@bunkerdigital.co.uk' },
+        { icon: 'lucide/phone', label: 'Telephone', value: '0161 383 8568', href: 'tel:01613838568' },
+        { icon: 'mdi/whatsapp', label: 'WhatsApp', value: '07935 157 365', href: 'https://wa.me/447935157365' }
+      ],
+      toggleM: () => this.setState({ open: !this.state.open }),
+      rowsM: this.state.open ? '1fr' : '0fr', chevM: this.state.open ? 180 : 0
+    };
+  }
+}
+</script>
+</body>
+</html>

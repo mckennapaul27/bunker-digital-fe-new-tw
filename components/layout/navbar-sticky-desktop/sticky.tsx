@@ -25,7 +25,7 @@ export default function StickyNavbar() {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 bg-charcoal shadow-lg border-b border-[var(--color-simple)] z-100 transition-all duration-300 ease-out ${
+      className={`fixed top-0 left-0 right-0 z-100 border-b border-[var(--color-simple)] bg-[#1A1614] shadow-lg transition-all duration-300 ease-out ${
         isVisible
           ? "transform translate-y-0 opacity-100"
           : "transform -translate-y-full opacity-0"
@@ -79,7 +79,7 @@ export default function StickyNavbar() {
                 What we do
                 <ChevronDown className="w-4 h-4 transition-transform group-hover:rotate-180" />
               </button>
-              <div className="absolute top-full left-0 mt-2 w-64 bg-black border border-charcoal/80 rounded-lg shadow-lg py-2 z-50 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+              <div className="invisible absolute top-full left-0 z-50 mt-2 w-64 rounded-lg border border-charcoal/80 bg-[#1A1614] py-2 opacity-0 shadow-lg transition-all duration-200 group-hover:visible group-hover:opacity-100">
                 {navServices.map((service) => (
                   <Link
                     key={service.href}
