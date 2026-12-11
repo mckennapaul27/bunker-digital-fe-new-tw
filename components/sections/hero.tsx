@@ -251,7 +251,7 @@ export default async function Hero({ data }: { data: HomeHeroComponent }) {
           ) : null}
 
           {data.body ? (
-            <p className="max-w-[620px] font-body text-base leading-[1.6] text-[#D9CFC9] md:text-lg lg:max-w-none lg:text-[19px]">
+            <p className="max-w-3xl font-body text-base leading-[1.6] text-[#D9CFC9] md:text-lg  lg:text-[19px]">
               {data.body}
             </p>
           ) : null}

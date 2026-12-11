@@ -8,7 +8,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import TrustBar from "../sections/trust-bar";
-import { isValidHref, warnInvalidHref } from "@/lib/utils";
+import { cn, isValidHref, warnInvalidHref } from "@/lib/utils";
 
 interface HeroServiceProps {
   data: HeroServiceComponent;
@@ -85,7 +85,12 @@ export default function HeroService({
         />
 
         {/* Content */}
-        <div className="relative z-20 w-full py-20 lg:py-28">
+        <div
+          className={cn(
+            "relative z-20 w-full py-20 lg:py-28",
+            data.trust_bar_below && "pb-32 lg:pb-40",
+          )}
+        >
           <div className="container mx-auto px-6 xl:px-12">
             <div>
               {/* Main Heading */}

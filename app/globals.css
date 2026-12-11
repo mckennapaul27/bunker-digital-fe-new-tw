@@ -263,6 +263,10 @@ img-comparison-slider:active::part(divider) {
   animation-play-state: paused;
 }
 
+.reviews-overlap + section {
+  z-index: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-marquee-up,
   .hero-marquee-down,

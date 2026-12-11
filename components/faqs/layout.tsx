@@ -179,7 +179,7 @@ function FaqRow({
           className={cn(
             "grid w-full cursor-pointer grid-cols-[minmax(0,1fr)_44px] items-center gap-3.5 py-[18px] text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FA7D54]",
             numbered &&
-              "lg:grid-cols-[48px_minmax(0,1fr)_44px] lg:gap-5 lg:py-7",
+              "lg:grid-cols-[48px_minmax(0,1fr)_44px] lg:gap-5 lg:py-5",
           )}
         >
           {numbered ? (
