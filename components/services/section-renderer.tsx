@@ -30,14 +30,18 @@ import TextImageSectionAlt from "./text-image-section-alt";
 import ProseSection from "./prose-section";
 import AboutSection from "../about/about-section";
 
+import type { ServiceHeroBreadcrumb } from "./hero-service";
+
 interface SectionRendererProps {
   sections: StoryblokComponent[];
   pagePath?: string;
+  breadcrumb?: ServiceHeroBreadcrumb;
 }
 
 export default function SectionRenderer({
   sections,
   pagePath,
+  breadcrumb,
 }: SectionRendererProps) {
   return (
     <>
@@ -49,6 +53,7 @@ export default function SectionRenderer({
                 key={section._uid}
                 data={section as HeroServiceComponent}
                 pagePath={pagePath}
+                breadcrumb={breadcrumb}
               />
             );
           case "feature_grid":

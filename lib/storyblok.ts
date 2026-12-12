@@ -11,6 +11,7 @@ import type {
   BlogPost,
   LegalPage,
   HomePage,
+  ServicesIndexPage,
 } from "./storyblok-types";
 
 // Initialize Storyblok client
@@ -180,6 +181,19 @@ export async function getTestimonials(): Promise<Testimonials | null> {
     return (data.story || null) as Testimonials | null;
   } catch (error) {
     console.error("Error fetching testimonials:", error);
+    return null;
+  }
+}
+
+export async function getServicesIndex(): Promise<ServicesIndexPage | null> {
+  try {
+    const { data } = await storyblokClient.get("cdn/stories/services", {
+      ...(await storyblokVersionParams()),
+    });
+
+    return (data.story || null) as ServicesIndexPage | null;
+  } catch (error) {
+    console.error("Error fetching services index:", error);
     return null;
   }
 }

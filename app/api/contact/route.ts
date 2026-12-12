@@ -4,6 +4,14 @@ import { blockedResponse, checkContactSpam } from "@/lib/check-contact-spam";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
+function escapeHtml(value: string) {
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
 function formatBudget(budget: string): string {
   const budgetMap: Record<string, string> = {
     "under-250": "Under £250",
@@ -11,13 +19,21 @@ function formatBudget(budget: string): string {
     "1000-2000": "£1,000 - £2,000",
     "2000-5000": "£2,000 - £5,000",
     "5000-plus": "£5,000+",
+    "under-1k": "Under £1k",
+    "1k-2.5k": "£1k – £2.5k",
+    "2.5k-5k": "£2.5k – £5k",
+    "5k-plus": "£5k+",
+    "not-sure": "Not sure yet",
   };
   return budgetMap[budget] || budget;
 }
 
 function formatPreferredContact(contact?: string): string {
   if (!contact) return "Not specified";
-  return contact === "email" ? "Email" : "Call back";
+  if (contact === "email") return "Email";
+  if (contact === "whatsapp") return "WhatsApp";
+  if (contact === "phone" || contact === "call") return "Phone";
+  return contact;
 }
 
 function createNotificationEmailHTML(data: {
@@ -26,12 +42,15 @@ function createNotificationEmailHTML(data: {
   email: string;
   phone?: string;
   companyName?: string;
-  message: string;
+  message?: string;
   budget?: string;
   howDidYouFindUs?: string;
   preferredContact?: string;
+  services?: string[];
+  startTime?: string;
 }): string {
   const isProjectForm = data.formType === "discuss-project";
+  const services = (data.services || []).filter(Boolean).map(escapeHtml);
 
   return `
     <!DOCTYPE html>
@@ -48,11 +67,11 @@ function createNotificationEmailHTML(data: {
         
         <div style="background-color: #f9f9f9; padding: 20px; border-radius: 5px; margin: 20px 0;">
           <h3 style="color: #1a1a1a; margin-top: 0;">Contact Details</h3>
-          <p><strong>Name:</strong> ${data.name}</p>
-          <p><strong>Email:</strong> <a href="mailto:${data.email}">${data.email}</a></p>
-          ${data.phone ? `<p><strong>Phone:</strong> <a href="tel:${data.phone}">${data.phone}</a></p>` : ""}
-          ${data.companyName ? `<p><strong>Company Name:</strong> ${data.companyName}</p>` : ""}
-          ${data.preferredContact ? `<p><strong>Preferred Contact Method:</strong> ${formatPreferredContact(data.preferredContact)}</p>` : ""}
+          <p><strong>Name:</strong> ${escapeHtml(data.name)}</p>
+          <p><strong>Email:</strong> <a href="mailto:${escapeHtml(data.email)}">${escapeHtml(data.email)}</a></p>
+          ${data.phone ? `<p><strong>Phone:</strong> <a href="tel:${escapeHtml(data.phone)}">${escapeHtml(data.phone)}</a></p>` : ""}
+          ${data.companyName ? `<p><strong>Company Name:</strong> ${escapeHtml(data.companyName)}</p>` : ""}
+          ${data.preferredContact ? `<p><strong>Preferred Contact Method:</strong> ${escapeHtml(formatPreferredContact(data.preferredContact))}</p>` : ""}
         </div>
 
         ${
@@ -60,17 +79,23 @@ function createNotificationEmailHTML(data: {
             ? `
           <div style="background-color: #f9f9f9; padding: 20px; border-radius: 5px; margin: 20px 0;">
             <h3 style="color: #1a1a1a; margin-top: 0;">Project Details</h3>
-            ${data.budget ? `<p><strong>Budget:</strong> ${formatBudget(data.budget)}</p>` : ""}
-            ${data.howDidYouFindUs ? `<p><strong>How did they find us:</strong> ${data.howDidYouFindUs}</p>` : ""}
+            ${services.length ? `<p><strong>Services:</strong> ${services.join(", ")}</p>` : ""}
+            ${data.budget ? `<p><strong>Budget:</strong> ${escapeHtml(formatBudget(data.budget))}</p>` : ""}
+            ${data.startTime ? `<p><strong>Start:</strong> ${escapeHtml(data.startTime)}</p>` : ""}
+            ${data.howDidYouFindUs ? `<p><strong>How did they find us:</strong> ${escapeHtml(data.howDidYouFindUs)}</p>` : ""}
           </div>
         `
             : ""
         }
 
-        <div style="background-color: #f9f9f9; padding: 20px; border-radius: 5px; margin: 20px 0;">
+        ${
+          data.message
+            ? `<div style="background-color: #f9f9f9; padding: 20px; border-radius: 5px; margin: 20px 0;">
           <h3 style="color: #1a1a1a; margin-top: 0;">Message</h3>
-          <p style="white-space: pre-wrap;">${data.message}</p>
-        </div>
+          <p style="white-space: pre-wrap;">${escapeHtml(data.message)}</p>
+        </div>`
+            : ""
+        }
 
         <p style="margin-top: 30px; color: #666; font-size: 12px;">
           This email was sent from the ${isProjectForm ? "Discuss Project" : "Contact"} form on bunkerdigital.co.uk
@@ -183,6 +208,8 @@ export async function POST(request: NextRequest) {
       budget,
       howDidYouFindUs,
       preferredContact,
+      services,
+      startTime,
       recaptchaToken,
     } = body;
 
@@ -204,7 +231,8 @@ export async function POST(request: NextRequest) {
     }
 
     // Validate required fields
-    if (!name || !email || !message) {
+    const isProjectForm = formType === "discuss-project";
+    if (!name || !email || (!isProjectForm && !message)) {
       return NextResponse.json(
         { message: "Missing required fields" },
         { status: 400 },
@@ -220,15 +248,29 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const check = await checkContactSpam({ name, email, phone, message });
+    const serviceList = Array.isArray(services)
+      ? services.filter((item: unknown): item is string => typeof item === "string")
+      : [];
+    const check = await checkContactSpam({
+      name,
+      email,
+      phone,
+      message: message || serviceList.join(", ") || "Project enquiry",
+      fields: {
+        companyName: companyName || "",
+        budget: budget || "",
+        services: serviceList.join(", "),
+        startTime: typeof startTime === "string" ? startTime : "",
+      },
+    });
     console.log("check", check);
     if (check.blocked) return blockedResponse(check.reason);
 
     // For discuss-project form, validate additional required fields
     // Required: name, email, companyName, budget, message
     // Optional: phone, howDidYouFindUs, preferredContact
-    if (formType === "discuss-project") {
-      if (!companyName || !budget) {
+    if (isProjectForm) {
+      if (!companyName || !budget || serviceList.length === 0) {
         return NextResponse.json(
           { message: "Missing required fields for project discussion" },
           { status: 400 },
@@ -263,10 +305,12 @@ export async function POST(request: NextRequest) {
       budget,
       howDidYouFindUs,
       preferredContact,
+      services: serviceList,
+      startTime: typeof startTime === "string" ? startTime : "",
     };
 
     const subject =
-      formType === "discuss-project"
+      isProjectForm
         ? `New Project Discussion: ${name}${companyName ? ` - ${companyName}` : ""}`
         : `New Contact Form Submission: ${name}`;
 

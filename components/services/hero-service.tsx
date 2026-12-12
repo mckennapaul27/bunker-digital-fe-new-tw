@@ -1,39 +1,72 @@
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, Check } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import TrustBar from "@/components/sections/trust-bar";
 import type {
+  HeroFeatureComponent,
   HeroServiceComponent,
   HeroTestimonialComponent,
   StoryblokComponent,
 } from "@/lib/storyblok-types";
-import { Button } from "@/components/ui/button";
-import Link from "next/link";
-import Image from "next/image";
-import { ArrowRight } from "lucide-react";
-import TrustBar from "../sections/trust-bar";
-import { cn, isValidHref, warnInvalidHref } from "@/lib/utils";
+import { isValidHref, warnInvalidHref } from "@/lib/utils";
+
+export type ServiceHeroBreadcrumb = {
+  parentLabel: string;
+  parentHref?: string;
+  current: string;
+};
 
 interface HeroServiceProps {
   data: HeroServiceComponent;
-  showCtaButtons?: boolean;
+  breadcrumb?: ServiceHeroBreadcrumb;
   pagePath?: string;
 }
 
-// Helper function to extract testimonial from blocks
 function getTestimonial(
-  blocks?: StoryblokComponent[]
+  blocks?: StoryblokComponent[],
 ): HeroTestimonialComponent | null {
   if (!blocks) return null;
   const testimonial = blocks.find(
-    (item): item is HeroTestimonialComponent => item.component === "testimonial"
+    (item): item is HeroTestimonialComponent => item.component === "testimonial",
   );
   return testimonial || null;
 }
 
-export default function HeroService({
-  data,
-  showCtaButtons = true,
-  pagePath,
-}: HeroServiceProps) {
-  const backgroundImage = data.background_image?.filename || "/home_hero.png";
+function featureLabels(features?: HeroFeatureComponent[]) {
+  return (features || []).map((feature) => feature.label?.trim()).filter(Boolean) as string[];
+}
+
+function FeatureItem({ label, compact }: { label: string; compact?: boolean }) {
+  return (
+    <li
+      className={
+        compact
+          ? "flex items-center gap-3 border-b border-[#FFF6F1]/10 py-3"
+          : "grid grid-cols-[28px_minmax(0,1fr)] items-center gap-3.5 border-t border-[#FFF6F1]/8 py-[15px]"
+      }
+    >
+      {compact ? (
+        <Check className="size-4 shrink-0 text-[#FA7D54]" aria-hidden="true" />
+      ) : (
+        <span
+          aria-hidden="true"
+          className="grid size-7 place-items-center rounded-full bg-[#FA7D54]/14 text-[#FA7D54]"
+        >
+          <Check className="size-[15px]" />
+        </span>
+      )}
+      <span className="font-heading text-[15px] font-medium text-[#FFF6F1] lg:text-[17px]">
+        {label}
+      </span>
+    </li>
+  );
+}
+
+export default function HeroService({ data, breadcrumb, pagePath }: HeroServiceProps) {
   const testimonial = getTestimonial(data.blocks);
+  const features = featureLabels(data.features);
+  const mobileFeatures = features.slice(0, 3);
 
   warnInvalidHref({
     href: data.cta_link,
@@ -62,76 +95,100 @@ export default function HeroService({
 
   return (
     <>
-      <section className="relative flex items-center ">
-        {/* Background Image */}
-        <div className="absolute inset-0 z-0">
-          <Image
-            src={backgroundImage}
-            alt="Hero background"
-            fill
-            className="object-cover"
-            priority
-          />
-        </div>
-
-        {/* Gradient Overlay */}
-        <div
-          className="absolute inset-0 z-10 hidden lg:block"
-          style={{ background: "var(--gradient-charcoal)" }}
+      <section
+        className={`relative overflow-hidden bg-[#1A1614] text-[#FFF6F1] ${data.trust_bar_below ? "pb-[100px] lg:pb-[162px]" : "pb-16 lg:pb-24"}`}
+      >
+        <Image
+          src="/pricing/bunker-mark.svg"
+          alt=""
+          width={520}
+          height={491}
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-40 -left-[120px] hidden w-[520px] opacity-[0.04] lg:block"
         />
-        <div
-          className="absolute inset-0 z-10 block lg:hidden"
-          style={{ background: "var(--gradient-charcoal-simple)" }}
-        />
+        <div className="relative container mx-auto flex flex-col gap-4 px-6 pt-8 lg:grid lg:grid-cols-[minmax(0,1fr)_480px] lg:items-center lg:gap-24 lg:pt-[72px] xl:px-12">
+          <div className="flex flex-col gap-4 lg:gap-[26px]">
+            {breadcrumb ? (
+              <nav aria-label="Breadcrumb">
+                <ol className="flex items-center gap-2.5 font-heading text-[13px] font-medium text-[#B8ADA6] lg:text-sm">
+                  <li>
+                    {breadcrumb.parentHref ? (
+                      <Link href={breadcrumb.parentHref} className="hover:text-[#FFF6F1]">
+                        {breadcrumb.parentLabel}
+                      </Link>
+                    ) : (
+                      breadcrumb.parentLabel
+                    )}
+                  </li>
+                  <li aria-hidden="true" className="text-[#5E544E]">
+                    /
+                  </li>
+                  <li>
+                    <span aria-current="page" className="font-semibold text-[#FA7D54]">
+                      {breadcrumb.current}
+                    </span>
+                  </li>
+                </ol>
+              </nav>
+            ) : null}
 
-        {/* Content */}
-        <div
-          className={cn(
-            "relative z-20 w-full py-20 lg:py-28",
-            data.trust_bar_below && "pb-32 lg:pb-40",
-          )}
-        >
-          <div className="container mx-auto px-6 xl:px-12">
-            <div>
-              {/* Main Heading */}
-              <h1 className="text-[33px] md:text-4xl lg:text-5xl xl:text-6xl font-bold text-white mb-6 leading-tight  max-w-3xl xl:max-w-5xl">
+            {data.headline ? (
+              <h1 className="font-heading text-[2rem] leading-[1.12] font-bold tracking-[-0.025em] text-balance lg:text-[3.75rem] lg:leading-[1.08] lg:tracking-[-0.03em]">
                 {data.headline}
               </h1>
+            ) : null}
 
-              {/* Paragraph */}
-              <p className="text-white text-lg lg:text-xl leading-relaxed xl:text-2xl mb-8 max-w-3xl xl:max-w-5xl ">
+            {data.subheadline ? (
+              <p className="font-body text-base leading-[1.6] text-[#D9CFC9] lg:max-w-[640px] lg:text-[19px]">
                 {data.subheadline}
               </p>
+            ) : null}
 
-              {/* CTA Buttons */}
-              {showCtaButtons && (
-                <div className="flex flex-col items-start gap-4">
-                  {hasPrimaryCta ? (
-                    <Button size="lg" className="" asChild>
-                      <Link href={data.cta_link!}>{data.cta_text}</Link>
-                    </Button>
-                  ) : data.cta_text ? (
-                    <Button size="lg" className="" disabled>
+            {mobileFeatures.length > 0 ? (
+              <ul className="border-t border-[#FFF6F1]/10 lg:hidden">
+                {mobileFeatures.map((label) => (
+                  <FeatureItem key={label} label={label} compact />
+                ))}
+              </ul>
+            ) : null}
+
+            {hasPrimaryCta || hasSecondaryCta ? (
+              <div className="flex flex-col items-stretch gap-4 lg:mt-1.5 lg:flex-row lg:items-center lg:gap-6">
+                {hasPrimaryCta ? (
+                  <Button size="lg" className="w-full lg:w-auto" asChild>
+                    <Link href={data.cta_link as string}>
                       {data.cta_text}
-                    </Button>
-                  ) : null}
-
-                  {hasSecondaryCta && (
-                    <Link
-                      href={data.secondary_cta_link!}
-                      className="text-white font-body font-semibold hover:underline inline-flex items-center gap-2"
-                    >
-                      {data.secondary_cta_text}
-                      <ArrowRight className="w-4 h-4" />
+                      <ArrowRight aria-hidden="true" />
                     </Link>
-                  )}
-                </div>
-              )}
-            </div>
+                  </Button>
+                ) : null}
+                {hasSecondaryCta ? (
+                  <Link
+                    href={data.secondary_cta_link as string}
+                    className="hidden border-b-2 border-[#FA7D54] pb-[3px] font-heading text-[15px] font-semibold text-[#FFF6F1] transition-colors hover:text-[#FA7D54] lg:inline"
+                  >
+                    {data.secondary_cta_text}
+                  </Link>
+                ) : null}
+              </div>
+            ) : null}
           </div>
+
+          {features.length > 0 ? (
+            <aside className="hidden flex-col gap-[22px] rounded-[2px] border border-[#FFF6F1]/8 bg-[#241E1B] p-9 lg:flex">
+              <h2 className="font-heading text-[13px] font-semibold tracking-[0.14em] text-[#B8ADA6] uppercase">
+                Features
+              </h2>
+              <ul>
+                {features.map((label) => (
+                  <FeatureItem key={label} label={label} />
+                ))}
+              </ul>
+            </aside>
+          ) : null}
         </div>
       </section>
-      {data.trust_bar_below && <TrustBar testimonial={testimonial} />}
+      {data.trust_bar_below ? <TrustBar testimonial={testimonial} /> : null}
     </>
   );
 }

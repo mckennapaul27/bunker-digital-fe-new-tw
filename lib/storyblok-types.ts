@@ -188,6 +188,11 @@ export interface HeroTestimonialComponent extends StoryblokComponent {
   testimonial?: string;
 }
 
+export interface HeroFeatureComponent extends StoryblokComponent {
+  component: "hero_feature";
+  label?: string;
+}
+
 export interface HeroServiceComponent extends StoryblokComponent {
   component: "hero_service";
   headline?: string;
@@ -198,6 +203,7 @@ export interface HeroServiceComponent extends StoryblokComponent {
   secondary_cta_link?: string;
   background_image?: StoryblokAsset;
   trust_bar_below?: boolean;
+  features?: HeroFeatureComponent[];
   blocks?: StoryblokComponent[]; // Can contain testimonial components
 }
 
@@ -432,10 +438,45 @@ export interface HomePage {
   [key: string]: unknown;
 }
 
+export interface ServiceIndexGroupComponent extends StoryblokComponent {
+  component: "service_index_group";
+  group?: string;
+  eyebrow?: string;
+  heading?: string;
+}
+
+export interface ServicesIndexContent {
+  _uid: string;
+  component: "services_index";
+  headline?: string;
+  intro?: string;
+  meta_title?: string;
+  meta_description?: string;
+  groups?: ServiceIndexGroupComponent[];
+  cta_title?: string;
+  cta_description?: string;
+  cta_label?: string;
+  cta_href?: string;
+}
+
+export interface ServicesIndexPage {
+  name: string;
+  slug: string;
+  uuid: string;
+  content: ServicesIndexContent;
+  [key: string]: unknown;
+}
+
 export interface ServiceContent {
   _uid: string;
   component: string;
   blocks?: StoryblokComponent[];
+  index_group?: string;
+  index_title?: string;
+  index_description?: string;
+  index_short?: string;
+  index_tags?: string;
+  index_position?: number | string;
   [key: string]: unknown;
 }
 

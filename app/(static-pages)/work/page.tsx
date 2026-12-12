@@ -7,6 +7,7 @@ import { ArrowRight, MapPin } from "lucide-react";
 import type { ProjectCardComponent, CaseStudy } from "@/lib/storyblok-types";
 import NavbarDesktop from "@/components/layout/navbar-desktop";
 import NavbarTouchWrapper from "@/components/layout/navbar-touch/wrapper";
+import TrustBar from "@/components/sections/trust-bar";
 import type { Metadata } from "next";
 
 // SEO
@@ -52,8 +53,46 @@ export default async function WorkPage() {
       <div className="xl:hidden">
         <NavbarTouchWrapper />
       </div>
-      <div className="bg-beige min-h-screen py-16 xl:py-28 relative">
-        {/* Background Pattern */}
+      <section className="relative overflow-hidden bg-[#1A1614] pb-[100px] text-[#FFF6F1] lg:pb-[162px]">
+        <Image
+          src="/pricing/bunker-mark.svg"
+          alt=""
+          width={460}
+          height={434}
+          aria-hidden="true"
+          className="pointer-events-none absolute top-10 -right-[100px] hidden w-[460px] opacity-[0.04] lg:block"
+        />
+        <div className="relative container mx-auto flex flex-col gap-4 px-6 pt-8 lg:grid lg:grid-cols-[minmax(0,1fr)_420px] lg:items-end lg:gap-24 lg:pt-[72px] xl:px-12">
+          <div className="flex flex-col gap-4 lg:gap-[26px]">
+            <nav aria-label="Breadcrumb">
+              <ol className="flex items-center gap-2.5 font-heading text-[13px] font-medium text-[#B8ADA6] lg:text-sm">
+                <li>
+                  <Link href="/" className="hover:text-[#FFF6F1]">
+                    Home
+                  </Link>
+                </li>
+                <li aria-hidden="true" className="text-[#5E544E]">
+                  /
+                </li>
+                <li>
+                  <span aria-current="page" className="font-semibold text-[#FA7D54]">
+                    Our Work
+                  </span>
+                </li>
+              </ol>
+            </nav>
+            <h1 className="font-heading text-[2rem] leading-[1.12] font-bold tracking-[-0.025em] text-balance lg:text-[3.75rem] lg:leading-[1.08] lg:tracking-[-0.03em]">
+              Our Work
+            </h1>
+          </div>
+          <p className="font-body text-base leading-[1.6] text-[#D9CFC9] lg:text-[19px]">
+            Explore our portfolio of successful projects and see the results
+            we&apos;ve delivered for our clients.
+          </p>
+        </div>
+      </section>
+      <TrustBar />
+      <section className="relative z-0 min-h-screen bg-beige pt-28 pb-16 lg:pt-[160px] lg:pb-28">
         <div
           className="absolute inset-0 z-0 opacity-100"
           style={{
@@ -62,18 +101,7 @@ export default async function WorkPage() {
             backgroundSize: "cover",
           }}
         />
-        <div className="container mx-auto px-6 xl:px-12 relative z-10">
-          {/* Heading Section */}
-          <div className="mb-12">
-            <p className="text-charcoal/90 text-sm mb-2 font-heading font-semibold uppercase tracking-widest">
-              Our Work
-            </p>
-            <h1 className="text-3xl lg:text-3xl xl:text-4xl font-bold text-[var(--color-charcoal)] leading-tight max-w-4xl xl:max-w-5xl">
-              Explore our portfolio of successful projects and see the results
-              we've delivered for our clients.
-            </h1>
-          </div>
-
+        <div className="relative container mx-auto px-6 xl:px-12">
           {/* Project Cards Grid */}
           {projectCards.length === 0 ? (
             <p className="text-gray-600">No projects found.</p>
@@ -239,7 +267,7 @@ export default async function WorkPage() {
             </div>
           )}
         </div>
-      </div>
+      </section>
     </>
   );
 }

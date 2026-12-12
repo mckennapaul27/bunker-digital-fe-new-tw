@@ -6,6 +6,10 @@ import type {
   SchemaBlockComponent,
 } from "@/lib/storyblok-types";
 import SectionRenderer from "@/components/services/section-renderer";
+import {
+  locationNameFromSlug,
+  locationServiceParent,
+} from "@/lib/location-services";
 import NavbarDesktop from "@/components/layout/navbar-desktop";
 import NavbarTouchWrapper from "@/components/layout/navbar-touch/wrapper";
 
@@ -262,7 +266,15 @@ export default async function LocationPage({ params }: LocationPageProps) {
       <div className="xl:hidden">
         <NavbarTouchWrapper />
       </div>
-      <SectionRenderer sections={sections} pagePath={`/${slug.join("/")}`} />
+      <SectionRenderer
+        sections={sections}
+        pagePath={`/${slug.join("/")}`}
+        breadcrumb={{
+          parentLabel: locationServiceParent(pageType).label,
+          parentHref: locationServiceParent(pageType).href,
+          current: locationNameFromSlug(location),
+        }}
+      />
     </>
   );
 }

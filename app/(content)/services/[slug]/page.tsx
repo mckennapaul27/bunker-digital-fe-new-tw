@@ -144,7 +144,15 @@ export default async function ServicePage({ params }: ServicePageProps) {
       <div className="xl:hidden">
         <NavbarTouchWrapper />
       </div>
-      <SectionRenderer sections={sections} pagePath={`/services/${slug}`} />
+      <SectionRenderer
+        sections={sections}
+        pagePath={`/services/${slug}`}
+        breadcrumb={{
+          parentLabel: "Services",
+          parentHref: "/services",
+          current: service.name,
+        }}
+      />
     </>
   );
 }
