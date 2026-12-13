@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
+import { getServerSession } from "next-auth";
+import { redirect } from "next/navigation";
 import ResetPassword from "@/components/forms/reset-password";
+import { authOptions } from "@/app/utils/auth-helpers";
 
 const ogImage =
   "https://a.storyblok.com/f/288302830974942/1200x630/f1eb2b2497/bunker-digital-office_og.png";
@@ -39,6 +42,8 @@ export default async function ResetPasswordPage({
   params: Promise<{ token: string }>;
 }) {
   const { token } = await params;
+  const session = await getServerSession(authOptions);
+  if (session) redirect("/dashboard");
 
   return (
     <section className="bg-white py-20 xl:py-28 min-h-[90vh] flex items-center justify-center">

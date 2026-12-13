@@ -1,80 +1,39 @@
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/app/utils/auth-helpers";
-import { redirect } from "next/navigation";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import LogoutButtonClient from "./logout-button-client";
+import { redirectToLogin } from "@/lib/auth-redirect";
 
 export default async function SettingsPage() {
   const session = await getServerSession(authOptions);
 
-  if (!session) {
-    redirect("/auth/login");
+  if (!session?.user) {
+    await redirectToLogin();
+    return null;
   }
 
   const user = session.user;
 
-  if (!user) {
-    redirect("/auth/login");
-  }
-
   return (
-    <div className="max-w-4xl mx-auto">
-      <Card>
-        <CardHeader>
-          <CardTitle className="">Settings</CardTitle>
-          <CardDescription>Manage your account information</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-6">
-          <div>
-            <p className="text-base font-medium text-charcoal mb-4">
-              Account Information
-            </p>
-            <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div>
-                <dt className="text-sm font-medium text-gray-500">Email</dt>
-                <dd className="mt-1 text-sm text-charcoal">{user.email}</dd>
-              </div>
-              <div>
-                <dt className="text-sm font-medium text-gray-500">User ID</dt>
-                <dd className="mt-1 text-sm text-charcoal font-mono">
-                  {user.id}
-                </dd>
-              </div>
-              <div>
-                <dt className="text-sm font-medium text-gray-500">
-                  First Name
-                </dt>
-                <dd className="mt-1 text-sm text-charcoal">
-                  {user.firstName || "N/A"}
-                </dd>
-              </div>
-              <div>
-                <dt className="text-sm font-medium text-gray-500">Last Name</dt>
-                <dd className="mt-1 text-sm text-charcoal">
-                  {user.lastName || "N/A"}
-                </dd>
-              </div>
-              <div>
-                <dt className="text-sm font-medium text-gray-500">Role</dt>
-                <dd className="mt-1 text-sm text-charcoal capitalize">
-                  {user.role || "N/A"}
-                </dd>
-              </div>
-            </dl>
-          </div>
+    <div className="max-w-3xl">
+      <h1 className="font-heading text-[1.75rem] leading-[1.15] font-bold tracking-[-0.02em] text-[#1A1614] xl:text-[2rem]">
+        Account
+      </h1>
+      <p className="mt-2 max-w-xl font-body text-[15px] leading-relaxed text-[#4A4440]">
+        The name and email on your Bunker account.
+      </p>
+      <dl className="mt-8 divide-y divide-[#F0E2D9] rounded-[2px] border border-[#F0E2D9] bg-white">
+        <AccountRow label="First name" value={user.firstName || "—"} />
+        <AccountRow label="Last name" value={user.lastName || "—"} />
+        <AccountRow label="Email" value={user.email || "—"} />
+      </dl>
+    </div>
+  );
+}
 
-          <div className="pt-6 border-t border-gray-200">
-            <p className="text-base font-medium text-charcoal mb-4">Actions</p>
-            <LogoutButtonClient />
-          </div>
-        </CardContent>
-      </Card>
+function AccountRow({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="grid gap-1 px-5 py-4 sm:grid-cols-[160px_minmax(0,1fr)] sm:items-center">
+      <dt className="font-heading text-sm font-semibold text-[#6B615B]">{label}</dt>
+      <dd className="font-body text-[15px] text-[#1A1614]">{value}</dd>
     </div>
   );
 }

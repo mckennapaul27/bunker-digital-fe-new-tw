@@ -7,10 +7,22 @@ import type { Metadata } from "next";
 import type {
   PaymentSetupPage,
   PaymentMetaDataComponent,
+  PaymentHeaderComponent,
+  PaymentBlockComponent,
 } from "@/lib/storyblok-types";
-import PaymentSectionRenderer from "@/components/sections/payment-section-renderer";
 import NavbarDesktop from "@/components/layout/navbar-desktop";
 import NavbarTouchWrapper from "@/components/layout/navbar-touch/wrapper";
+import SubscriptionSignup from "@/components/subscriptions/signup-page";
+import {
+  HOSTING_FORM_INTRO,
+  HOSTING_INCLUDED,
+  HOSTING_INTRO,
+  HOSTING_SUBSCRIPTION_SLUG,
+  HOSTING_TITLE,
+} from "@/components/subscriptions/hosting-content";
+import { richTextListItems } from "@/lib/rich-text-list";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/app/utils/auth-helpers";
 
 interface PaymentPageProps {
   params: Promise<{ slug: string }>;
@@ -102,10 +114,15 @@ export default async function PaymentPage({ params }: PaymentPageProps) {
     notFound();
   }
 
-  const allBlocks = page.content?.blocks || [];
-
-  // Filter out meta_data from sections (it's handled separately in metadata)
-  const sections = allBlocks.filter((block) => block.component !== "meta_data");
+  const blocks = page.content?.blocks || [];
+  const header = blocks.find(
+    (block): block is PaymentHeaderComponent => block.component === "header"
+  );
+  const payment = blocks.find(
+    (block): block is PaymentBlockComponent => block.component === "payment_block"
+  );
+  const isHosting = slug === HOSTING_SUBSCRIPTION_SLUG;
+  const session = await getServerSession(authOptions);
 
   return (
     <>
@@ -115,7 +132,35 @@ export default async function PaymentPage({ params }: PaymentPageProps) {
       <div className="xl:hidden">
         <NavbarTouchWrapper />
       </div>
-      <PaymentSectionRenderer sections={sections} />
+      <SubscriptionSignup
+        slug={slug}
+        title={
+          isHosting
+            ? HOSTING_TITLE
+            : header?.title || payment?.title || page.name
+        }
+        intro={isHosting ? HOSTING_INTRO : payment?.description || ""}
+        formIntro={
+          isHosting
+            ? HOSTING_FORM_INTRO
+            : "Register to set up your subscription."
+        }
+        amount={payment?.amount || "0"}
+        currency={payment?.currency || "GBP"}
+        productId={payment?.product_id || ""}
+        included={
+          isHosting ? HOSTING_INCLUDED : richTextListItems(payment?.items)
+        }
+        showFaq={isHosting}
+        signedIn={
+          session?.user?.email
+            ? {
+                email: session.user.email,
+                firstName: session.user.firstName,
+              }
+            : null
+        }
+      />
     </>
   );
 }

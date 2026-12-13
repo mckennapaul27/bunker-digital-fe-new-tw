@@ -18,7 +18,7 @@ const formSchema = z.object({
 
 type FormValues = z.infer<typeof formSchema>;
 
-export default function Login() {
+export default function Login({ callbackUrl }: { callbackUrl?: string }) {
   const {
     register,
     handleSubmit,
@@ -46,7 +46,7 @@ export default function Login() {
       }
 
       toast.success("Login successful! Redirecting...");
-      router.push("/dashboard");
+      router.push(callbackUrl || "/dashboard");
     } catch (e: any) {
       const errorMessage =
         e.message || "An unexpected error occurred. Please try again.";

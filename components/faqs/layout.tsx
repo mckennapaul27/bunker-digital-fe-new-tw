@@ -18,6 +18,7 @@ export interface FAQProps {
   embedded?: boolean;
   overline?: string;
   ctaHref?: string;
+  contactNote?: string;
 }
 
 export default function FaqView({
@@ -28,6 +29,7 @@ export default function FaqView({
   embedded = false,
   overline = "Frequently asked questions",
   ctaHref = "/contact",
+  contactNote = "Speak to us directly. No call centres, no account handlers.",
   openIndex,
   onToggle,
 }: FAQProps & {
@@ -89,7 +91,7 @@ export default function FaqView({
                 !embedded && "lg:order-none lg:mt-4",
               )}
             >
-              <ContactCard href={ctaHref} />
+              <ContactCard href={ctaHref} note={contactNote} />
             </div>
           </div>
 
@@ -119,7 +121,7 @@ export default function FaqView({
   );
 }
 
-function ContactCard({ href }: { href: string }) {
+function ContactCard({ href, note }: { href: string; note: string }) {
   return (
     <div className="relative overflow-hidden rounded-[2px] bg-[#1F1A17] p-5 text-[#FFF6F1] lg:p-7">
       {/* Decorative mark, same asset used on dark pricing cards. */}
@@ -135,7 +137,7 @@ function ContactCard({ href }: { href: string }) {
           Still have a question?
         </p>
         <p className="hidden font-body text-[15px] leading-[1.55] text-[#C9BEB7] lg:block">
-          Speak to us directly. No call centres, no account handlers.
+          {note}
         </p>
         <Link
           href={href}

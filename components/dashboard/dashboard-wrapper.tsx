@@ -2,51 +2,136 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Button } from "@/components/ui/button";
+import { signOut, useSession } from "next-auth/react";
 import { Menu, X } from "lucide-react";
+import { BillingProvider } from "@/components/dashboard/billing-context";
 import { cn } from "@/lib/utils";
-import LogoutButtonClient from "@/app/(dashboard)/dashboard/settings/logout-button-client";
-
-interface DashboardWrapperProps {
-  children: React.ReactNode;
-}
 
 const menuItems = [
-  {
-    title: "Dashboard",
-    href: "/dashboard",
-  },
-  {
-    title: "Settings",
-    href: "/dashboard/settings",
-  },
-  {
-    title: "Subscriptions",
-    href: "/dashboard/subscriptions",
-  },
+  { title: "Dashboard", href: "/dashboard" },
+  { title: "Subscriptions", href: "/dashboard/subscriptions" },
+  { title: "Account", href: "/dashboard/settings" },
 ];
 
-export default function DashboardWrapper({ children }: DashboardWrapperProps) {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const pathname = usePathname();
+export default function DashboardWrapper({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <BillingProvider>
+      <Shell>{children}</Shell>
+    </BillingProvider>
+  );
+}
 
-  const MenuContent = ({ onItemClick }: { onItemClick?: () => void }) => (
-    <nav className="flex flex-col space-y-2">
+function Shell({ children }: { children: React.ReactNode }) {
+  const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const { data: session } = useSession();
+  const name =
+    session?.user?.firstName || session?.user?.email?.split("@")[0] || "Account";
+
+  return (
+    <div className="flex min-h-screen bg-[#FFF6F1]">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[212px] flex-col border-r border-[#EADBD1] bg-white xl:flex">
+        <Brand />
+        <Nav pathname={pathname} />
+        <AccountFooter name={name} />
+      </aside>
+
+      <div className="flex min-h-screen min-w-0 flex-1 flex-col xl:pl-[212px]">
+        <header className="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-[#EADBD1] bg-white px-4 xl:hidden">
+          <Link href="/dashboard" className="flex items-center">
+            <Image
+              src="/bunker-digital-logo-1.svg"
+              alt="Bunker Digital"
+              width={140}
+              height={22}
+              className="h-[22px] w-auto"
+            />
+          </Link>
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            className="grid size-11 place-items-center text-[#1A1614]"
+          >
+            <Menu className="size-5" />
+            <span className="sr-only">Open menu</span>
+          </button>
+        </header>
+
+        {open ? (
+          <div className="fixed inset-0 z-40 xl:hidden">
+            <button
+              type="button"
+              aria-label="Close menu"
+              className="absolute inset-0 bg-[#1A1614]/40"
+              onClick={() => setOpen(false)}
+            />
+            <div className="relative flex h-full w-[240px] flex-col bg-white">
+              <div className="flex items-center justify-between border-b border-[#EADBD1] px-2">
+                <Brand />
+                <button
+                  type="button"
+                  onClick={() => setOpen(false)}
+                  className="grid size-11 place-items-center"
+                >
+                  <X className="size-5" />
+                  <span className="sr-only">Close menu</span>
+                </button>
+              </div>
+              <Nav pathname={pathname} onNavigate={() => setOpen(false)} />
+              <AccountFooter name={name} />
+            </div>
+          </div>
+        ) : null}
+
+        <div className="px-5 py-8 xl:px-10 xl:py-10">{children}</div>
+      </div>
+    </div>
+  );
+}
+
+function Brand() {
+  return (
+    <Link href="/dashboard" className="flex items-center px-5 py-5">
+      <Image
+        src="/bunker-digital-logo-1.svg"
+        alt="Bunker Digital"
+        width={148}
+        height={24}
+        className="h-6 w-auto"
+      />
+    </Link>
+  );
+}
+
+function Nav({
+  pathname,
+  onNavigate,
+}: {
+  pathname: string;
+  onNavigate?: () => void;
+}) {
+  return (
+    <nav className="flex flex-1 flex-col gap-1 px-3">
       {menuItems.map((item) => {
-        const isActive = pathname === item.href;
+        const active = pathname === item.href;
         return (
           <Link
             key={item.href}
             href={item.href}
-            onClick={onItemClick}
+            onClick={onNavigate}
             className={cn(
-              "px-4 py-3 rounded-md text-sm font-medium transition-colors",
-              isActive
-                ? "bg-[var(--color-primary)] text-[var(--color-charcoal)]"
-                : "text-charcoal hover:bg-gray-100 hover:text-charcoal"
+              "rounded-[2px] px-3 py-2 font-heading text-sm font-semibold transition-colors",
+              active
+                ? "bg-[#1F1A17] text-[#FFF6F1]"
+                : "text-[#4A4440] hover:bg-[#FFF6F1] hover:text-[#1A1614]"
             )}
+            aria-current={active ? "page" : undefined}
           >
             {item.title}
           </Link>
@@ -54,59 +139,21 @@ export default function DashboardWrapper({ children }: DashboardWrapperProps) {
       })}
     </nav>
   );
+}
 
+function AccountFooter({ name }: { name: string }) {
   return (
-    <div className="flex min-h-screen bg-gray-50">
-      {/* Desktop Sidebar */}
-      <aside className="hidden xl:flex xl:flex-col xl:w-64 xl:fixed xl:inset-y-0 xl:bg-white xl:border-r xl:border-gray-200">
-        <div className="flex flex-col flex-1 pt-20 pb-4 overflow-y-auto">
-          <div className="flex-1 px-4 space-y-2">
-            <MenuContent />
-          </div>
-          <div className="px-4 pt-4 border-t border-gray-200">
-            <LogoutButtonClient />
-          </div>
-        </div>
-      </aside>
-
-      {/* Main Content */}
-      <div className="flex-1 xl:ml-64">
-        {/* Mobile Header */}
-        <header className="xl:hidden sticky top-0 z-50 bg-white border-b border-gray-200">
-          <div className="flex items-center justify-between px-6 h-16">
-            <h1 className="text-lg font-bold text-charcoal">Dashboard</h1>
-            <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
-              <SheetTrigger asChild>
-                <Button variant="ghost" size="icon" className="xl:hidden">
-                  <Menu className="h-6 w-6" />
-                  <span className="sr-only">Toggle menu</span>
-                </Button>
-              </SheetTrigger>
-              <SheetContent side="left" className="w-64 p-0">
-                <div className="flex flex-col h-full">
-                  <div className="flex items-center justify-between p-4 border-b">
-                    <h2 className="text-lg font-bold text-charcoal">Menu</h2>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      onClick={() => setMobileMenuOpen(false)}
-                    >
-                      <X className="h-6 w-6" />
-                      <span className="sr-only">Close menu</span>
-                    </Button>
-                  </div>
-                  <div className="flex-1 p-4">
-                    <MenuContent onItemClick={() => setMobileMenuOpen(false)} />
-                  </div>
-                </div>
-              </SheetContent>
-            </Sheet>
-          </div>
-        </header>
-
-        {/* Page Content */}
-        <main className="p-6 xl:p-8 xl:pt-20">{children}</main>
-      </div>
+    <div className="border-t border-[#EADBD1] px-5 py-4">
+      <p className="truncate font-heading text-sm font-semibold text-[#1A1614]">
+        {name}
+      </p>
+      <button
+        type="button"
+        onClick={() => signOut({ callbackUrl: "/auth/login" })}
+        className="mt-1 cursor-pointer font-body text-sm text-[#6B615B] hover:text-[#1A1614]"
+      >
+        Log out
+      </button>
     </div>
   );
 }

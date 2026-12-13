@@ -7,7 +7,7 @@ import { draftMode } from "next/headers";
 import WhatsAppBtnWrapper from "@/components/layout/whatsapp-btn-wrapper";
 import Analytics from "@/components/google/analytics";
 // import NavbarDesktop from "@/components/layout/navbar-desktop";
-import Footer from "@/components/layout/footer";
+import SiteFooter from "@/components/layout/site-footer";
 
 /** Bridge script loads only while Next.js draft mode is on. */
 const StoryblokPreviewWrapper = dynamic(() =>
@@ -119,7 +119,7 @@ export default async function RootLayout({
         </Suspense>
         <WhatsAppBtnWrapper />
         <main>{children}</main>
-        <Footer />
+        <SiteFooter />
       </body>
     </html>
   );

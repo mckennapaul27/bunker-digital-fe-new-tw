@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { usePathname } from "next/navigation";
 import dynamic from "next/dynamic";
 
 const WhatsAppBtn = dynamic(() => import("@/components/layout/whatsapp-btn"), {
@@ -8,7 +9,10 @@ const WhatsAppBtn = dynamic(() => import("@/components/layout/whatsapp-btn"), {
 });
 
 export default function WhatsAppBtnWrapper() {
+  const pathname = usePathname();
   const [isVisible, setIsVisible] = useState(false);
+  const hide =
+    pathname.startsWith("/dashboard") || pathname.startsWith("/admin");
 
   useEffect(() => {
     const toggleVisibility = () => {
@@ -23,7 +27,7 @@ export default function WhatsAppBtnWrapper() {
     return () => window.removeEventListener("scroll", toggleVisibility);
   }, []);
 
-  if (!isVisible) return null;
+  if (hide || !isVisible) return null;
 
   return <WhatsAppBtn />;
 }
