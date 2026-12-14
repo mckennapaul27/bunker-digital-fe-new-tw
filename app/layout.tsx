@@ -29,9 +29,15 @@ const openSans = Open_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.bunkerdigital.co.uk"),
   title: "BunkerDigital - Web Design & Digital Marketing Agency",
   description:
     "BunkerDigital is a web design and digital marketing agency that helps businesses grow their online presence.",
+  // "./" resolves against the current path, so every page self-canonicals
+  // on the www host unless that page sets its own canonical.
+  alternates: {
+    canonical: "./",
+  },
 };
 
 const jsonLd = {
