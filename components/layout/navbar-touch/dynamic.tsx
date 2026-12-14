@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import Hamburger from "hamburger-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRight, ChevronDown, Mail, Phone, X } from "lucide-react";
 import WhatsAppIcon from "@/components/icons/whatsapp";
+import HamburgerIcon from "./hamburger-icon";
 import { Button } from "@/components/ui/button";
 import { siteContacts, siteProof } from "@/lib/site";
 
@@ -179,7 +179,7 @@ export default function NavbarTouchDynamic() {
               className="text-white"
               onClick={() => (isOpen ? closeMenu() : openMenu())}
             >
-              <Hamburger toggled={isOpen} size={24} />
+              <HamburgerIcon />
             </button>
           </div>
         </div>
