@@ -6,6 +6,7 @@ import {
   OverviewPage,
   PricingIndex,
   offerJsonLd,
+  overviewJsonLd,
 } from "@/components/pricing/pricing-view";
 import {
   findPackageStory,
@@ -21,6 +22,18 @@ import {
 
 interface PackagePageProps {
   params: Promise<{ slug?: string[] }>;
+}
+
+function JsonLd({ data }: { data: object | null }) {
+  if (!data) return null;
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify(data).replace(/</g, "\\u003c"),
+      }}
+    />
+  );
 }
 
 function storyMeta(story: PricingStory | null, fallback: string): Metadata {
@@ -48,9 +61,9 @@ export async function generateMetadata({ params }: PackagePageProps): Promise<Me
   const { slug } = await params;
   if (!slug?.length) {
     return {
-      title: "Packages | Bunker Digital",
+      title: "Guide Prices for Website, Hosting, Ads and SEO Work",
       description:
-        "Guide prices for Bunker Digital website, hosting, advertising, local SEO, Google Business Profile and email packages.",
+        "Guide prices for Bunker Digital website, hosting, advertising, local SEO, Google Business Profile and business email in the UK.",
     };
   }
   const data = await getPricingData();
@@ -76,7 +89,13 @@ export default async function PackagePage({ params }: PackagePageProps) {
   if (!story) notFound();
 
   if (story.content.component === "package_overview") {
-    return <OverviewPage story={story as PricingStory<PackageOverviewContent>} data={data} />;
+    const overview = story as PricingStory<PackageOverviewContent>;
+    return (
+      <>
+        <JsonLd data={overviewJsonLd(overview, data)} />
+        <OverviewPage story={overview} data={data} />
+      </>
+    );
   }
 
   if (story.content.component === "package_detail") {
@@ -87,17 +106,17 @@ export default async function PackagePage({ params }: PackagePageProps) {
       service.content.price_qualifier,
       service.content.billing_type
     );
-    const jsonLd = offerJsonLd(
-      service.content.display_name,
-      service.content.meta_description || service.content.summary,
-      price
-    );
+    const jsonLd = offerJsonLd({
+      name: service.content.display_name,
+      description: service.content.meta_description || service.content.summary,
+      amount: price,
+      qualifier: service.content.price_qualifier,
+      billing: service.content.billing_type,
+      url: packagePath(story.full_slug),
+    });
     return (
       <>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
-        />
+        <JsonLd data={jsonLd} />
         <DetailPage service={service} data={data} />
       </>
     );
@@ -106,17 +125,17 @@ export default async function PackagePage({ params }: PackagePageProps) {
   if (story.content.component === "pricing_flagship") {
     const flagship = story as PricingStory<PricingFlagshipContent>;
     const price = numericPrice(flagship.content.price_gbp, "from", "one_off");
-    const jsonLd = offerJsonLd(
-      flagship.content.display_name,
-      flagship.content.meta_description || flagship.content.positioning,
-      price
-    );
+    const jsonLd = offerJsonLd({
+      name: flagship.content.display_name,
+      description: flagship.content.meta_description || flagship.content.positioning,
+      amount: price,
+      qualifier: flagship.content.price_qualifier || "from",
+      billing: "one_off",
+      url: packagePath(flagship.full_slug),
+    });
     return (
       <>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
-        />
+        <JsonLd data={jsonLd} />
         <FlagshipPage story={flagship} data={data} />
       </>
     );

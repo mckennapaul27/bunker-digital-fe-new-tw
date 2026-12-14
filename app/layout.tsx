@@ -6,6 +6,7 @@ import dynamic from "next/dynamic";
 import { draftMode } from "next/headers";
 import WhatsAppBtnWrapper from "@/components/layout/whatsapp-btn-wrapper";
 import Analytics from "@/components/google/analytics";
+import { siteProof } from "@/lib/site";
 // import NavbarDesktop from "@/components/layout/navbar-desktop";
 import SiteFooter from "@/components/layout/site-footer";
 
@@ -76,6 +77,13 @@ const jsonLd = {
     "https://www.google.com/search?kgmid=/g/11l6ymcs8q&q=BunkerDigital",
     "https://www.bark.com/en/gb/b/bunkerdigital/Xo0AX/",
   ],
+  aggregateRating: {
+    "@type": "AggregateRating",
+    ratingValue: Number(siteProof.google.score),
+    reviewCount: siteProof.google.reviewCount,
+    bestRating: 5,
+    worstRating: 1,
+  },
   openingHoursSpecification: [
     {
       "@type": "OpeningHoursSpecification",

@@ -12,13 +12,13 @@ import type { Metadata } from "next";
 
 // SEO
 export const metadata: Metadata = {
-  title: "Our Work | Bunker Digital",
+  title: "Recent Work | Websites, Google Ads and SEO Projects",
   description:
-    "Explore our portfolio of successful projects and see the results we've delivered for our clients.",
+    "Explore our portfolio of websites, ads and local SEO projects, and the results we have delivered for small business clients.",
   openGraph: {
-    title: "Our Work | Bunker Digital",
+    title: "Recent Work | Websites, Google Ads and SEO Projects",
     description:
-      "Explore our portfolio of successful projects and see the results we've delivered for our clients.",
+      "Explore our portfolio of websites, ads and local SEO projects, and the results we have delivered for small business clients.",
     images: [
       {
         url: "https://a.storyblok.com/f/288302830974942/1200x630/f1eb2b2497/bunker-digital-office_og.png",

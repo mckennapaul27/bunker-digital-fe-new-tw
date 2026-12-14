@@ -46,6 +46,7 @@ export const siteProof = {
     desktop: "Rated 5.0 from 26 reviews",
     mobile: "Rated 5.0 on Google from 26 reviews",
     score: "5.0",
+    reviewCount: 26,
     detail: "26 Google reviews",
     mobileRest: "from 26 reviews",
     showStars: true,

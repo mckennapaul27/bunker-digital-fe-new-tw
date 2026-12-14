@@ -20,6 +20,8 @@ import {
   type CompareColumn,
   type CompareGroup,
 } from "@/components/pricing/comparison";
+import PackageCaseStudies from "@/components/pricing/package-case-studies";
+import PackageFaqs from "@/components/pricing/package-faqs";
 import {
   QUOTE_HREF,
   comparisonRows,
@@ -539,7 +541,8 @@ function TierCard({
   const price = priceParts(service.content);
   const href = linkToDetails ? serviceHref(service) : null;
   const ideal = idealForLines(service.content.ideal_for);
-  const chip = scopeChip(service.content);
+  const chip =
+    service.content.family === "local_seo" ? "" : scopeChip(service.content);
   const feature = emphasis === "feature";
   const wide = emphasis === "wide";
   const support = emphasis === "support" || wide;
@@ -880,6 +883,17 @@ function categoryPrice(
   };
 }
 
+const UNLISTED_PACKAGE_SERVICES = new Set([
+  "additional-platform-setup",
+  "additional-platform-management",
+]);
+
+function listedPackageServices(data: PricingData, value: unknown) {
+  return resolveServices(data, value).filter(
+    (service) => !UNLISTED_PACKAGE_SERVICES.has(service.content.service_id),
+  );
+}
+
 function categoryCount(services: PricingStory<PricingServiceContent>[]) {
   const family = services[0]?.content.family;
   const noun =
@@ -989,7 +1003,7 @@ export function PricingIndex({ data }: { data: PricingData }) {
               const Icon = categoryIcon(href);
               const logo = categoryLogo(href);
               const price = categoryPrice(story, data);
-              const services = resolveServices(data, story.content.services);
+              const services = listedPackageServices(data, story.content.services);
               return (
                 <Link
                   key={story.uuid}
@@ -1158,9 +1172,7 @@ function SpendTable({
               className={index % 2 === 0 ? "bg-white" : "bg-[#FFF6F1]"}
             >
               <th className="px-5 py-3.5 text-left font-medium">
-                {service.content.service_id === "additional-platform-management"
-                  ? "Additional advertising platform"
-                  : service.content.price_context}
+                {service.content.price_context}
               </th>
               <td className="px-5 py-3.5 font-heading font-semibold">
                 {formatServicePrice(service.content)}
@@ -1187,10 +1199,6 @@ function AdsManagement({
   const bands = services.filter((service) =>
     service.content.service_id.startsWith("ads-management-"),
   );
-  const extra = services.find(
-    (service) =>
-      service.content.service_id === "additional-platform-management",
-  );
   const microsoft = serviceById(data, "microsoft-ads-management");
   const google = bands[0];
   const cards = [
@@ -1214,16 +1222,6 @@ function AdsManagement({
           total: 4,
         }
       : null,
-    extra
-      ? {
-          service: extra,
-          title: extra.content.display_name,
-          price: formatServicePrice(extra.content),
-          context: extra.content.price_context || "",
-          index: 1,
-          total: 4,
-        }
-      : null,
   ].filter((card): card is NonNullable<typeof card> => card !== null);
 
   return (
@@ -1238,7 +1236,7 @@ function AdsManagement({
           </p>
         ) : null}
       </div>
-      <div className="mt-8 grid gap-4 lg:grid-cols-3">
+      <div className="mt-8 grid gap-4 lg:grid-cols-2">
         {cards.map((card) => {
           const tier = TIER_STYLES[card.index];
           const ideal = idealForLines(card.service.content.ideal_for);
@@ -1292,12 +1290,12 @@ function AdsManagement({
       </div>
       <h3 className="mt-14 font-heading text-2xl font-bold">Management fees</h3>
       <div className="mt-4">
-        <SpendTable services={[...bands, ...(extra ? [extra] : [])]} />
+        <SpendTable services={bands} />
       </div>
       <div className="mt-14">
         <ComparisonBlock
           title="Compare management"
-          services={services}
+          services={bands}
           data={data}
         />
       </div>
@@ -1312,8 +1310,8 @@ export function OverviewPage({
   story: PricingStory<PackageOverviewContent>;
   data: PricingData;
 }) {
-  const services = resolveServices(data, story.content.services);
-  const secondary = resolveServices(data, story.content.secondary_services);
+  const services = listedPackageServices(data, story.content.services);
+  const secondary = listedPackageServices(data, story.content.secondary_services);
   const flagships = resolveFlagships(data, story.content.flagships);
   const adsManagement =
     secondary.length > 0 &&
@@ -1385,6 +1383,8 @@ export function OverviewPage({
           embedded={services.length > 0}
         />
       ) : null}
+      <PackageCaseStudies fullSlug={story.full_slug} />
+      <PackageFaqs path={packagePath(story.full_slug)} />
     </div>
   );
 }
@@ -1903,7 +1903,7 @@ export function DetailPage({
           {hosting ? (
             <div>
               <h2 className="font-heading text-[28px] font-bold leading-[1.08]">
-                Optional monthly service
+                Hosting and maintenance
               </h2>
 
               <div className="mt-4">
@@ -2009,6 +2009,7 @@ export function DetailPage({
           </div>
         </section>
       ) : null}
+      <PackageFaqs path={service.content.detail_path || ""} />
     </div>
   );
 }
@@ -2194,12 +2195,8 @@ export function FlagshipPage({
           {optional.length > 0 ? (
             <div>
               <h2 className="font-heading text-[28px] font-bold leading-[1.08]">
-                Optional monthly services
+                Monthly services
               </h2>
-              <p className="mt-1 text-[15px] text-[#4A4440]">
-                These are separate choices. The package price does not include
-                them.
-              </p>
               <div className="mt-4 flex flex-col gap-4">
                 {optional.map((service) => {
                   const amount = numericPrice(
@@ -2247,30 +2244,199 @@ export function FlagshipPage({
           save={saving}
         />
       </section>
+      <PackageFaqs path={packagePath(story.full_slug)} />
     </div>
   );
 }
 
-export function offerJsonLd(
-  name: string,
-  description: string | undefined,
-  price: number | null,
-) {
+const SITE_URL = "https://www.bunkerdigital.co.uk";
+const BUSINESS_ID = `${SITE_URL}/#bunker-digital`;
+
+function absoluteUrl(path: string) {
+  if (path.startsWith("http://") || path.startsWith("https://")) return path;
+  return `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
+}
+
+type GuidePrice = {
+  name: string;
+  description?: string;
+  amount: number;
+  qualifier?: string;
+  billing?: string;
+  url: string;
+};
+
+function guideOffer(price: GuidePrice, itemOffered: boolean) {
+  const from = price.qualifier === "from";
+  const monthly = price.billing === "monthly";
+  const priceSpecification = monthly
+    ? {
+        "@type": "UnitPriceSpecification",
+        price: price.amount,
+        priceCurrency: "GBP",
+        ...(from ? { minPrice: price.amount } : {}),
+        referenceQuantity: {
+          "@type": "QuantitativeValue",
+          value: 1,
+          unitCode: "MON",
+        },
+      }
+    : {
+        "@type": "PriceSpecification",
+        price: price.amount,
+        priceCurrency: "GBP",
+        ...(from ? { minPrice: price.amount } : {}),
+      };
+
+  return {
+    "@type": "Offer",
+    name: price.name,
+    url: price.url,
+    price: price.amount,
+    priceCurrency: "GBP",
+    priceSpecification,
+    description: from
+      ? "Starting guide price. The final quotation confirms the scope."
+      : "Guide price. The final quotation confirms the scope.",
+    ...(itemOffered
+      ? {
+          itemOffered: {
+            "@type": "Service",
+            name: price.name,
+            ...(price.description ? { description: price.description } : {}),
+          },
+        }
+      : {}),
+  };
+}
+
+function pricedService(
+  service: PricingStory<PricingServiceContent>,
+  url: string,
+): GuidePrice | null {
+  const amount = numericPrice(
+    service.content.price_gbp,
+    service.content.price_qualifier,
+    service.content.billing_type,
+  );
+  if (amount === null) return null;
+  return {
+    name: service.content.display_name,
+    description: service.content.price_context?.trim() || service.content.summary,
+    amount,
+    qualifier: service.content.price_qualifier,
+    billing: service.content.billing_type,
+    url,
+  };
+}
+
+export function offerJsonLd(input: {
+  name: string;
+  description?: string;
+  amount: number | null;
+  qualifier?: string;
+  billing?: string;
+  url: string;
+}) {
+  const url = absoluteUrl(input.url);
   const offer =
-    price === null
+    input.amount === null
       ? undefined
-      : {
-          "@type": "Offer",
-          priceCurrency: "GBP",
-          price: String(price),
-          description: "Guide price. The final quotation confirms the scope.",
-        };
+      : guideOffer(
+          {
+            name: input.name,
+            description: input.description,
+            amount: input.amount,
+            qualifier: input.qualifier,
+            billing: input.billing,
+            url,
+          },
+          false,
+        );
   return {
     "@context": "https://schema.org",
     "@type": "Service",
-    name,
-    description,
-    provider: { "@id": "https://www.bunkerdigital.co.uk/#bunker-digital" },
+    "@id": `${url}#service`,
+    name: input.name,
+    description: input.description,
+    url,
+    provider: { "@id": BUSINESS_ID },
     ...(offer ? { offers: offer } : {}),
+  };
+}
+
+export function overviewJsonLd(
+  story: PricingStory<PackageOverviewContent>,
+  data: PricingData,
+) {
+  const pageUrl = absoluteUrl(packagePath(story.full_slug));
+  const services = listedPackageServices(data, story.content.services);
+  const secondary = listedPackageServices(data, story.content.secondary_services);
+  const flagships = resolveFlagships(data, story.content.flagships);
+  const adsManagement =
+    secondary.length > 0 &&
+    secondary.every((service) => service.content.family === "ads_management");
+  const ongoing = secondary.find(
+    (service) => service.content.service_id === "gbp-ongoing-management",
+  );
+  const detailLinks = Boolean(story.content.show_detail_links);
+  const prices: GuidePrice[] = [];
+  const seen = new Set<string>();
+
+  function add(price: GuidePrice | null) {
+    if (!price) return;
+    const key = `${price.url}|${price.name}|${price.amount}|${price.billing ?? ""}`;
+    if (seen.has(key)) return;
+    seen.add(key);
+    prices.push(price);
+  }
+
+  for (const service of services) {
+    const path =
+      detailLinks && service.content.detail_path
+        ? service.content.detail_path
+        : pageUrl;
+    add(pricedService(service, absoluteUrl(path)));
+  }
+
+  if (adsManagement) {
+    for (const service of secondary) {
+      if (!service.content.service_id.startsWith("ads-management-")) continue;
+      add(pricedService(service, pageUrl));
+    }
+    const microsoft = serviceById(data, "microsoft-ads-management");
+    if (microsoft) add(pricedService(microsoft, pageUrl));
+  }
+
+  if (ongoing) add(pricedService(ongoing, pageUrl));
+
+  for (const flagship of flagships) {
+    const amount = numericPrice(flagship.content.price_gbp, "from", "one_off");
+    if (amount === null) continue;
+    add({
+      name: flagship.content.display_name,
+      description: flagship.content.positioning || flagship.content.summary,
+      amount,
+      qualifier: "from",
+      billing: "one_off",
+      url: absoluteUrl(packagePath(flagship.full_slug)),
+    });
+  }
+
+  if (prices.length === 0) return null;
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${pageUrl}#service`,
+    name: story.content.display_name,
+    description: story.content.meta_description || story.content.introduction,
+    url: pageUrl,
+    provider: { "@id": BUSINESS_ID },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: story.content.display_name,
+      itemListElement: prices.map((price) => guideOffer(price, true)),
+    },
   };
 }

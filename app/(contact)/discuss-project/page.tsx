@@ -27,9 +27,9 @@ const nextSteps = [
 ];
 
 export async function generateMetadata(): Promise<Metadata> {
-  const title = "Discuss Your Project | Bunker Digital";
+  const title = "Discuss Your Website, Google Ads or Local SEO Project";
   const description =
-    "Answer a few short questions about your project and we'll get back to you with a tailored proposal.";
+    "Answer a few short questions about your website, ads or local SEO project and we'll come back with a clear, tailored proposal.";
 
   return {
     title,

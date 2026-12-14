@@ -10,13 +10,13 @@ import type {
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Client Testimonials | Bunker Digital",
+  title: "Client Testimonials from Google Reviews and Bark Hires",
   description:
-    "We have a 5 star reputation on Bark and Google with over 30+ verified hires on Bark.",
+    "We have a 5 star reputation on Google and Bark, with over 30 verified hires and reviews from recent client projects too.",
   openGraph: {
-    title: "Client Testimonials | Bunker Digital",
+    title: "Client Testimonials from Google Reviews and Bark Hires",
     description:
-      "We have a 5 star reputation on Bark and Google with over 30+ verified hires on Bark.",
+      "We have a 5 star reputation on Google and Bark, with over 30 verified hires and reviews from recent client projects too.",
     images: [
       {
         url: "https://a.storyblok.com/f/288302830974942/1200x630/f1eb2b2497/bunker-digital-office_og.png",

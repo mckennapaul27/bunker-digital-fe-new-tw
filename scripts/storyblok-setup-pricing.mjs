@@ -272,7 +272,7 @@ const websiteExclusions = {
     "Google Ads or Microsoft Ads campaign setup, management and advertising spend",
     "Meta Ads or ChatGPT Ads management",
     "Guaranteed rankings, AI citations, leads or revenue",
-    "Hosting, unless the optional Professional Hosting plan is selected",
+    "Hosting, unless Professional Hosting is selected",
   ]),
 };
 
@@ -320,7 +320,7 @@ const services = [
     ]),
     exclusions: websiteExclusions.starter,
     conditions:
-      "Guide price for a typical straightforward site. Hosting is optional at £15/month. Domain renewal is separate.",
+      "Guide price for a typical straightforward site. Domain renewal is separate.",
     meta_title: "Starter Website | From £250 | Bunker Digital",
     meta_description:
       "A professional starter website for a new or small business. Up to 5 pages, from £250. Content, contact forms and SEO foundations included.",
@@ -354,7 +354,7 @@ const services = [
     ]),
     exclusions: websiteExclusions.essential,
     conditions:
-      "Guide price for a typical professional presence. Optional Professional Hosting is £25/month. This is not a full search-acquisition strategy.",
+      "Guide price for a typical professional presence. This is not a full search-acquisition strategy.",
     meta_title: "Essential Business Website | From £595 | Bunker Digital",
     meta_description:
       "A professional business website with a CMS, analytics and enquiry tracking. Up to 10 pages, from £595.",
@@ -388,7 +388,7 @@ const services = [
     ]),
     exclusions: websiteExclusions.professional,
     conditions:
-      "Guide price for a typical professional business site. A 25-page site is not 25 individually researched SEO landing pages. Optional hosting is £25/month.",
+      "Guide price for a typical professional business site. A 25-page site is not 25 individually researched SEO landing pages.",
     meta_title: "Professional Business Website | From £995 | Bunker Digital",
     meta_description:
       "A more bespoke business website with advanced content management and enhanced SEO foundations. Up to 25 pages, from £995.",
@@ -461,10 +461,10 @@ const services = [
       "Ongoing SEO, advertising management, business email and domain renewal",
     ]),
     conditions:
-      "Optional. A website package does not require this plan. Fair usage applies. Monitoring and recovery claims must match the process actually in place.",
+      "Fair usage applies. Monitoring and recovery claims must match the process actually in place.",
     meta_title: "Essential Hosting & Maintenance | £15/month | Bunker Digital",
     meta_description:
-      "Optional managed hosting for a smaller static website. £15 a month, with a direct point of contact and reasonable content amendments.",
+      "Managed hosting for a smaller static website. £15 a month, with a direct point of contact and reasonable content amendments.",
   },
   {
     id: "professional-hosting",
@@ -497,10 +497,10 @@ const services = [
       "Business email administration and domain renewal",
     ]),
     conditions:
-      "Optional, with no long-term contract. Amendments are subject to fair usage. Exceptionally complex hosting is quoted separately.",
+      "No long-term contract. Amendments are subject to fair usage. Exceptionally complex hosting is quoted separately.",
     meta_title: "Professional Hosting & Maintenance | £25/month | Bunker Digital",
     meta_description:
-      "Optional managed hosting for a CMS or multi-page business website. £25 a month, including CMS support and broader content amendments.",
+      "Managed hosting for a CMS or multi-page business website. £25 a month, including CMS support and broader content amendments.",
   },
   {
     id: "standard-campaign-setup",
@@ -1003,7 +1003,7 @@ const flagships = [
     included_note:
       "The comparable individual total is the Essential Business Website, Google Business Profile setup and one business mailbox. Setup includes the initial profile optimisation, so that fee is not added again. A new business often will not need the website migration work included in Essential.",
     optional_note:
-      "Professional Hosting & Maintenance is £25/month and is recommended, not required. Advertising management and Local SEO can be added later. They are not part of the £695 price.",
+      "Professional hosting is £25 a month. Google Ads management and local SEO can be added later.",
     meta_title: "New Business Launch | From £695 | Bunker Digital",
     meta_description:
       "A new business website, Google Business Profile and professional email. From £695, compared with £770 bought separately.",
@@ -1031,7 +1031,7 @@ const flagships = [
     included_note:
       "The comparable individual total is the Professional Business Website and optimisation of one existing Google Business Profile. If the business has no profile, setup can replace optimisation at the same £100 value. Email migration is quoted separately.",
     optional_note:
-      "Professional Hosting & Maintenance is £25/month and is recommended, not required. Local SEO and advertising are separate.",
+      "Local SEO and Google Ads can be added once the new site is live.",
     meta_title: "Business Relaunch | From £995 | Bunker Digital",
     meta_description:
       "A professional website rebuild and Google Business Profile optimisation. From £995, compared with £1,095 bought separately.",
@@ -1064,7 +1064,7 @@ const flagships = [
     included_note:
       "The comparable individual total is the Lead Generation Website, standard Google Ads setup, one Google Business Profile service and one business mailbox. Profile setup or optimisation is chosen to match the business, and only one £100 profile fee is included. The saving allows for research and tracking work that the website and the campaign share.",
     optional_note:
-      "Three optional subscriptions are shown separately: Professional Hosting at £25/month, Google Ads management from £125/month, and Local SEO Essentials at £150/month. None of them is required. All three at the lowest advertising spend is £300/month. Advertising spend and provider licences are separate. Local SEO Growth is available later. Essentials is the recommended starting subscription.",
+      "At the lowest advertising band, these three come to £300 a month together. Advertising spend and the email provider's licence are extra. Local SEO Growth can replace Essentials later.",
     meta_title: "Ultimate Growth Package | From £1,695 | Bunker Digital",
     meta_description:
       "A lead generation website, Google Ads setup, Google Business Profile and business email. From £1,695.",
@@ -1092,7 +1092,7 @@ const flagships = [
     included_note:
       "The comparable individual total is campaign setup with dedicated landing pages and one Google Business Profile service. Setup or optimisation is chosen to match the business. The package is not a full website, a CMS build or an SEO programme, and it does not include business email.",
     optional_note:
-      "Google Ads management starts at £125/month and is not included in the £445 setup. Dedicated landing page hosting and reasonable amendments are included only while management stays active. There is no separate £15 hosting fee for those pages. Advertising spend is extra.",
+      "Landing page hosting and reasonable amendments continue while ads management stays active. Advertising spend is paid to Google.",
     meta_title: "Lead Generation Starter | From £445 | Bunker Digital",
     meta_description:
       "Google Ads setup with dedicated landing pages and a Google Business Profile. From £445, without a full website rebuild.",
@@ -1206,7 +1206,7 @@ const featureFamilies = [
     ],
     rows: [
       ["website.pages", "Pages", "Up to 5", "Up to 10", "Up to 25", "Up to 75"],
-      ["website.hosting", "Optional hosting", "£15/mo", "£25/mo", "£25/mo", "£25/mo"],
+      ["website.hosting", "Hosting", "£15/mo", "£25/mo", "£25/mo", "£25/mo"],
       ["website.content-writing", "Content writing", "", "", "", ""],
       ["website.mobile", "Mobile responsive", "", "", "", ""],
       ["website.performance", "Performance optimisation", "", "", "", ""],
@@ -1308,11 +1308,11 @@ const featureFamilies = [
       ["local-seo.internal-linking", "Internal linking improvements", "", "", ""],
       ["local-seo.reporting", "Monthly reporting", "", "", ""],
       ["local-seo.direct-contact", "Direct point of contact", "", "", ""],
+      ["local-seo.aeo", "AEO & GEO optimisation", "", "", ""],
       ["local-seo.competitor-research", "Ongoing competitor research", null, "", ""],
       ["local-seo.citations", "Local citation management", null, "", ""],
       ["local-seo.keyword-opportunities", "Proactive keyword research", null, "", ""],
       ["local-seo.geographical-strategy", "Geographical expansion strategy", null, "", ""],
-      ["local-seo.aeo", "AEO & GEO optimisation", "Foundational", "Ongoing", "Advanced"],
       ["local-seo.content-gaps", "Content gap analysis", null, null, ""],
       ["local-seo.cro", "Conversion rate optimisation", null, null, ""],
       ["local-seo.ai-monitoring", "AI search visibility monitoring", null, null, ""],
@@ -1340,11 +1340,11 @@ const featureFamilies = [
     ids: ["business-email-setup", "business-email-migration"],
     rows: [
       ["email.one-mailbox", "One new mailbox", "", null],
-      ["email.provider-setup", "Provider account setup", "", "Destination provider"],
-      ["email.aliases", "Aliases within the standard scope", "", null],
+      ["email.provider-setup", "Provider account setup", "", ""],
+      ["email.aliases", "Aliases within the standard scope", "", ""],
       ["email.dns", "Domain, DNS and mail routing", "", ""],
       ["email.authentication", "SPF, DKIM and DMARC", "", ""],
-      ["email.access", "Desktop and mobile access", "", null],
+      ["email.access", "Desktop and mobile access", "", ""],
       ["email.testing", "Send and receive testing", "", ""],
       ["email.assessment", "Assessment of the existing email system", null, ""],
       ["email.historical-mail", "Historical email migration", null, ""],
@@ -1831,12 +1831,24 @@ async function syncOverviewRelations(serviceUuids) {
   const ads = await api(`/stories/${adsListed.id}`);
   const adsContent = { ...ads.story.content };
   const adsIntroduction =
-    "Google Ads and Microsoft Ads use the same management fee, based on monthly advertising spend. Managing both platforms adds the additional platform fee. Every spend band includes the same management work.";
-  if (adsContent.secondary_introduction === adsIntroduction) {
+    "Google Ads and Microsoft Ads use the same management fee, based on monthly advertising spend. Every spend band includes the same management work.";
+  const hidden = ["additional-platform-setup", "additional-platform-management"].map((id) =>
+    serviceUuids.get(id),
+  );
+  const nextServices = storyUuids(adsContent.services).filter((id) => !hidden.includes(id));
+  const nextSecondary = storyUuids(adsContent.secondary_services).filter(
+    (id) => !hidden.includes(id),
+  );
+  const servicesSame =
+    nextServices.join(",") === storyUuids(adsContent.services).join(",") &&
+    nextSecondary.join(",") === storyUuids(adsContent.secondary_services).join(",");
+  if (adsContent.secondary_introduction === adsIntroduction && servicesSame) {
     console.log("Google Ads overview current");
     return;
   }
   adsContent.secondary_introduction = adsIntroduction;
+  adsContent.services = nextServices;
+  adsContent.secondary_services = nextSecondary;
   await putStory(ads, adsContent);
   console.log("Updated Google Ads overview");
 }
@@ -1993,11 +2005,11 @@ async function main() {
   await overview("Hosting", "hosting", {
     display_name: "Hosting and maintenance",
     introduction:
-      "Optional managed hosting for a Bunker Digital website. Both plans include the same core technical care and a direct point of contact. You can host the site elsewhere.",
+      "Managed hosting for a Bunker Digital website. Both plans include the same core technical care and a direct point of contact. You can host the site elsewhere.",
     services: ["essential-hosting", "professional-hosting"].map((id) => serviceUuids.get(id)),
     meta_title: "Website Hosting and Maintenance | Bunker Digital",
     meta_description:
-      "Optional website hosting and maintenance. Essential is £15 a month. Professional is £25 a month.",
+      "Managed hosting for a Bunker Digital website. Essential is £15 a month. Professional is £25 a month.",
   });
 
   await overview("Google Ads", "google-ads", {
@@ -2007,17 +2019,15 @@ async function main() {
     services: [
       "standard-campaign-setup",
       "campaign-setup-with-landing-pages",
-      "additional-platform-setup",
     ].map((id) => serviceUuids.get(id)),
     secondary_heading: "Monthly management",
     secondary_introduction:
-      "Every spend band includes the same management work. A second platform uses the combined spend for the base fee, plus the additional platform fee.",
+      "Google Ads and Microsoft Ads use the same management fee, based on monthly advertising spend. Every spend band includes the same management work.",
     secondary_services: [
       "ads-management-500",
       "ads-management-1000",
       "ads-management-10000",
       "ads-management-over-10000",
-      "additional-platform-management",
     ].map((id) => serviceUuids.get(id)),
     meta_title: "Google Ads Packages | Bunker Digital",
     meta_description:
@@ -2068,7 +2078,7 @@ async function main() {
       component: "package_overview",
       display_name: "Flagship packages",
       introduction:
-        "Four packages for a specific business situation. Each one is built from individual services, with the standalone prices and the saving shown. Monthly services are optional.",
+        "Four packages for a specific business situation. Each one is built from individual services, with the standalone prices and the saving shown.",
       services: [],
       show_detail_links: false,
       secondary_heading: "",

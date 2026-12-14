@@ -13,13 +13,13 @@ import {
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Insights | Bunker Digital",
+  title: "Practical Insights on Websites, Ads and Local Search",
   description:
-    "Latest insights, tips, and strategies to help your business grow online.",
+    "Practical notes on websites, Google Ads, local SEO and the work of getting a small business found by nearby customers online.",
   openGraph: {
-    title: "Insights | Bunker Digital",
+    title: "Practical Insights on Websites, Ads and Local Search",
     description:
-      "Latest insights, tips, and strategies to help your business grow online.",
+      "Practical notes on websites, Google Ads, local SEO and the work of getting a small business found by nearby customers online.",
     images: [
       {
         url: "https://a.storyblok.com/f/288302830974942/1200x630/f1eb2b2497/bunker-digital-office_og.png",

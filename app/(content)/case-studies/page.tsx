@@ -11,13 +11,13 @@ import TrustBar from "@/components/sections/trust-bar";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Case Studies | Bunker Digital",
+  title: "Case Studies | Websites, Google Ads and Local Search",
   description:
-    "Learn how we've helped businesses like yours grow their online presence and attract more customers.",
+    "See how new websites, Google Ads and local SEO have helped small businesses win more enquiries across the UK in practice.",
   openGraph: {
-    title: "Case Studies | Bunker Digital",
+    title: "Case Studies | Websites, Google Ads and Local Search",
     description:
-      "Learn how we've helped businesses like yours grow their online presence and attract more customers.",
+      "See how new websites, Google Ads and local SEO have helped small businesses win more enquiries across the UK in practice.",
     images: [
       {
         url: "https://a.storyblok.com/f/288302830974942/1200x630/f1eb2b2497/bunker-digital-office_og.png",

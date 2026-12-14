@@ -20,6 +20,11 @@ const LEGAL_PAGE_DESCRIPTIONS: Record<string, string> = {
     "How Bunker Digital Limited collects, uses and protects personal data from clients and website visitors, and the rights you have over it.",
 };
 
+/** The visible heading is short. This is the document title only. */
+const LEGAL_PAGE_TITLES: Record<string, string> = {
+  "privacy-policy": "Privacy Policy | How Bunker Digital Uses Your Data",
+};
+
 function resolveLegalDescription(
   slug: string,
   title: string,
@@ -70,7 +75,11 @@ export async function generateMetadata({
   }
 
   const metaData = getMetaData(legalPage);
-  const title = metaData?.title || legalPage.content?.title || legalPage.name;
+  const title =
+    metaData?.title ||
+    LEGAL_PAGE_TITLES[slug] ||
+    legalPage.content?.title ||
+    legalPage.name;
   const description = resolveLegalDescription(slug, title, metaData?.description);
 
   return {

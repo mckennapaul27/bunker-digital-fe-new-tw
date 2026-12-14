@@ -43,9 +43,9 @@ const channels = [
 ];
 
 export async function generateMetadata(): Promise<Metadata> {
-  const title = "Contact Us | Bunker Digital";
+  const title = "Contact Bunker Digital about Websites, Ads and SEO";
   const description =
-    "Whether it's a question, a change to your website or something new, send us a message and we'll get back to you.";
+    "Whether it's a question, a change to your website or something new, send us a message and we'll get back to you from Stockport.";
 
   return {
     title,

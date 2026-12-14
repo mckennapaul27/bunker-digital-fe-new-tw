@@ -74,6 +74,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     },
     {
+      url: `${baseUrl}/services`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
       url: `${baseUrl}/testimonials`,
       lastModified: new Date(),
       changeFrequency: "monthly",
@@ -142,7 +148,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   });
 
   // Service pages
-  const servicePages: MetadataRoute.Sitemap = services.map((service) => {
+  const servicePages: MetadataRoute.Sitemap = services
+    .filter((service) => service.slug !== "services")
+    .map((service) => {
     let lastModified = new Date();
     if (service.published_at) {
       const publishedAt =
