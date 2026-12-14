@@ -91,7 +91,9 @@ function Photo({
   className: string;
 }) {
   return (
-    <span className={`relative block shrink-0 overflow-hidden rounded-full ${className}`}>
+    <span
+      className={`relative block shrink-0 overflow-hidden rounded-full ${className}`}
+    >
       <Image
         src={src}
         alt={alt}
@@ -104,19 +106,25 @@ function Photo({
   );
 }
 
-export default function AboutSection({ data }: { data: AboutSectionComponent }) {
+export default function AboutSection({
+  data,
+}: {
+  data: AboutSectionComponent;
+}) {
   const stats = data.stats || [];
   const stack = (data.stack || []).filter((item) => item.label);
   const photo = data.photo?.filename;
   const photoAlt = data.photo?.alt || data.name || "";
 
   return (
-    <section className="bg-white pt-14 pb-16 lg:py-[7.5rem]">
+    <section className="bg-white pt-28 pb-16 lg:py-[7.5rem]">
       <div className="container mx-auto px-6 xl:px-12">
         <div className="grid items-start gap-[18px] lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-24">
           <div className="order-1 lg:sticky lg:top-24 lg:order-2">
             <div className="flex items-center gap-3.5 rounded-[2px] border border-[#F0E2D9] bg-[#FFF6F1] p-3.5 lg:hidden">
-              {photo ? <Photo src={photo} alt={photoAlt} className="size-14" /> : null}
+              {photo ? (
+                <Photo src={photo} alt={photoAlt} className="size-14" />
+              ) : null}
               <div className="flex min-w-0 flex-col">
                 {data.name ? (
                   <span className="font-heading text-base font-bold text-[#1A1614]">
@@ -124,7 +132,9 @@ export default function AboutSection({ data }: { data: AboutSectionComponent }) 
                   </span>
                 ) : null}
                 {data.role ? (
-                  <span className="font-body text-[13px] text-[#6B615B]">{data.role}</span>
+                  <span className="font-body text-[13px] text-[#6B615B]">
+                    {data.role}
+                  </span>
                 ) : null}
               </div>
             </div>
@@ -139,7 +149,11 @@ export default function AboutSection({ data }: { data: AboutSectionComponent }) 
                   className="pointer-events-none absolute -top-[30px] -right-[30px] w-[140px] opacity-10"
                 />
                 {photo ? (
-                  <Photo src={photo} alt={photoAlt} className="relative size-[84px]" />
+                  <Photo
+                    src={photo}
+                    alt={photoAlt}
+                    className="relative size-[84px]"
+                  />
                 ) : null}
                 <div className="relative flex flex-col gap-0.5">
                   {data.name ? (
@@ -148,11 +162,16 @@ export default function AboutSection({ data }: { data: AboutSectionComponent }) 
                     </span>
                   ) : null}
                   {data.role ? (
-                    <span className="font-body text-sm text-[#6B615B]">{data.role}</span>
+                    <span className="font-body text-sm text-[#6B615B]">
+                      {data.role}
+                    </span>
                   ) : null}
                   {data.location ? (
                     <span className="mt-1 flex items-center gap-1.5 font-body text-[13px] text-[#4A4440]">
-                      <MapPin className="size-3.5 text-[#D2552B]" aria-hidden="true" />
+                      <MapPin
+                        className="size-3.5 text-[#D2552B]"
+                        aria-hidden="true"
+                      />
                       {data.location}
                     </span>
                   ) : null}

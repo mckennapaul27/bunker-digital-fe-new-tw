@@ -1,4 +1,5 @@
 import { MetadataRoute } from "next";
+import { getPricingData, packagePath } from "@/lib/pricing";
 import {
   getCaseStudies,
   getServices,
@@ -216,6 +217,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     };
   });
 
+  const packagePages = await getPackagePages(baseUrl);
+
   // Fetch location pages
   const locationPagesData = await getAllLocationPages();
   const locationPages: MetadataRoute.Sitemap = locationPagesData.map(
@@ -234,6 +237,49 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...servicePages,
     ...blogPostPages,
     ...legalPagesSitemap,
+    ...packagePages,
     ...locationPages,
   ];
+}
+
+const PACKAGE_PAGE_COMPONENTS = new Set([
+  "package_overview",
+  "package_detail",
+  "pricing_flagship",
+]);
+
+async function getPackagePages(baseUrl: string): Promise<MetadataRoute.Sitemap> {
+  const pages: MetadataRoute.Sitemap = [
+    {
+      url: `${baseUrl}/packages`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+  ];
+
+  try {
+    const data = await getPricingData();
+    for (const story of data.packages) {
+      if (!PACKAGE_PAGE_COMPONENTS.has(story.content.component)) continue;
+      const path = packagePath(story.full_slug);
+      if (path === "/packages") continue;
+      const publishedAt = (
+        story as { published_at?: string | number | null }
+      ).published_at;
+      pages.push({
+        url: `${baseUrl}${path}`,
+        lastModified:
+          typeof publishedAt === "string" || typeof publishedAt === "number"
+            ? new Date(publishedAt)
+            : new Date(),
+        changeFrequency: "monthly",
+        priority: story.content.component === "package_overview" ? 0.8 : 0.7,
+      });
+    }
+  } catch (error) {
+    console.error("Error fetching package pages for sitemap:", error);
+  }
+
+  return pages;
 }

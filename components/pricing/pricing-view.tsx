@@ -498,11 +498,19 @@ function TierMeter({
   );
 }
 
-function CheckItem({ children }: { children: ReactNode }) {
+function CheckItem({
+  children,
+  featured = false,
+}: {
+  children: ReactNode;
+  featured?: boolean;
+}) {
   return (
-    <li className="flex gap-2.5 text-sm leading-snug text-[#3A332F]">
+    <li
+      className={`flex gap-2.5 text-sm leading-snug text-[#3A332F] ${featured ? "xl:text-[#E6DCD6]" : ""}`}
+    >
       <Check
-        className="mt-0.5 size-3.5 shrink-0 text-[#D2552B]"
+        className={`mt-0.5 size-3.5 shrink-0 text-[#D2552B] ${featured ? "xl:text-[#FA7D54]" : ""}`}
         aria-hidden="true"
       />
       <span>{children}</span>
@@ -510,81 +518,171 @@ function CheckItem({ children }: { children: ReactNode }) {
   );
 }
 
+type CardEmphasis = "feature" | "wide" | "support";
+
 function TierCard({
   service,
   index,
   total,
   linkToDetails,
+  emphasis,
+  className,
 }: {
   service: PricingStory<PricingServiceContent>;
   index: number;
   total: number;
   linkToDetails: boolean;
+  emphasis?: CardEmphasis;
+  className?: string;
 }) {
   const tier = tierStyle(index, total);
   const price = priceParts(service.content);
   const href = linkToDetails ? serviceHref(service) : null;
   const ideal = idealForLines(service.content.ideal_for);
   const chip = scopeChip(service.content);
+  const feature = emphasis === "feature";
+  const wide = emphasis === "wide";
+  const support = emphasis === "support" || wide;
 
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-[2px] border border-[#F0E2D9] bg-white">
-      <div className={`flex flex-col gap-3.5 px-6 py-7 ${tier.header}`}>
-        <div className="flex items-center justify-between gap-3">
+    <article
+      className={`flex h-full flex-col overflow-hidden rounded-[2px] border border-[#F0E2D9] bg-white ${
+        wide ? "xl:grid xl:grid-cols-2 xl:border-[#E2643A] xl:bg-[#FA7D54]" : ""
+      } ${feature ? "xl:border-[#1A1614] xl:bg-[#1A1614]" : ""} ${className || ""}`}
+    >
+      <div
+        className={`relative flex flex-col gap-3.5 overflow-hidden px-6 py-7 ${tier.header} ${
+          feature ? "xl:flex-1 xl:justify-between xl:gap-8 xl:px-8 xl:py-9" : ""
+        } ${wide ? "xl:h-full xl:justify-center" : ""}`}
+      >
+        {feature ? (
+          <Mark className="pointer-events-none absolute top-1/2 -right-20 hidden w-[460px] -translate-y-1/2 opacity-40 xl:block" />
+        ) : null}
+        {wide && chip ? (
+          <span
+            className={`absolute top-5 left-6 z-10 hidden rounded-[2px] px-2.5 py-1 text-xs font-semibold xl:inline-flex ${tier.chip}`}
+          >
+            {chip}
+          </span>
+        ) : null}
+        <div className="relative flex items-center justify-between gap-3">
           <TierMeter index={index} total={total} on={tier.on} off={tier.off} />
           {chip ? (
             <span
-              className={`rounded-[2px] px-2.5 py-1 text-xs font-semibold ${tier.chip}`}
+              className={`rounded-[2px] px-2.5 py-1 text-xs font-semibold ${tier.chip} ${
+                wide ? "xl:hidden" : ""
+              }`}
             >
               {chip}
             </span>
           ) : null}
         </div>
-        <h3 className="font-heading text-xl font-bold leading-snug lg:min-h-[3.25rem] lg:text-[21px]">
-          {service.content.display_name}
-        </h3>
-        <p className="flex items-baseline gap-1.5">
-          {price.qualifier ? (
-            <span className={`text-sm ${tier.sub}`}>{price.qualifier}</span>
-          ) : null}
-          <span className="font-heading text-[2rem] font-bold leading-none tracking-tight lg:text-[40px]">
-            {price.amount}
-          </span>
-        </p>
+        <div className={`relative flex flex-col gap-3.5 ${feature ? "xl:gap-5" : ""}`}>
+          <h3
+            className={`font-heading text-xl font-bold leading-snug lg:min-h-[3.25rem] lg:text-[21px] ${
+              feature ? "xl:min-h-0 xl:text-[2rem] xl:leading-[1.12]" : ""
+            }`}
+          >
+            {service.content.display_name}
+          </h3>
+          <p className="flex items-baseline gap-1.5">
+            {price.qualifier ? (
+              <span className={`text-sm ${tier.sub}`}>{price.qualifier}</span>
+            ) : null}
+            <span
+              className={`font-heading text-[2rem] font-bold leading-none tracking-tight lg:text-[40px] ${
+                feature ? "xl:text-[3.25rem]" : ""
+              }`}
+            >
+              {price.amount}
+            </span>
+          </p>
+        </div>
       </div>
-      <div className="flex flex-1 flex-col gap-3 px-6 py-5">
-        {service.content.headline ? (
-          <p className="font-heading text-base font-semibold leading-snug">
-            {service.content.headline}
-          </p>
-        ) : null}
-        {service.content.summary ? (
-          <p className="text-sm leading-relaxed text-[#4A4440]">
-            {service.content.summary}
-          </p>
-        ) : null}
-        {ideal.length > 0 ? (
-          <>
-            <p className="mt-1 font-heading text-xs font-semibold uppercase tracking-[0.12em] text-[#6B615B]">
-              Ideal for
+      <div
+        className={
+          wide
+            ? "contents xl:flex xl:h-full xl:flex-col xl:justify-between xl:text-[#1F1A17]"
+            : feature
+              ? "flex flex-1 flex-col xl:bg-[#1A1614] xl:text-[#FFF6F1]"
+              : "contents"
+        }
+      >
+        <div
+          className={`flex flex-1 flex-col gap-3 px-6 py-5 ${
+            feature ? "xl:gap-4 xl:px-8 xl:pt-2 xl:pb-8" : ""
+          }`}
+        >
+          {service.content.headline ? (
+            <p
+              className={`font-heading text-base font-semibold leading-snug ${
+                feature ? "xl:text-lg xl:text-[#FFF6F1]" : ""
+              }`}
+            >
+              {service.content.headline}
             </p>
-            <ul className="flex flex-col gap-2">
-              {ideal.map((item) => (
-                <CheckItem key={item}>{item}</CheckItem>
-              ))}
-            </ul>
-          </>
-        ) : null}
-      </div>
-      <div className="flex flex-col gap-1.5 px-6 pb-6">
-        {href ? (
-          <Button variant="charcoal" size="lg" className="w-full" asChild>
-            <Link href={href}>View details</Link>
-          </Button>
-        ) : (
-          <QuoteButton variant="charcoal" className="w-full" />
-        )}
-        {href ? <QuoteButton variant="charcoal-outline" className="w-full" /> : null}
+          ) : null}
+          {service.content.summary ? (
+            <p
+              className={`text-sm leading-relaxed text-[#4A4440] ${
+                emphasis === "support" ? "xl:line-clamp-3" : ""
+              } ${wide ? "xl:text-[#3A2A22]" : ""} ${
+                feature ? "xl:text-[15px] xl:text-[#D9CFC9]" : ""
+              }`}
+            >
+              {service.content.summary}
+            </p>
+          ) : null}
+          {ideal.length > 0 ? (
+            <div className={support ? "contents xl:hidden" : "contents"}>
+              <p
+                className={`mt-1 font-heading text-xs font-semibold tracking-[0.12em] text-[#6B615B] uppercase ${
+                  feature ? "xl:text-[#C9BEB7]" : ""
+                }`}
+              >
+                Ideal for
+              </p>
+              <ul className={`flex flex-col gap-2 ${feature ? "xl:grid xl:grid-cols-2 xl:gap-x-6" : ""}`}>
+                {ideal.map((item) => (
+                <CheckItem key={item} featured={feature}>
+                  {item}
+                </CheckItem>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+        </div>
+        <div
+          className={`flex flex-col gap-1.5 px-6 pb-6 ${
+            feature ? "xl:flex-row xl:px-8 xl:pb-8" : ""
+          }`}
+        >
+          {href ? (
+            <Button
+              variant={feature ? "default" : "charcoal"}
+              size="lg"
+              className={`w-full ${feature ? "xl:flex-1" : ""}`}
+              asChild
+            >
+              <Link href={href}>View details</Link>
+            </Button>
+          ) : (
+            <QuoteButton
+              variant={feature ? "default" : "charcoal"}
+              className={`w-full ${feature ? "xl:flex-1" : ""}`}
+            />
+          )}
+          {href ? (
+            <QuoteButton
+              variant="charcoal-outline"
+              className={`w-full ${
+                feature
+                  ? "xl:flex-1 xl:border-[#FFF6F1]/30 xl:text-[#FFF6F1] xl:hover:border-[#FA7D54] xl:hover:bg-[#FA7D54] xl:hover:text-[#1F1A17]"
+                  : ""
+              }`}
+            />
+          ) : null}
+        </div>
       </div>
     </article>
   );
@@ -594,15 +692,17 @@ function ComparisonBlock({
   title,
   services,
   data,
+  id,
 }: {
   title: string;
   services: PricingStory<PricingServiceContent>[];
   data: PricingData;
+  id?: string;
 }) {
   const groups = groupedComparison(services, data);
   if (groups.length === 0) return null;
   return (
-    <div className="mt-4 flex flex-col gap-6">
+    <div id={id} className="mt-4 flex scroll-mt-24 flex-col gap-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <h2 className="font-heading text-3xl font-bold tracking-tight lg:text-4xl">
           {title}
@@ -611,6 +711,38 @@ function ComparisonBlock({
       <PackageComparison columns={compareColumns(services)} groups={groups} />
     </div>
   );
+}
+
+function isWebsiteBento(services: PricingStory<PricingServiceContent>[]) {
+  if (services.length !== 4) return false;
+  const ids = new Set(services.map((service) => service.content.service_id));
+  return (
+    ids.has("starter-website") &&
+    ids.has("essential-business-website") &&
+    ids.has("professional-business-website") &&
+    ids.has("lead-generation-website")
+  );
+}
+
+function websiteBentoPlacement(service: PricingStory<PricingServiceContent>) {
+  switch (service.content.service_id) {
+    case "starter-website":
+      return { emphasis: "support" as const, className: "xl:col-start-1 xl:row-start-1" };
+    case "essential-business-website":
+      return { emphasis: "support" as const, className: "xl:col-start-2 xl:row-start-1" };
+    case "professional-business-website":
+      return {
+        emphasis: "wide" as const,
+        className: "xl:col-span-2 xl:col-start-1 xl:row-start-2",
+      };
+    case "lead-generation-website":
+      return {
+        emphasis: "feature" as const,
+        className: "xl:col-span-2 xl:row-span-2 xl:col-start-3 xl:row-start-1",
+      };
+    default:
+      return null;
+  }
 }
 
 function TypeIndex({
@@ -627,9 +759,11 @@ function TypeIndex({
   compact?: boolean;
 }) {
   if (services.length === 0) return null;
-  const columns =
-    services.length >= 4
-      ? "lg:grid-cols-4"
+  const bento = isWebsiteBento(services);
+  const columns = bento
+    ? "lg:grid-cols-2 xl:grid-cols-4"
+    : services.length >= 4
+      ? "lg:grid-cols-2 xl:grid-cols-4"
       : services.length === 3
         ? "lg:grid-cols-3"
         : "lg:grid-cols-2";
@@ -638,18 +772,28 @@ function TypeIndex({
       className={`${shell} ${compact ? "pt-8 pb-16 lg:pb-24" : "py-16 lg:py-24"}`}
     >
       <div className={`grid gap-4 ${columns}`}>
-        {services.map((service, index) => (
-          <TierCard
-            key={service.uuid}
-            service={service}
-            index={index}
-            total={services.length}
-            linkToDetails={linkToDetails}
-          />
-        ))}
+        {services.map((service, index) => {
+          const placement = bento ? websiteBentoPlacement(service) : null;
+          return (
+            <TierCard
+              key={service.uuid}
+              service={service}
+              index={index}
+              total={services.length}
+              linkToDetails={linkToDetails}
+              emphasis={placement?.emphasis}
+              className={placement?.className}
+            />
+          );
+        })}
       </div>
       <div className="mt-16 lg:mt-20">
-        <ComparisonBlock title={compareTitle} services={services} data={data} />
+        <ComparisonBlock
+          title={compareTitle}
+          services={services}
+          data={data}
+          id="comparison-table"
+        />
       </div>
     </section>
   );
@@ -949,28 +1093,40 @@ function PageHero({
   title,
   text,
   items,
+  compareHref,
 }: {
   title: string;
   text?: string;
   items: { href?: string; label: string }[];
+  compareHref?: string;
 }) {
   return (
     <section className="relative overflow-hidden bg-[#1A1614] text-[#FFF6F1]">
       <Mark className="pointer-events-none absolute -top-16 -right-16 w-72 opacity-[0.08] lg:-top-[100px] lg:-right-[100px] lg:w-[480px] lg:opacity-[0.07]" />
       <div className={`${shell} relative flex flex-col gap-6 py-10 lg:gap-8 lg:py-16`}>
         <Breadcrumb items={items} />
-        <div className="grid items-end gap-8 lg:grid-cols-[minmax(0,1.4fr)_auto]">
-        <div className="flex max-w-3xl flex-col gap-5">
-          <h1 className="font-heading text-[1.9rem] font-bold leading-[1.08] tracking-tight lg:text-[56px]">
-            {title}
-          </h1>
-          {text ? (
-            <p className="max-w-2xl text-base leading-relaxed text-[#C9BEB7] lg:text-lg">
-              {text}
-            </p>
-          ) : null}
-        </div>
-        <QuoteButton className="w-full sm:w-auto" />
+        <div className="grid gap-8 xl:grid-cols-[minmax(0,1.4fr)_auto] xl:items-end">
+          <div className="flex max-w-3xl flex-col gap-5">
+            <h1 className="font-heading text-[1.9rem] font-bold leading-[1.08] tracking-tight lg:text-[56px]">
+              {title}
+            </h1>
+            {text ? (
+              <p className="max-w-2xl text-base leading-relaxed text-[#C9BEB7] lg:text-lg">
+                {text}
+              </p>
+            ) : null}
+          </div>
+          <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+            <QuoteButton className="w-full sm:w-auto" />
+            {compareHref ? (
+              <Link
+                href={compareHref}
+                className="border-b-2 border-[#FA7D54] pb-[3px] font-heading text-[15px] font-semibold text-[#FFF6F1] transition-colors hover:text-[#FA7D54]"
+              >
+                Compare packages
+              </Link>
+            ) : null}
+          </div>
         </div>
       </div>
     </section>
@@ -1176,6 +1332,9 @@ export function OverviewPage({
           { href: "/packages", label: "Packages" },
           { label: story.content.display_name },
         ]}
+        compareHref={
+          isWebsiteBento(services) ? "#comparison-table" : undefined
+        }
       />
       {adsManagement ? (
         <AdsManagement
@@ -1230,6 +1389,38 @@ export function OverviewPage({
   );
 }
 
+function isGrowthBento(flagships: PricingStory<PricingFlagshipContent>[]) {
+  if (flagships.length !== 4) return false;
+  const ids = new Set(flagships.map((flagship) => flagship.content.package_id));
+  return (
+    ids.has("new-business-launch") &&
+    ids.has("lead-generation-starter") &&
+    ids.has("business-relaunch") &&
+    ids.has("ultimate-growth")
+  );
+}
+
+function growthPlacement(packageId: string) {
+  switch (packageId) {
+    case "new-business-launch":
+      return { emphasis: "support" as const, className: "xl:col-start-1 xl:row-start-1" };
+    case "lead-generation-starter":
+      return { emphasis: "support" as const, className: "xl:col-start-2 xl:row-start-1" };
+    case "business-relaunch":
+      return {
+        emphasis: "wide" as const,
+        className: "xl:col-span-2 xl:col-start-1 xl:row-start-2",
+      };
+    case "ultimate-growth":
+      return {
+        emphasis: "feature" as const,
+        className: "xl:col-span-2 xl:row-span-2 xl:col-start-3 xl:row-start-1",
+      };
+    default:
+      return null;
+  }
+}
+
 function FlagshipIndex({
   flagships,
   data,
@@ -1239,9 +1430,10 @@ function FlagshipIndex({
   data: PricingData;
   embedded?: boolean;
 }) {
+  const bento = isGrowthBento(flagships);
   return (
     <section className={`${shell} ${embedded ? "pb-16" : "py-16 lg:py-24"}`}>
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className={`grid gap-6 lg:grid-cols-2 ${bento ? "xl:grid-cols-4" : ""}`}>
         {flagships.map((flagship) => {
           const image = FLAGSHIP_IMAGES[flagship.content.package_id];
           const save = flagshipSaving(flagship);
@@ -1250,12 +1442,30 @@ function FlagshipIndex({
           const amount = formatGbp(
             numericPrice(flagship.content.price_gbp, "from", "one_off") || 0,
           );
+          const placement = bento
+            ? growthPlacement(flagship.content.package_id)
+            : null;
+          const emphasis = placement?.emphasis;
+          const feature = emphasis === "feature";
+          const wide = emphasis === "wide";
+          const support = emphasis === "support";
           return (
             <article
               key={flagship.uuid}
-              className="flex flex-col overflow-hidden rounded-[2px] border border-[#F0E2D9] bg-white"
+              className={`relative flex h-full flex-col overflow-hidden rounded-[2px] border border-[#F0E2D9] bg-white ${
+                feature
+                  ? "xl:border-[#1A1614] xl:bg-[#1A1614] xl:text-[#FFF6F1]"
+                  : ""
+              } ${
+                wide
+                  ? "xl:border-[#E2643A] xl:bg-[#FA7D54] xl:text-[#1F1A17]"
+                  : ""
+              } ${placement?.className || ""}`}
             >
-              <Link href={href} className="relative block bg-[#F7F3F0]">
+              <Link
+                href={href}
+                className={`relative block bg-[#F7F3F0] ${wide ? "xl:hidden" : ""}`}
+              >
                 {image ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
@@ -1288,47 +1498,111 @@ function FlagshipIndex({
                   </Link>
                 </Button>
               </div>
-              <div className="hidden flex-1 flex-col gap-3.5 p-8 lg:flex">
-                <div className="flex items-end justify-between gap-4">
-                  <h3 className="font-heading text-[26px] font-bold leading-tight">
-                    {flagship.content.display_name}
-                  </h3>
-                  <p className="text-right">
-                    <span className="block text-[13px] text-[#6B615B]">
-                      From
-                    </span>
-                    <span className="font-heading text-4xl font-bold leading-none tracking-tight text-[#D2552B]">
-                      {amount}
-                    </span>
-                  </p>
-                </div>
-                {flagship.content.summary ? (
-                  <p className="text-[15px] leading-relaxed text-[#4A4440]">
-                    {flagship.content.summary}
-                  </p>
+              <div
+                className={`hidden flex-1 flex-col gap-3.5 p-8 lg:flex ${
+                  wide || feature ? "relative xl:p-10" : ""
+                } ${support ? "xl:p-6" : ""}`}
+              >
+                {feature ? (
+                  <Mark className="pointer-events-none absolute -right-8 bottom-0 hidden w-[280px] opacity-25 xl:block" />
                 ) : null}
-                {chips.length > 0 ? (
-                  <div className="mt-1 flex flex-wrap gap-1.5">
-                    {chips.map((chip) => (
+                {wide && save ? (
+                  <span className="relative z-10 hidden w-fit rounded-[2px] bg-[#1F1A17] px-3 py-2 font-heading text-[13px] font-bold text-[#FFF6F1] xl:inline-flex">
+                    Save {save}
+                  </span>
+                ) : null}
+                <div
+                  className={`relative z-10 flex items-end justify-between gap-4 ${
+                    support || feature
+                      ? "xl:flex-col xl:items-start xl:gap-3"
+                      : ""
+                  }`}
+                >
+                    <h3
+                      className={`font-heading font-bold leading-tight ${
+                        feature
+                          ? "text-[26px] xl:text-[2.75rem]"
+                          : support
+                            ? "text-[26px] xl:text-[22px]"
+                            : "text-[26px]"
+                      }`}
+                    >
+                      {flagship.content.display_name}
+                    </h3>
+                    <p className={support || feature ? "text-right xl:text-left" : "text-right"}>
                       <span
-                        key={chip}
-                        className="inline-flex items-center gap-1.5 rounded-[2px] bg-[#FFF6F1] px-2.5 py-1.5 text-[13px] font-semibold"
+                        className={`block text-[13px] text-[#6B615B] ${
+                          feature ? "xl:text-[#C9BEB7]" : ""
+                        } ${wide ? "xl:text-[#3A2A22]" : ""}`}
                       >
-                        <Check
-                          className="size-3.5 text-[#D2552B]"
-                          aria-hidden="true"
-                        />
-                        {chip}
+                        From
                       </span>
-                    ))}
+                      <span
+                        className={`font-heading text-4xl font-bold leading-none tracking-tight text-[#D2552B] ${
+                          feature ? "xl:text-6xl xl:text-[#FA7D54]" : ""
+                        } ${wide ? "xl:text-5xl xl:text-[#1F1A17]" : ""} ${
+                          support ? "xl:text-3xl" : ""
+                        }`}
+                      >
+                        {amount}
+                      </span>
+                    </p>
                   </div>
-                ) : null}
-                <div className="mt-auto grid grid-cols-2 gap-2 pt-5">
-                  <Button variant="charcoal" size="lg" asChild>
-                    <Link href={href}>View details</Link>
-                  </Button>
-                  <QuoteButton variant="charcoal-outline" />
-                </div>
+                  {flagship.content.summary ? (
+                    <p
+                      className={`relative z-10 text-[15px] leading-relaxed text-[#4A4440] ${
+                        support ? "xl:line-clamp-3" : ""
+                      } ${feature ? "xl:text-[#D9CFC9]" : ""} ${
+                        wide ? "xl:text-[#3A2A22]" : ""
+                      }`}
+                    >
+                      {flagship.content.summary}
+                    </p>
+                  ) : null}
+                  {chips.length > 0 ? (
+                    <div className="relative z-10 mt-1 flex flex-wrap gap-1.5">
+                      {chips.map((chip) => (
+                        <span
+                          key={chip}
+                          className={`inline-flex items-center gap-1.5 rounded-[2px] bg-[#FFF6F1] px-2.5 py-1.5 text-[13px] font-semibold ${
+                            feature ? "xl:bg-[#FFF6F1]/10 xl:text-[#FFF6F1]" : ""
+                          } ${wide ? "xl:bg-[#1F1A17]/10" : ""}`}
+                        >
+                          <Check
+                            className={`size-3.5 text-[#D2552B] ${
+                              feature ? "xl:text-[#FA7D54]" : ""
+                            } ${wide ? "xl:text-[#1F1A17]" : ""}`}
+                            aria-hidden="true"
+                          />
+                          {chip}
+                        </span>
+                      ))}
+                    </div>
+                  ) : null}
+                  <div
+                    className={`relative z-10 mt-auto grid grid-cols-2 gap-2 pt-5 ${
+                      support ? "xl:grid-cols-1" : ""
+                    }`}
+                  >
+                    <Button
+                      variant={feature ? "default" : "charcoal"}
+                      size="lg"
+                      className={`w-full ${support ? "xl:px-3 xl:text-[13px]" : ""}`}
+                      asChild
+                    >
+                      <Link href={href}>View details</Link>
+                    </Button>
+                    <QuoteButton
+                      variant="charcoal-outline"
+                      className={`w-full ${
+                        support ? "xl:px-3 xl:text-[13px]" : ""
+                      } ${
+                        feature
+                          ? "xl:border-[#FFF6F1]/30 xl:text-[#FFF6F1] xl:hover:border-[#FA7D54] xl:hover:bg-[#FA7D54] xl:hover:text-[#1F1A17]"
+                          : ""
+                      }`}
+                    />
+                  </div>
               </div>
             </article>
           );
@@ -1478,16 +1752,14 @@ export function DetailPage({
                 {price.amount}
               </span>
             </p>
-            <div className="mt-2 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
+            <div className="mt-2 flex flex-col items-start gap-4 sm:flex-row sm:flex-wrap sm:items-center">
               <QuoteButton className="w-full sm:w-auto" />
-              <Button
-                variant="outline"
-                size="lg"
-                className="w-full border-white bg-transparent text-white shadow-none hover:bg-white/10 hover:text-white dark:border-white dark:bg-transparent dark:text-white dark:hover:bg-white/10 dark:hover:text-white sm:w-auto"
-                asChild
+              <Link
+                href={`${parentHref}#comparison-table`}
+                className="border-b-2 border-[#FA7D54] pb-[3px] font-heading text-[15px] font-semibold text-[#FFF6F1] transition-colors hover:text-[#FA7D54]"
               >
-                <Link href={parentHref}>Compare packages</Link>
-              </Button>
+                Compare packages
+              </Link>
             </div>
           </div>
           <div className="hidden flex-col gap-1.5 lg:flex">
@@ -1818,16 +2090,14 @@ export function FlagshipPage({
                 </span>
               ) : null}
             </div>
-            <div className="mt-2 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
+            <div className="mt-2 flex flex-col items-start gap-4 sm:flex-row sm:flex-wrap sm:items-center">
               <QuoteButton className="w-full sm:w-auto" />
-              <Button
-                variant="outline"
-                size="lg"
-                className="w-full border-white bg-transparent text-white shadow-none hover:bg-white/10 hover:text-white dark:border-white dark:bg-transparent dark:text-white dark:hover:bg-white/10 dark:hover:text-white sm:w-auto"
-                asChild
+              <Link
+                href="/packages/growth"
+                className="border-b-2 border-[#FA7D54] pb-[3px] font-heading text-[15px] font-semibold text-[#FFF6F1] transition-colors hover:text-[#FA7D54]"
               >
-                <Link href="/packages/growth">Compare packages</Link>
-              </Button>
+                Compare packages
+              </Link>
             </div>
           </div>
           {image ? (

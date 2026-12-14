@@ -37,12 +37,20 @@ function featureLabels(features?: HeroFeatureComponent[]) {
   return (features || []).map((feature) => feature.label?.trim()).filter(Boolean) as string[];
 }
 
-function FeatureItem({ label, compact }: { label: string; compact?: boolean }) {
+function FeatureItem({
+  label,
+  compact,
+  className,
+}: {
+  label: string;
+  compact?: boolean;
+  className?: string;
+}) {
   return (
     <li
       className={
         compact
-          ? "flex items-center gap-3 border-b border-[#FFF6F1]/10 py-3"
+          ? `flex items-center gap-3 border-b border-[#FFF6F1]/10 py-3 ${className || ""}`
           : "grid grid-cols-[28px_minmax(0,1fr)] items-center gap-3.5 border-t border-[#FFF6F1]/8 py-[15px]"
       }
     >
@@ -66,7 +74,6 @@ function FeatureItem({ label, compact }: { label: string; compact?: boolean }) {
 export default function HeroService({ data, breadcrumb, pagePath }: HeroServiceProps) {
   const testimonial = getTestimonial(data.blocks);
   const features = featureLabels(data.features);
-  const mobileFeatures = features.slice(0, 3);
 
   warnInvalidHref({
     href: data.cta_link,
@@ -104,9 +111,15 @@ export default function HeroService({ data, breadcrumb, pagePath }: HeroServiceP
           width={520}
           height={491}
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-40 -left-[120px] hidden w-[520px] opacity-[0.04] lg:block"
+          className="pointer-events-none absolute top-10 -right-[120px] hidden w-[520px] opacity-[0.04] lg:block"
         />
-        <div className="relative container mx-auto flex flex-col gap-4 px-6 pt-8 lg:grid lg:grid-cols-[minmax(0,1fr)_480px] lg:items-center lg:gap-24 lg:pt-[72px] xl:px-12">
+        <div
+          className={`relative container mx-auto flex flex-col gap-4 px-6 pt-8 lg:pt-[72px] xl:px-12 ${
+            features.length > 0
+              ? "xl:grid xl:grid-cols-[minmax(0,1fr)_480px] xl:items-center xl:gap-24"
+              : ""
+          }`}
+        >
           <div className="flex flex-col gap-4 lg:gap-[26px]">
             {breadcrumb ? (
               <nav aria-label="Breadcrumb">
@@ -144,10 +157,15 @@ export default function HeroService({ data, breadcrumb, pagePath }: HeroServiceP
               </p>
             ) : null}
 
-            {mobileFeatures.length > 0 ? (
-              <ul className="border-t border-[#FFF6F1]/10 lg:hidden">
-                {mobileFeatures.map((label) => (
-                  <FeatureItem key={label} label={label} compact />
+            {features.length > 0 ? (
+              <ul className="border-t border-[#FFF6F1]/10 xl:hidden">
+                {features.map((label, index) => (
+                  <FeatureItem
+                    key={label}
+                    label={label}
+                    compact
+                    className={index >= 3 ? "hidden lg:flex" : undefined}
+                  />
                 ))}
               </ul>
             ) : null}
@@ -175,7 +193,7 @@ export default function HeroService({ data, breadcrumb, pagePath }: HeroServiceP
           </div>
 
           {features.length > 0 ? (
-            <aside className="hidden flex-col gap-[22px] rounded-[2px] border border-[#FFF6F1]/8 bg-[#241E1B] p-9 lg:flex">
+            <aside className="hidden flex-col gap-[22px] rounded-[2px] border border-[#FFF6F1]/8 bg-[#241E1B] p-9 xl:flex">
               <h2 className="font-heading text-[13px] font-semibold tracking-[0.14em] text-[#B8ADA6] uppercase">
                 Features
               </h2>

@@ -13,7 +13,7 @@ interface HowWeHelpProps {
 
 function serviceClassName(index: number) {
   return cn(
-    "group grid grid-cols-[minmax(0,1fr)_20px] items-center gap-3 border-t border-[#F0E2D9] py-4",
+    "group grid grid-cols-[minmax(0,1fr)_20px] items-center gap-3 border-t border-[#F0E2D9] py-4 last:pb-0",
     "md:flex md:flex-col md:items-stretch md:gap-2.5 md:px-7 md:pt-8 md:pb-1",
     index % 2 === 0 ? "md:border-l-0" : "md:border-l",
     index >= 2 ? "md:border-t" : "md:border-t-0",

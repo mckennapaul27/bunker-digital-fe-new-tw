@@ -25,3 +25,22 @@ export const navServices = [
     href: "/services/managed-it-services-for-small-business",
   },
 ];
+
+export const navPackages = [
+  { title: "All packages", href: "/packages" },
+  { title: "Web design packages", href: "/packages/websites" },
+  { title: "Business growth packages", href: "/packages/growth" },
+  { title: "Hosting and maintenance packages", href: "/packages/hosting" },
+  { title: "Google Ads packages", href: "/packages/google-ads" },
+  { title: "Local SEO packages", href: "/packages/local-seo" },
+  {
+    title: "Google Business Profile packages",
+    href: "/packages/google-business-profile",
+  },
+  { title: "Business email packages", href: "/packages/business-email" },
+];
+
+export const navWork = [
+  { title: "Recent Projects", href: "/work" },
+  { title: "Case Studies", href: "/case-studies" },
+];

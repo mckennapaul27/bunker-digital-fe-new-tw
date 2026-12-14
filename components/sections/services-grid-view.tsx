@@ -470,7 +470,7 @@ function MobileCard({
       id={panelId}
       role="tabpanel"
       aria-labelledby={tabId}
-      className="overflow-hidden rounded-3xl bg-white shadow-[0_30px_60px_-40px_rgba(31,26,23,0.35)]"
+      className="overflow-hidden rounded-sm bg-white shadow-[0_30px_60px_-40px_rgba(31,26,23,0.35)]"
     >
       <div className="relative flex items-center justify-between overflow-hidden bg-[#FA7D54] px-6 py-5 text-[#1F1A17]">
         {/* eslint-disable-next-line @next/next/no-img-element */}

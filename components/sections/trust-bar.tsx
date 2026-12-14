@@ -86,9 +86,10 @@ export default function TrustBar({ testimonial }: TrustBarProps) {
   const company = testimonial?.company || defaultTestimonial.company;
 
   return (
-    <section className="reviews-overlap relative z-10 flex flex-col bg-white">
+    <section className="reviews-overlap relative z-[60] flex flex-col">
       <div className="container mx-auto -mt-[60px] -mb-12 px-6 lg:-mt-[90px] lg:-mb-16 xl:px-12">
-        <div className="overflow-hidden rounded-[2px] bg-white shadow-md lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:shadow-md">
+        <div className="rounded-[2px] bg-white shadow-md">
+          <div className="overflow-hidden rounded-[2px] lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
           <div className="grid grid-cols-2 bg-[#FFF6F1]">
             <Rating
               href={siteProof.google.href}
@@ -139,6 +140,7 @@ export default function TrustBar({ testimonial }: TrustBarProps) {
               </div>
             </div>
           </div>
+        </div>
         </div>
       </div>
     </section>

@@ -45,115 +45,131 @@ export default function SectionRenderer({
 }: SectionRendererProps) {
   return (
     <>
-      {sections.map((section) => {
-        switch (section.component) {
-          case "hero_service":
-            return (
-              <HeroService
-                key={section._uid}
-                data={section as HeroServiceComponent}
-                pagePath={pagePath}
-                breadcrumb={breadcrumb}
-              />
-            );
-          case "feature_grid":
-            return (
-              <FeatureGrid
-                key={section._uid}
-                data={section as FeatureGridComponent}
-              />
-            );
-          case "process_grid":
-            return (
-              <ProcessGrid
-                key={section._uid}
-                data={section as ProcessGridComponent}
-              />
-            );
-          case "case_study_container":
-            return (
-              <CaseStudyContainer
-                key={section._uid}
-                data={section as CaseStudyContainerComponent}
-              />
-            );
-          case "cta":
-            return (
-              <ServiceCTA
-                key={section._uid}
-                data={section as ServiceCTAComponent}
-              />
-            );
-          case "faq_container":
-            return (
-              <FAQContainer
-                key={section._uid}
-                data={section as FAQContainerComponent}
-              />
-            );
-          case "overview_intro":
-            return (
-              <OverviewIntro
-                key={section._uid}
-                data={section as OverviewIntroComponent}
-              />
-            );
-          case "use_case_grid":
-            return (
-              <UseCaseGrid
-                key={section._uid}
-                data={section as UseCaseGridComponent}
-              />
-            );
-          case "services_list":
-            return (
-              <ServicesList
-                key={section._uid}
-                data={section as ServicesListComponent}
-              />
-            );
-          case "text_image_section":
-            return (
-              <TextImageSection
-                key={section._uid}
-                data={section as TextImageSectionComponent}
-              />
-            );
-          case "text_image_section_alt":
-            return (
-              <TextImageSectionAlt
-                key={section._uid}
-                data={section as TextImageSectionComponent}
-              />
-            );
-          case "about_section":
-            return (
-              <AboutSection
-                key={section._uid}
-                data={section as AboutSectionComponent}
-              />
-            );
-          case "before_after_container":
-            return <WebsiteTransformations key={section._uid} />;
-          case "testimonial_container":
-            return (
-              <TestimonialContainer
-                key={section._uid}
-                data={section as TestimonialContainerComponent}
-              />
-            );
-          case "prose_section":
-            return (
-              <ProseSection
-                key={section._uid}
-                data={section as ProseSectionComponent}
-              />
-            );
-          default:
-            console.warn(`Unknown section component: ${section.component}`);
-            return null;
-        }
+      {sections.map((section, index) => {
+        const previous = sections[index - 1];
+        const followsTrustBar =
+          previous?.component === "hero_service" &&
+          Boolean((previous as HeroServiceComponent).trust_bar_below) &&
+          section.component !== "about_section";
+        const node = renderSection(section, pagePath, breadcrumb);
+        if (!followsTrustBar || node == null) return node;
+        return (
+          <div key={`${section._uid}-after-trust`} className="pt-12 lg:pt-0">
+            {node}
+          </div>
+        );
       })}
     </>
   );
+}
+
+function renderSection(
+  section: StoryblokComponent,
+  pagePath?: string,
+  breadcrumb?: ServiceHeroBreadcrumb,
+) {
+  switch (section.component) {
+    case "hero_service":
+      return (
+        <HeroService
+          key={section._uid}
+          data={section as HeroServiceComponent}
+          pagePath={pagePath}
+          breadcrumb={breadcrumb}
+        />
+      );
+    case "feature_grid":
+      return (
+        <FeatureGrid
+          key={section._uid}
+          data={section as FeatureGridComponent}
+        />
+      );
+    case "process_grid":
+      return (
+        <ProcessGrid
+          key={section._uid}
+          data={section as ProcessGridComponent}
+        />
+      );
+    case "case_study_container":
+      return (
+        <CaseStudyContainer
+          key={section._uid}
+          data={section as CaseStudyContainerComponent}
+        />
+      );
+    case "cta":
+      return (
+        <ServiceCTA key={section._uid} data={section as ServiceCTAComponent} />
+      );
+    case "faq_container":
+      return (
+        <FAQContainer
+          key={section._uid}
+          data={section as FAQContainerComponent}
+        />
+      );
+    case "overview_intro":
+      return (
+        <OverviewIntro
+          key={section._uid}
+          data={section as OverviewIntroComponent}
+        />
+      );
+    case "use_case_grid":
+      return (
+        <UseCaseGrid
+          key={section._uid}
+          data={section as UseCaseGridComponent}
+        />
+      );
+    case "services_list":
+      return (
+        <ServicesList
+          key={section._uid}
+          data={section as ServicesListComponent}
+        />
+      );
+    case "text_image_section":
+      return (
+        <TextImageSection
+          key={section._uid}
+          data={section as TextImageSectionComponent}
+        />
+      );
+    case "text_image_section_alt":
+      return (
+        <TextImageSectionAlt
+          key={section._uid}
+          data={section as TextImageSectionComponent}
+        />
+      );
+    case "about_section":
+      return (
+        <AboutSection
+          key={section._uid}
+          data={section as AboutSectionComponent}
+        />
+      );
+    case "before_after_container":
+      return <WebsiteTransformations key={section._uid} />;
+    case "testimonial_container":
+      return (
+        <TestimonialContainer
+          key={section._uid}
+          data={section as TestimonialContainerComponent}
+        />
+      );
+    case "prose_section":
+      return (
+        <ProseSection
+          key={section._uid}
+          data={section as ProseSectionComponent}
+        />
+      );
+    default:
+      console.warn(`Unknown section component: ${section.component}`);
+      return null;
+  }
 }

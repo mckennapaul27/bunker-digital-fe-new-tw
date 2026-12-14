@@ -63,7 +63,7 @@ export function ProofBadges() {
             alt={proof.alt}
             width={proof.logoWidth}
             height={proof.logoHeight}
-            className="h-[18px] w-auto lg:h-[22px]"
+            className="h-[18px] w-auto self-start lg:h-[22px] lg:self-center"
           />
           <span
             aria-hidden="true"

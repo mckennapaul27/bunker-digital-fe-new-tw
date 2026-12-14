@@ -52,7 +52,7 @@ export default function ServicesIndex({ page, services }: ServicesIndexProps) {
           aria-hidden="true"
           className="pointer-events-none absolute top-10 -right-[100px] hidden w-[460px] opacity-[0.04] lg:block"
         />
-        <div className="relative container mx-auto flex flex-col gap-4 px-6 pt-8 lg:grid lg:grid-cols-[minmax(0,1fr)_420px] lg:items-end lg:gap-24 lg:pt-[72px] xl:px-12">
+        <div className="relative container mx-auto flex flex-col gap-4 px-6 pt-8 lg:gap-[26px] lg:pt-[72px] xl:grid xl:grid-cols-[minmax(0,1fr)_420px] xl:items-end xl:gap-24 xl:px-12">
           <div className="flex flex-col gap-4 lg:gap-[26px]">
             <nav aria-label="Breadcrumb">
               <ol className="flex items-center gap-2.5 font-heading text-[13px] font-medium text-[#B8ADA6] lg:text-sm">
@@ -78,7 +78,7 @@ export default function ServicesIndex({ page, services }: ServicesIndexProps) {
             ) : null}
           </div>
           {page.intro ? (
-            <p className="font-body text-base leading-[1.6] text-[#D9CFC9] lg:text-[19px]">
+            <p className="font-body text-base leading-[1.6] text-[#D9CFC9] lg:max-w-[640px] lg:text-[19px]">
               {page.intro}
             </p>
           ) : null}
