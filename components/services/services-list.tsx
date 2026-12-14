@@ -141,7 +141,7 @@ export default function ServicesList({ data }: ServicesListProps) {
     <section className="relative z-50 bg-[#FFF6F1] py-16 lg:py-20 xl:py-[7.5rem]">
       <div className="container mx-auto flex flex-col gap-8 px-6 lg:gap-14 xl:px-12">
         <div className="flex max-w-[920px] flex-col gap-3.5 lg:gap-5">
-          {data.overline ? (
+          {/* {data.overline ? (
             <p className="flex items-center gap-2 font-heading text-xs font-semibold tracking-[0.14em] text-[#1A1614] uppercase lg:gap-2.5 lg:text-sm">
               <span
                 aria-hidden="true"
@@ -149,9 +149,9 @@ export default function ServicesList({ data }: ServicesListProps) {
               />
               {data.overline}
             </p>
-          ) : null}
+          ) : null} */}
           {data.heading ? (
-            <h2 className="font-heading text-[1.875rem] leading-[1.18] font-bold tracking-[-0.02em] text-balance text-[#1A1614] lg:text-[3.25rem] lg:leading-[1.12]">
+            <h2 className="font-heading text-[1.75rem] leading-[1.2] font-bold tracking-[-0.02em] text-balance text-[#1A1614] lg:text-[3.25rem] lg:leading-[1.12]">
               {headingWithHighlight(data.heading, data.highlight)}
             </h2>
           ) : null}

@@ -95,7 +95,7 @@ function ContactPanel({ className }: { className?: string }) {
           Prefer to talk now?
         </p>
         <p className="hidden font-body text-[15px] text-[#C9BEB7] xl:block">
-          Get a quote today.
+          Call, message or email.
         </p>
       </div>
       <div className="grid grid-cols-3 gap-2 xl:grid-cols-1">

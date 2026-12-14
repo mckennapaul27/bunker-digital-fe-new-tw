@@ -38,9 +38,9 @@ export default async function FeaturedCaseStudies() {
       <div className="container mx-auto px-6 xl:px-12">
         {/* Heading Section */}
         <div className="mb-12 lg:mb-20">
-          <p className="text-charcoal/90 text-sm mb-4 font-heading font-semibold uppercase tracking-widest">
+          {/* <p className="text-charcoal/90 text-sm mb-4 font-heading font-semibold uppercase tracking-widest">
             Case Studies
-          </p>
+          </p> */}
           <h2 className="text-2xl lg:text-3xl xl:text-4xl font-bold text-charcoal leading-tight max-w-4xl xl:max-w-5xl">
             Real results from real businesses. See how we've helped companies
             like yours grow.

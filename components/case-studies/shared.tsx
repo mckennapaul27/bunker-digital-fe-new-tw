@@ -130,7 +130,7 @@ function CaseStudyCard({
             {card.client}
           </span>
         ) : null}
-        <h3 className="font-heading text-[15px] leading-[1.3] font-semibold text-pretty text-[#1A1614] md:text-[19px]">
+        <h3 className="font-heading text-[15px] leading-[1.3] font-bold text-pretty text-[#1A1614] md:text-xl">
           {card.headline}
         </h3>
         {card.skills.length > 0 ? (
@@ -177,7 +177,7 @@ export function CaseStudyShowcase({
   emptyLabel?: string;
   sectionClassName?: string;
 }) {
-  if (!overline && !heading && !subheading && cards.length === 0) {
+  if (!overline && !heading && !subheading && !emptyLabel && cards.length === 0) {
     return null;
   }
 
@@ -186,11 +186,16 @@ export function CaseStudyShowcase({
   const HeadingTag = headingLevel;
 
   return (
-    <section className={cn("relative z-50 bg-beige py-16 lg:py-20 xl:py-28", sectionClassName)}>
+    <section
+      className={cn(
+        "relative z-50 bg-beige py-16 lg:py-20 xl:py-28",
+        sectionClassName,
+      )}
+    >
       <div className="container mx-auto flex flex-col gap-6 px-6 lg:gap-14 xl:px-12">
         {overline || heading || subheading ? (
           <div className="flex max-w-[880px] flex-col gap-3.5 lg:gap-5">
-            {overline ? (
+            {/* {overline ? (
               <p className="flex items-center gap-2 font-heading text-xs font-semibold tracking-[0.14em] text-[#1A1614] uppercase lg:gap-2.5 lg:text-sm">
                 <span
                   aria-hidden="true"
@@ -198,7 +203,7 @@ export function CaseStudyShowcase({
                 />
                 {overline}
               </p>
-            ) : null}
+            ) : null} */}
             {heading ? (
               <HeadingTag className="font-heading text-[1.75rem] leading-[1.2] font-bold tracking-[-0.02em] text-balance text-[#1A1614] lg:text-[3.25rem] lg:leading-[1.12]">
                 {heading}

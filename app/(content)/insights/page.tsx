@@ -132,13 +132,13 @@ export default async function InsightsPage({ searchParams }: InsightsPageProps) 
         </div>
         <div className="container relative mx-auto px-6 pt-10 pb-7 lg:pt-[88px] lg:pb-14 xl:px-12">
           <div className="flex max-w-[760px] flex-col gap-3.5 lg:gap-5">
-            <p className="flex items-center gap-2 font-heading text-xs font-semibold tracking-[0.14em] text-[#1A1614] uppercase lg:gap-2.5 lg:text-sm">
+            {/* <p className="flex items-center gap-2 font-heading text-xs font-semibold tracking-[0.14em] text-[#1A1614] uppercase lg:gap-2.5 lg:text-sm">
               <span
                 aria-hidden="true"
                 className="size-[7px] rounded-full bg-[#FA7D54] lg:size-2"
               />
               Insights
-            </p>
+            </p> */}
             <h1 className="font-heading text-[1.875rem] leading-[1.12] font-bold tracking-[-0.02em] text-balance text-[#1A1614] lg:text-[3.5rem] lg:leading-[1.08] lg:tracking-[-0.025em]">
               Latest insights, tips, and strategies to help your business grow
               online.

@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import type { CaseStudyHeading } from "@/lib/case-study-document";
+import CopyLink from "./copy-link";
+import { shareItemClass } from "./share-links";
 import { InsightRail } from "./rail-shared";
 
 export default function InsightRailDynamic({
@@ -40,6 +42,7 @@ export default function InsightRailDynamic({
       mobileOpen={mobileOpen}
       shareUrl={shareUrl}
       shareTitle={shareTitle}
+      copy={<CopyLink url={shareUrl} className={shareItemClass("row")} />}
       onToggleMobile={() => setMobileOpen((open) => !open)}
       onSelect={(id) => {
         setActiveId(id);

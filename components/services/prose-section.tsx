@@ -25,11 +25,11 @@ export default function ProseSection({ data }: ProseSectionProps) {
       <div className="container relative mx-auto px-6 xl:px-12">
         <div className="flex max-w-[700px] flex-col gap-5 lg:gap-7">
           <span aria-hidden="true" className="h-1 w-11 bg-[#FA7D54] lg:w-14" />
-          {data.overline ? (
+          {/* {data.overline ? (
             <p className="font-heading text-sm font-semibold tracking-[0.14em] text-[#1A1614] uppercase">
               {data.overline}
             </p>
-          ) : null}
+          ) : null} */}
           {data.heading ? (
             <h2 className="font-heading text-[1.75rem] leading-[1.2] font-bold tracking-[-0.02em] text-[#1A1614] lg:text-[2.75rem] lg:leading-[1.15] lg:text-balance">
               {data.heading}

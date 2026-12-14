@@ -1,5 +1,3 @@
-"use client";
-
 import { useId } from "react";
 import Link from "next/link";
 import { Plus } from "lucide-react";
@@ -64,7 +62,7 @@ export default function FaqView({
             }
           >
             <div className="flex flex-col gap-5 lg:gap-6">
-              {overline ? (
+              {/* {overline ? (
                 <p className="flex items-center gap-2 font-heading text-xs font-semibold uppercase tracking-[0.14em] text-[#1A1614] lg:gap-2.5 lg:text-sm">
                   <span
                     className="size-2 shrink-0 rounded-full bg-[#FA7D54]"
@@ -72,9 +70,9 @@ export default function FaqView({
                   />
                   {overline}
                 </p>
-              ) : null}
+              ) : null} */}
               {heading ? (
-                <h2 className="font-heading text-[1.75rem] font-bold leading-[1.2] tracking-[-0.02em] text-[#1A1614] lg:text-[2.5rem] lg:leading-[1.12] xl:text-5xl">
+                <h2 className="font-heading text-[1.75rem] leading-[1.2] font-bold tracking-[-0.02em] text-balance text-[#1A1614] lg:text-[3.25rem] lg:leading-[1.12]">
                   {heading}
                 </h2>
               ) : null}

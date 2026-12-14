@@ -44,10 +44,10 @@ export default function LocalCaseStudy({
       <div className="container mx-auto flex flex-col gap-7 px-6 lg:gap-12 xl:px-12">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
           <div className="flex max-w-[760px] flex-col gap-3.5 lg:gap-[18px]">
-            <p className="flex items-center gap-2 font-heading text-xs font-semibold tracking-[0.14em] text-[#1A1614] uppercase lg:gap-2.5 lg:text-sm">
+            {/* <p className="flex items-center gap-2 font-heading text-xs font-semibold tracking-[0.14em] text-[#1A1614] uppercase lg:gap-2.5 lg:text-sm">
               <span aria-hidden="true" className="size-[7px] rounded-full bg-[#FA7D54] lg:size-2" />
               Case study
-            </p>
+            </p> */}
             <h2 className="font-heading text-[1.75rem] leading-[1.15] font-bold tracking-[-0.02em] text-balance text-[#1A1614] lg:text-[2.75rem] lg:leading-[1.12] lg:tracking-[-0.025em]">
               {heading}
             </h2>

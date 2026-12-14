@@ -180,10 +180,10 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
         <section className="bg-[#FFF6F1] py-12 lg:py-20 xl:py-28">
           <div className="container mx-auto grid gap-6 px-6 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)] lg:items-start lg:gap-20 xl:px-12">
             <div className="flex flex-col gap-3.5 lg:gap-4">
-              <p className="flex items-center gap-2 font-heading text-xs font-semibold tracking-[0.14em] text-[#1A1614] uppercase lg:gap-2.5 lg:text-sm">
+              {/* <p className="flex items-center gap-2 font-heading text-xs font-semibold tracking-[0.14em] text-[#1A1614] uppercase lg:gap-2.5 lg:text-sm">
                 <span aria-hidden="true" className="size-[7px] rounded-full bg-[#FA7D54] lg:size-2" />
                 Key takeaways
-              </p>
+              </p> */}
               <h2 className="font-heading text-[1.625rem] leading-[1.12] font-bold tracking-[-0.02em] text-[#1A1614] lg:text-[2.75rem]">
                 The results at a glance
               </h2>

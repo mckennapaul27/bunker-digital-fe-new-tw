@@ -18,7 +18,7 @@ export default function FeatureGrid({ data }: FeatureGridProps) {
     >
       <div className="container mx-auto flex flex-col gap-9 px-6 lg:gap-[72px] xl:px-12">
         <div className="flex max-w-[900px] flex-col gap-3.5 lg:mx-auto lg:items-center lg:gap-5 lg:text-center">
-          {data.overline ? (
+          {/* {data.overline ? (
             <p className="flex items-center gap-2 font-heading text-xs font-semibold tracking-[0.14em] text-[#1A1614] uppercase lg:gap-2.5 lg:text-sm">
               <span
                 aria-hidden="true"
@@ -26,7 +26,7 @@ export default function FeatureGrid({ data }: FeatureGridProps) {
               />
               {data.overline}
             </p>
-          ) : null}
+          ) : null} */}
           {data.heading ? (
             <h2 className="font-heading text-[1.75rem] leading-[1.2] font-bold tracking-[-0.02em] text-balance text-[#1A1614] lg:text-[3.25rem] lg:leading-[1.12]">
               {data.heading}

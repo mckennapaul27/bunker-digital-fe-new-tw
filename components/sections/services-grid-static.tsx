@@ -25,13 +25,13 @@ export default function ServicesGridStatic({
       <div className="container mx-auto px-6 xl:px-12">
         <div className="mb-7 flex items-end justify-between gap-8 lg:mb-14">
           <div className="flex max-w-[860px] flex-col gap-3.5 lg:gap-5">
-            {data.eyebrow ? (
+            {/* {data.eyebrow ? (
               <p className="font-heading text-xs font-semibold tracking-[0.14em] text-[#1A1614] uppercase lg:text-sm">
                 {data.eyebrow}
               </p>
-            ) : null}
+            ) : null} */}
             {data.heading ? (
-              <h2 className="font-heading text-[1.875rem] leading-[1.18] font-bold tracking-[-0.02em] text-[#1A1614] lg:text-5xl lg:leading-[1.14] lg:text-balance">
+              <h2 className="font-heading text-[1.75rem] leading-[1.2] font-bold tracking-[-0.02em] text-balance text-[#1A1614] lg:text-[3.25rem] lg:leading-[1.12]">
                 {data.heading}
               </h2>
             ) : null}
@@ -121,18 +121,18 @@ function ServiceTab({
   const Icon = service.icon;
   const className = cn(
     "flex items-center gap-4 rounded-2xl px-[18px] py-4 text-left transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FA7D54]",
-    active ? "bg-[#1F1A17] text-[#FFF6F1]" : "text-[#1A1614] hover:bg-white"
+    active ? "bg-[#1F1A17] text-[#FFF6F1]" : "text-[#1A1614] hover:bg-white",
   );
   const body = (
     <>
-      <span
+      {/* <span
         className={cn(
           "grid size-11 shrink-0 place-items-center rounded-xl transition-colors duration-300",
           active ? "bg-[#FA7D54] text-[#1F1A17]" : "bg-[#FFE7DD] text-[#D2552B]"
         )}
       >
         {Icon ? <Icon className="size-[22px]" aria-hidden="true" /> : null}
-      </span>
+      </span> */}
       <span className="min-w-0 flex-1">
         <span className="block font-heading text-[17px] font-semibold">
           {service.title}
@@ -141,7 +141,7 @@ function ServiceTab({
           <span
             className={cn(
               "block truncate text-[13px]",
-              active ? "text-[#B8ADA6]" : "text-[#6B615B]"
+              active ? "text-[#B8ADA6]" : "text-[#6B615B]",
             )}
           >
             {service.tagline}
@@ -151,7 +151,7 @@ function ServiceTab({
       <ChevronRight
         className={cn(
           "size-[18px] shrink-0 transition-opacity duration-300",
-          active ? "opacity-100" : "opacity-0"
+          active ? "opacity-100" : "opacity-0",
         )}
         aria-hidden="true"
       />
@@ -160,7 +160,13 @@ function ServiceTab({
 
   if (!service.href) {
     return (
-      <div role="tab" id={tabId} aria-selected={active} aria-controls={panelId} className={className}>
+      <div
+        role="tab"
+        id={tabId}
+        aria-selected={active}
+        aria-controls={panelId}
+        className={className}
+      >
         {body}
       </div>
     );
@@ -196,13 +202,16 @@ function ServiceChip({
     "inline-flex h-11 shrink-0 items-center gap-2 rounded-full border pr-4 pl-3 font-heading text-sm font-semibold transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FA7D54]",
     active
       ? "border-[#1F1A17] bg-[#1F1A17] text-[#FFF6F1]"
-      : "border-[#F0E2D9] bg-white text-[#1A1614]"
+      : "border-[#F0E2D9] bg-white text-[#1A1614]",
   );
   const body = (
     <>
       {Icon ? (
         <Icon
-          className={cn("size-[18px]", active ? "text-[#FA7D54]" : "text-[#D2552B]")}
+          className={cn(
+            "size-[18px]",
+            active ? "text-[#FA7D54]" : "text-[#D2552B]",
+          )}
           aria-hidden="true"
         />
       ) : null}
@@ -212,7 +221,13 @@ function ServiceChip({
 
   if (!service.href) {
     return (
-      <div role="tab" id={tabId} aria-selected={active} aria-controls={panelId} className={className}>
+      <div
+        role="tab"
+        id={tabId}
+        aria-selected={active}
+        aria-controls={panelId}
+        className={className}
+      >
         {body}
       </div>
     );
@@ -250,24 +265,26 @@ function Spotlight({
       id={panelId}
       role="tabpanel"
       aria-labelledby={tabId}
-      className="grid overflow-hidden rounded-[28px] bg-white shadow-[0_30px_60px_-40px_rgba(31,26,23,0.35)] lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]"
+      className="grid overflow-hidden rounded-md bg-white shadow-[0_30px_60px_-40px_rgba(31,26,23,0.35)] lg:grid-cols-12"
     >
-      <div className="flex flex-col gap-7 p-12">
-        <span className="grid size-16 place-items-center rounded-[18px] bg-[#FFE7DD] text-[#D2552B]">
+      <div className="flex flex-col gap-7 p-12 col-span-9 xl:col-span-8">
+        {/* <span className="grid size-16 place-items-center rounded-[18px] bg-[#FFE7DD] text-[#D2552B]">
           {Icon ? <Icon className="size-[30px]" aria-hidden="true" /> : null}
-        </span>
+        </span> */}
         <div className="flex flex-col gap-2.5">
           <h3 className="font-heading text-[2.5rem] leading-[1.1] font-bold tracking-[-0.02em] text-[#1A1614]">
             {service.title}
           </h3>
           {service.tagline ? (
-            <p className="font-body text-lg text-[#6B615B]">{service.tagline}</p>
+            <p className="font-body text-lg text-[#6B615B]">
+              {service.tagline}
+            </p>
           ) : null}
         </div>
         <BulletList bullets={service.bullets} />
         <ServiceActions service={service} className="mt-auto" />
       </div>
-      <div className="relative flex flex-col justify-between overflow-hidden bg-[#FA7D54] p-10 text-[#1F1A17]">
+      <div className="relative xl:flex xl:flex-col justify-between overflow-hidden bg-[#FA7D54] p-10 text-[#1F1A17] col-span-3 xl:col-span-4 hidden">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/pricing/bunker-mark.svg"
@@ -276,10 +293,12 @@ function Spotlight({
           className="pointer-events-none absolute -right-[90px] -bottom-[70px] w-[420px] opacity-[0.16] brightness-0"
         />
         <p className="relative flex items-baseline gap-2 font-heading">
-          <span className="text-[7.5rem] leading-none font-bold tracking-[-0.04em]">
+          <span className="xl:text-[6.5rem] text-5xl leading-none font-bold tracking-[-0.04em]">
             {service.number.slice(0, 2)}
           </span>
-          <span className="text-xl font-semibold">/ {service.number.slice(5)}</span>
+          <span className="text-xl font-semibold">
+            / {service.number.slice(5)}
+          </span>
         </p>
         <div className="relative flex gap-1.5">
           {services.map((item, index) => (
@@ -287,7 +306,7 @@ function Spotlight({
               key={item.id}
               className={cn(
                 "h-1.5 rounded-full bg-[#1F1A17]",
-                index === 0 ? "w-8 opacity-100" : "w-1.5 opacity-35"
+                index === 0 ? "w-8 opacity-100" : "w-1.5 opacity-35",
               )}
             />
           ))}
@@ -327,7 +346,9 @@ function MobileCard({
           <span className="text-5xl leading-none font-bold tracking-[-0.03em]">
             {service.number.slice(0, 2)}
           </span>
-          <span className="text-[15px] font-semibold">/ {service.number.slice(5)}</span>
+          <span className="text-[15px] font-semibold">
+            / {service.number.slice(5)}
+          </span>
         </p>
         {showCycles ? (
           <div className="relative flex gap-2">
@@ -346,7 +367,9 @@ function MobileCard({
             {service.title}
           </h3>
           {service.tagline ? (
-            <p className="font-body text-[15px] text-[#6B615B]">{service.tagline}</p>
+            <p className="font-body text-[15px] text-[#6B615B]">
+              {service.tagline}
+            </p>
           ) : null}
         </div>
         <BulletList bullets={service.bullets} compact />
@@ -377,7 +400,9 @@ function CycleButton({
         filled
           ? "bg-[#1F1A17] text-[#FFF6F1] hover:bg-[#E2643A]"
           : "border border-[#E3D3C9] text-[#1F1A17] hover:border-[#FA7D54] hover:bg-white",
-        size === "sm" && !filled && "border-[rgba(31,26,23,0.35)] hover:bg-transparent"
+        size === "sm" &&
+          !filled &&
+          "border-[rgba(31,26,23,0.35)] hover:bg-transparent",
       )}
     >
       {children}

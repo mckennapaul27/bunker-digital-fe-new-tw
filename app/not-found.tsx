@@ -2,13 +2,13 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import NavbarDesktop from "@/components/layout/navbar-desktop";
 import NavbarTouchWrapper from "@/components/layout/navbar-touch/wrapper";
-import { Home, ArrowRight, Search } from "lucide-react";
+import { Home, ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "404 - Page Not Found | Bunker Digital",
   description:
-    "The page you're looking for doesn't exist. Return to our homepage or contact us for assistance.",
+    "The page you're looking for doesn't exist. Return to our homepage or discuss your project.",
 };
 
 export default function NotFound() {
@@ -59,9 +59,9 @@ export default function NotFound() {
                 </Link>
               </Button>
               <Button asChild size="lg" variant="charcoal-outline">
-                <Link href="/contact">
-                  <Search className="w-5 h-5" />
-                  Contact Us
+                <Link href="/discuss-project">
+                  <ArrowRight className="w-5 h-5" />
+                  Discuss your project
                 </Link>
               </Button>
             </div>

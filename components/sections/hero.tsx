@@ -233,7 +233,7 @@ export default async function Hero({ data }: { data: HomeHeroComponent }) {
     >
       <div className="lg:grid lg:min-h-[780px] lg:grid-cols-[minmax(0,1fr)_minmax(300px,42vw)] lg:grid-rows-[minmax(0,1fr)] lg:gap-[72px] xl:grid-cols-[minmax(0,1fr)_600px]">
         <div className="flex flex-col justify-center gap-[18px] px-6 py-10 md:gap-[22px] md:px-12 md:pt-16 md:pb-12 lg:gap-7 lg:py-16 lg:pr-0 lg:pl-[max(1.5rem,calc((100vw-64rem)/2+1.5rem))] xl:pl-[max(3rem,calc((100vw-80rem)/2+3rem))] 2xl:pl-[max(3rem,calc((100vw-96rem)/2+3rem))]">
-          {data.eyebrow ? (
+          {/* {data.eyebrow ? (
             <p className="flex items-center gap-2.5 font-heading text-xs font-semibold tracking-[0.14em] text-[#FA7D54] uppercase md:text-[13px] lg:text-sm">
               <span
                 aria-hidden="true"
@@ -241,7 +241,7 @@ export default async function Hero({ data }: { data: HomeHeroComponent }) {
               />
               {data.eyebrow}
             </p>
-          ) : null}
+          ) : null} */}
 
           {heading ? (
             <h1 className="max-w-[680px] font-heading text-[2.125rem] leading-[1.1] font-bold tracking-[-0.025em] text-balance md:text-[3.125rem] md:leading-[1.08] lg:max-w-none lg:text-[3.75rem] lg:tracking-[-0.03em]">

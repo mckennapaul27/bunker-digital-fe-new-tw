@@ -115,12 +115,12 @@ function ServiceGroup({
   return (
     <div className="flex flex-col gap-5 lg:grid lg:grid-cols-[340px_minmax(0,1fr)] lg:items-start lg:gap-20">
       <div className="flex flex-col gap-3 lg:gap-3.5 lg:pt-7">
-        {group.eyebrow ? (
+        {/* {group.eyebrow ? (
           <p className="flex items-center gap-2.5 font-heading text-xs font-semibold tracking-[0.14em] text-[#1A1614] uppercase lg:text-sm">
             <span aria-hidden="true" className="size-2 rounded-full bg-[#FA7D54]" />
             {group.eyebrow}
           </p>
-        ) : null}
+        ) : null} */}
         {group.heading ? (
           <h2 className="font-heading text-[1.4375rem] leading-[1.2] font-bold tracking-[-0.02em] text-[#1A1614] lg:text-[1.875rem]">
             {group.heading}
@@ -158,10 +158,10 @@ function ServiceRow({ service, number }: { service: Service; number: string }) {
             {title}
           </h3>
           {short ? (
-            <p className="font-body text-sm leading-[1.5] text-[#4A4440] lg:hidden">{short}</p>
+            <p className="font-body text-[15px] leading-[1.6] text-[#4A4440] lg:hidden">{short}</p>
           ) : null}
           {description ? (
-            <p className="hidden max-w-[620px] font-body text-[17px] leading-[1.6] text-[#4A4440] lg:block">
+            <p className="hidden max-w-[620px] font-body text-base leading-[1.6] text-[#4A4440] lg:block">
               {description}
             </p>
           ) : null}

@@ -137,7 +137,7 @@ function TestimonialCard({
         <p
           className={cn(
             "font-body text-[15px] leading-[1.6] text-[#4A4440] lg:text-base lg:leading-[1.65]",
-            !inGrid && !expanded && "line-clamp-5",
+            !expanded && "line-clamp-5",
           )}
         >
           {quote}
@@ -162,8 +162,12 @@ function TestimonialCard({
 
 export function TestimonialGrid({
   testimonials,
+  expandedIds = {},
+  readMoreFor,
 }: {
   testimonials: TestimonialComponent[];
+  expandedIds?: Record<string, boolean>;
+  readMoreFor?: (testimonial: TestimonialComponent) => ReactNode;
 }) {
   return (
     <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -171,8 +175,9 @@ export function TestimonialGrid({
         <TestimonialCard
           key={testimonial._uid}
           testimonial={testimonial}
-          expanded
+          expanded={!!expandedIds[testimonial._uid]}
           layout="grid"
+          readMore={readMoreFor?.(testimonial)}
         />
       ))}
     </div>
@@ -202,14 +207,14 @@ export default function TestimonialsView({
     <section className="relative z-50 overflow-hidden bg-white py-16 lg:py-20 xl:py-28">
       <div className="@container container mx-auto flex flex-col gap-6 px-6 lg:gap-12 xl:px-12">
         <div className="flex max-w-[960px] flex-col gap-3.5 lg:gap-5">
-          <p className="flex items-center gap-2 font-heading text-xs font-semibold tracking-[0.14em] text-[#1A1614] uppercase lg:gap-2.5 lg:text-sm">
+          {/* <p className="flex items-center gap-2 font-heading text-xs font-semibold tracking-[0.14em] text-[#1A1614] uppercase lg:gap-2.5 lg:text-sm">
             <span
               aria-hidden="true"
               className="size-[7px] rounded-full bg-[#FA7D54] lg:size-2"
             />
             {overline}
-          </p>
-          <h2 className="font-heading text-[1.625rem] leading-[1.22] font-bold tracking-[-0.02em] text-balance text-[#1A1614] lg:text-[3.25rem] lg:leading-[1.12]">
+          </p> */}
+          <h2 className="font-heading text-[1.75rem] leading-[1.2] font-bold tracking-[-0.02em] text-balance text-[#1A1614] lg:text-[3.25rem] lg:leading-[1.12]">
             {heading}
           </h2>
         </div>

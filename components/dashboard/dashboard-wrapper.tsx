@@ -46,7 +46,7 @@ function Shell({ children }: { children: React.ReactNode }) {
         <header className="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-[#EADBD1] bg-white px-4 xl:hidden">
           <Link href="/dashboard" className="flex items-center">
             <Image
-              src="/bunker-digital-logo-1.svg"
+              src="/bunker-digital-logo-dark.svg"
               alt="Bunker Digital"
               width={140}
               height={22}
@@ -99,7 +99,7 @@ function Brand() {
   return (
     <Link href="/dashboard" className="flex items-center px-5 py-5">
       <Image
-        src="/bunker-digital-logo-1.svg"
+        src="/bunker-digital-logo-dark.svg"
         alt="Bunker Digital"
         width={148}
         height={24}

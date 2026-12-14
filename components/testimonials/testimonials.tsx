@@ -15,12 +15,10 @@ export default async function Testimonials(props: TestimonialsProps = {}) {
   const testimonialsData = await getTestimonials();
 
   const testimonials =
-    testimonialsData?.content?.blocks
-      ?.filter(
-        (item: StoryblokComponent): item is TestimonialComponent =>
-          item.component === "testimonial",
-      )
-      .slice(0, 5) || [];
+    testimonialsData?.content?.blocks?.filter(
+      (item: StoryblokComponent): item is TestimonialComponent =>
+        item.component === "testimonial",
+    ) || [];
 
   return (
     <TestimonialsWrapper

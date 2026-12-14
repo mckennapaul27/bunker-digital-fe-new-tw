@@ -128,10 +128,10 @@ export default async function LegalPageComponent({ params }: LegalPageProps) {
         />
         <div className="relative container mx-auto px-6 py-10 xl:px-12 lg:pt-20 lg:pb-16">
           <div className="flex max-w-[860px] flex-col gap-3.5 lg:gap-5">
-            <p className="flex items-center gap-2 font-heading text-xs font-semibold tracking-[0.14em] text-[#1A1614] uppercase lg:gap-2.5 lg:text-sm">
+            {/* <p className="flex items-center gap-2 font-heading text-xs font-semibold tracking-[0.14em] text-[#1A1614] uppercase lg:gap-2.5 lg:text-sm">
               <span aria-hidden="true" className="size-[7px] rounded-full bg-[#FA7D54] lg:size-2" />
               Legal
-            </p>
+            </p> */}
             <h1 className="font-heading text-[2.125rem] leading-[1.1] font-bold tracking-[-0.02em] text-[#1A1614] lg:text-[3.5rem] lg:leading-[1.08] lg:tracking-[-0.025em]">
               {title}
             </h1>

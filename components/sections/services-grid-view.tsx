@@ -101,13 +101,13 @@ export default function ServicesGridView({
       <div className="container mx-auto px-6 xl:px-12">
         <div className="mb-7 flex items-end justify-between gap-8 lg:mb-14">
           <div className="flex max-w-[860px] flex-col gap-3.5 lg:gap-5">
-            {data.eyebrow ? (
+            {/* {data.eyebrow ? (
               <p className="font-heading text-xs font-semibold tracking-[0.14em] text-[#1A1614] uppercase lg:text-sm">
                 {data.eyebrow}
               </p>
-            ) : null}
+            ) : null} */}
             {data.heading ? (
-              <h2 className="font-heading text-[1.875rem] leading-[1.18] font-bold tracking-[-0.02em] text-[#1A1614] lg:text-5xl lg:leading-[1.14] lg:text-balance">
+              <h2 className="font-heading text-[1.75rem] leading-[1.2] font-bold tracking-[-0.02em] text-balance text-[#1A1614] lg:text-[3.25rem] lg:leading-[1.12]">
                 {data.heading}
               </h2>
             ) : null}
@@ -220,7 +220,7 @@ function ServiceTab({
   );
   const body = (
     <>
-      <span
+      {/* <span
         className={cn(
           "grid size-11 shrink-0 place-items-center rounded-xl transition-colors duration-300",
           active
@@ -229,7 +229,7 @@ function ServiceTab({
         )}
       >
         {Icon ? <Icon className="size-[22px]" aria-hidden="true" /> : null}
-      </span>
+      </span> */}
       <span className="min-w-0 flex-1">
         <span className="block font-heading text-[17px] font-semibold">
           {service.title}
@@ -396,12 +396,12 @@ function Spotlight({
       id={panelId}
       role="tabpanel"
       aria-labelledby={tabId}
-      className="grid overflow-hidden rounded-md bg-white shadow-lg lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]"
+      className="grid overflow-hidden rounded-md bg-white shadow-lg lg:grid-cols-12"
     >
-      <div className="flex flex-col gap-7 p-12">
-        <span className="grid size-16 place-items-center rounded-[18px] bg-[#FFE7DD] text-[#D2552B]">
+      <div className="flex flex-col gap-7 p-12 col-span-12 xl:col-span-8">
+        {/* <span className="grid size-16 place-items-center rounded-[18px] bg-[#FFE7DD] text-[#D2552B]">
           {Icon ? <Icon className="size-[30px]" aria-hidden="true" /> : null}
-        </span>
+        </span> */}
         <div className="flex flex-col gap-2.5">
           <h3 className="font-heading text-[2.5rem] leading-[1.1] font-bold tracking-[-0.02em] text-[#1A1614]">
             {service.title}
@@ -415,7 +415,7 @@ function Spotlight({
         <BulletList bullets={service.bullets} />
         <ServiceActions service={service} className="mt-auto" />
       </div>
-      <div className="relative flex flex-col justify-between overflow-hidden bg-[#FA7D54] p-10 text-[#1F1A17]">
+      <div className="relative xl:flex xl:flex-col justify-between overflow-hidden bg-[#FA7D54] p-10 text-[#1F1A17] col-span-3 xl:col-span-4 hidden">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/pricing/bunker-mark.svg"
@@ -424,7 +424,7 @@ function Spotlight({
           className="pointer-events-none absolute -right-[90px] -bottom-[70px] w-[420px] opacity-[0.16] brightness-0"
         />
         <p className="relative flex items-baseline gap-2 font-heading">
-          <span className="text-[7.5rem] leading-none font-bold tracking-[-0.04em]">
+          <span className="xl:text-[6.5rem] text-5xl leading-none font-bold tracking-[-0.04em]">
             {service.number.slice(0, 2)}
           </span>
           <span className="text-xl font-semibold">

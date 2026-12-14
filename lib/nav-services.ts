@@ -13,7 +13,7 @@ export const navServices = [
     href: "/services/google-ads-agency-for-small-business",
   },
   {
-    title: "Local Growth Tools",
+    title: "Local SEO",
     href: "/services/seo-for-small-business",
   },
   {

@@ -36,7 +36,7 @@ function ServiceBody({ service }: { service: HowWeHelpItemComponent }) {
           </h3>
         ) : null}
         {service.description ? (
-          <p className="font-body text-sm leading-snug text-[#4A4440] md:text-[15px] md:leading-[1.55]">
+          <p className="font-body text-[15px] leading-[1.6] text-[#4A4440] lg:text-base">
             {service.description}
           </p>
         ) : null}
@@ -78,7 +78,7 @@ export default function HowWeHelp({ data }: HowWeHelpProps) {
 
           <div className="relative flex flex-col gap-[18px] lg:grid lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:items-end lg:gap-20">
             <div className="flex flex-col gap-[18px]">
-              {data.eyebrow ? (
+              {/* {data.eyebrow ? (
                 <p className="flex items-center gap-2 font-heading text-xs font-semibold tracking-[0.14em] text-[#1A1614] uppercase lg:gap-2.5 lg:text-sm">
                   <span
                     aria-hidden="true"
@@ -86,9 +86,9 @@ export default function HowWeHelp({ data }: HowWeHelpProps) {
                   />
                   {data.eyebrow}
                 </p>
-              ) : null}
+              ) : null} */}
               {data.heading ? (
-                <h2 className="font-heading text-[25px] leading-[1.2] font-bold tracking-[-0.02em] text-balance text-[#1A1614] lg:text-[38px] lg:leading-[1.15]">
+                <h2 className="font-heading text-[1.75rem] leading-[1.2] font-bold tracking-[-0.02em] text-balance text-[#1A1614] lg:text-[3.25rem] lg:leading-[1.12]">
                   {data.heading}
                 </h2>
               ) : null}

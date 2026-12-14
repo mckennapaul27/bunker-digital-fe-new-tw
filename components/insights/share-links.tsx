@@ -1,16 +1,23 @@
-import CopyLink from "./copy-link";
+import type { ReactNode } from "react";
+import { Link2 } from "lucide-react";
 
 const buttonClass =
   "grid place-items-center rounded-[2px] border border-[#EADBD1] text-[#1F1A17] transition-colors duration-200 hover:border-[#FA7D54] hover:bg-[#FA7D54]";
+
+export function shareItemClass(layout: "row" | "grid") {
+  return layout === "grid" ? `h-12 ${buttonClass}` : `size-11 ${buttonClass}`;
+}
 
 export default function ShareLinks({
   url,
   title,
   layout,
+  copy,
 }: {
   url: string;
   title: string;
   layout: "row" | "grid";
+  copy?: ReactNode;
 }) {
   const encoded = encodeURIComponent(url);
   const links = [
@@ -30,8 +37,7 @@ export default function ShareLinks({
       icon: "/social-icons/icon-facebook-original.svg",
     },
   ];
-  const itemClass =
-    layout === "grid" ? `h-12 ${buttonClass}` : `size-11 ${buttonClass}`;
+  const itemClass = shareItemClass(layout);
 
   return (
     <div
@@ -52,7 +58,11 @@ export default function ShareLinks({
           <img src={link.icon} alt="" className="size-[18px]" />
         </a>
       ))}
-      <CopyLink url={url} className={itemClass} />
+      {copy ?? (
+        <span className={itemClass} aria-hidden="true">
+          <Link2 className="size-[18px]" />
+        </span>
+      )}
     </div>
   );
 }

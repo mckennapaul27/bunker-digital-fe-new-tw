@@ -189,14 +189,14 @@ export default function AboutSection({ data }: { data: AboutSectionComponent }) 
           </div>
 
           <div className="order-2 flex flex-col gap-[18px] lg:order-1 lg:gap-7">
-            {data.overline ? (
+            {/* {data.overline ? (
               <p className="hidden items-center gap-2.5 font-heading text-sm font-semibold tracking-[0.14em] text-[#1A1614] uppercase lg:flex">
                 <span aria-hidden="true" className="size-2 rounded-full bg-[#FA7D54]" />
                 {data.overline}
               </p>
-            ) : null}
+            ) : null} */}
             {data.heading ? (
-              <h2 className="mt-2 font-heading text-[1.75rem] leading-[1.15] font-bold tracking-[-0.02em] text-balance text-[#1A1614] lg:mt-0 lg:text-[3.125rem] lg:leading-[1.1] lg:tracking-[-0.025em]">
+              <h2 className="mt-2 font-heading text-[1.75rem] leading-[1.2] font-bold tracking-[-0.02em] text-balance text-[#1A1614] lg:mt-0 lg:text-[3.25rem] lg:leading-[1.12]">
                 {headingWithHighlights(data.heading, data.highlight)}
               </h2>
             ) : null}

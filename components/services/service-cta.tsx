@@ -26,10 +26,10 @@ export default function ServiceCTA({ data }: ServiceCTAProps) {
 
   return (
     <CTA
-      title={data.title || "Contact Us"}
+      title={data.title || "Discuss your project"}
       description={data.description}
-      primaryLinkText={data.link_text || "Contact Us"}
-      primaryHref={data.href || "/contact"}
+      primaryLinkText={data.link_text || "Discuss your project"}
+      primaryHref={data.href || "/discuss-project"}
       secondaryLinkText={data.secondary_link_text}
       secondaryHref={data.secondary_href}
       variant={data.variant}

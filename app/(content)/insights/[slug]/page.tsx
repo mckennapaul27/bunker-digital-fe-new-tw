@@ -16,7 +16,8 @@ import AuthorBox, { AUTHOR, AuthorPhoto } from "@/components/insights/author-box
 import InsightRail from "@/components/insights/rail";
 import ReadingProgress from "@/components/insights/progress";
 import InsightTakeaways from "@/components/insights/takeaways";
-import ShareLinks from "@/components/insights/share-links";
+import ShareLinks, { shareItemClass } from "@/components/insights/share-links";
+import CopyLink from "@/components/insights/copy-link";
 import { jetbrains } from "@/components/insights/font";
 import Script from "next/script";
 import Image from "next/image";
@@ -335,7 +336,14 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 <span className="font-heading text-[13px] font-semibold tracking-[0.12em] text-[#8A7F78] uppercase">
                   Share this insight
                 </span>
-                <ShareLinks url={shareUrl} title={title} layout="grid" />
+                <ShareLinks
+                  url={shareUrl}
+                  title={title}
+                  layout="grid"
+                  copy={
+                    <CopyLink url={shareUrl} className={shareItemClass("grid")} />
+                  }
+                />
               </div>
               <AuthorBox />
             </article>

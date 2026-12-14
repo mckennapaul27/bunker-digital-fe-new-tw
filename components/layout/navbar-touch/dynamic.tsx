@@ -105,9 +105,17 @@ export default function NavbarTouchDynamic() {
       return;
     }
 
-    const previousOverflow = document.body.style.overflow;
+    const root = document.documentElement;
+    const previousBodyOverflow = document.body.style.overflow;
+    const previousRootOverflow = root.style.overflow;
     document.body.style.overflow = "hidden";
-    const frame = requestAnimationFrame(() => closeRef.current?.focus());
+    root.style.overflow = "hidden";
+    const frame = requestAnimationFrame(() => {
+      panelRef.current
+        ?.querySelector<HTMLElement>("[data-menu-scroll]")
+        ?.scrollTo({ left: 0 });
+      closeRef.current?.focus();
+    });
 
     function onKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
@@ -135,7 +143,8 @@ export default function NavbarTouchDynamic() {
 
     document.addEventListener("keydown", onKeyDown);
     return () => {
-      document.body.style.overflow = previousOverflow;
+      document.body.style.overflow = previousBodyOverflow;
+      root.style.overflow = previousRootOverflow;
       cancelAnimationFrame(frame);
       document.removeEventListener("keydown", onKeyDown);
     };
@@ -195,7 +204,7 @@ export default function NavbarTouchDynamic() {
         aria-label="Main menu"
         aria-hidden={!isOpen}
         inert={!isOpen}
-        className={`fixed top-0 right-0 z-[110] flex h-dvh w-[calc(100%-48px)] max-w-[400px] flex-col overflow-y-auto bg-[#1A1614] px-6 pt-6 pb-8 text-[#FFF6F1] shadow-[-24px_0_48px_rgba(0,0,0,0.35)] transition-transform duration-300 ease-out motion-reduce:transition-none ${
+        className={`fixed top-0 right-0 z-[110] flex h-dvh w-[calc(100%-48px)] max-w-[400px] flex-col overflow-clip bg-[#1A1614] text-[#FFF6F1] shadow-[-24px_0_48px_rgba(0,0,0,0.35)] transition-transform duration-300 ease-out motion-reduce:transition-none ${
           isOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >
@@ -205,9 +214,13 @@ export default function NavbarTouchDynamic() {
           width={280}
           height={264}
           aria-hidden
-          className="pointer-events-none absolute -right-[90px] -bottom-20 w-[280px] opacity-[0.05]"
+          className="pointer-events-none absolute -right-[90px] -bottom-20 z-0 w-[280px] opacity-[0.05]"
         />
 
+        <div
+          data-menu-scroll
+          className="relative z-[1] flex min-h-0 flex-1 touch-pan-y flex-col overflow-x-clip overflow-y-auto overscroll-y-contain px-6 pt-6 pb-8"
+        >
         <div className="relative flex items-center justify-between">
           <Link href="/" onClick={closeMenu} className="flex items-center">
             <Image
@@ -379,6 +392,7 @@ export default function NavbarTouchDynamic() {
             <WhatsAppIcon className="size-5 text-[#25D366]" />
             Message us on WhatsApp
           </a>
+        </div>
         </div>
       </div>
     </div>

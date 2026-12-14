@@ -52,12 +52,12 @@ export function ProcessSection({
       <div className="container mx-auto flex flex-col gap-9 px-6 lg:gap-20 xl:px-12">
         <div className="grid gap-3.5 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-end lg:gap-24">
           <div className="flex flex-col gap-3.5 lg:gap-5">
-            {data.overline ? (
+            {/* {data.overline ? (
               <p className="flex items-center gap-2 font-heading text-xs font-semibold tracking-[0.14em] text-[#FA7D54] uppercase lg:gap-2.5 lg:text-sm">
                 <span aria-hidden="true" className="h-0.5 w-5 bg-[#FA7D54] lg:w-6" />
                 {data.overline}
               </p>
-            ) : null}
+            ) : null} */}
             {data.headline ? (
               <h2 className="font-heading text-[1.75rem] leading-[1.2] font-bold tracking-[-0.02em] text-balance text-[#FFF6F1] lg:text-[3.25rem] lg:leading-[1.12]">
                 {data.headline}
@@ -187,7 +187,7 @@ function ProcessMobileList({ steps }: { steps: ProcessStep[] }) {
               <h3 className="font-heading text-lg font-bold">{step.title}</h3>
             ) : null}
             {step.description ? (
-              <p className="font-body text-sm leading-[1.6] text-[#C9BEB7]">
+              <p className="font-body text-[15px] leading-[1.6] text-[#C9BEB7]">
                 {step.description}
               </p>
             ) : null}

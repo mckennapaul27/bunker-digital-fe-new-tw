@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowRight, ChevronDown, List } from "lucide-react";
 import type { CaseStudyHeading } from "@/lib/case-study-document";
@@ -11,6 +12,7 @@ export function InsightRail({
   mobileOpen,
   shareUrl,
   shareTitle,
+  copy,
   onToggleMobile,
   onSelect,
 }: {
@@ -19,6 +21,7 @@ export function InsightRail({
   mobileOpen: boolean;
   shareUrl: string;
   shareTitle: string;
+  copy?: ReactNode;
   onToggleMobile?: () => void;
   onSelect?: (id: string) => void;
 }) {
@@ -48,7 +51,12 @@ export function InsightRail({
           <span className="font-heading text-[13px] font-semibold tracking-[0.12em] text-[#8A7F78] uppercase">
             Share
           </span>
-          <ShareLinks url={shareUrl} title={shareTitle} layout="row" />
+          <ShareLinks
+            url={shareUrl}
+            title={shareTitle}
+            layout="row"
+            copy={copy}
+          />
         </div>
         <HelpCard />
       </div>
@@ -218,7 +226,7 @@ function HelpCard() {
         href="/discuss-project"
         className="relative mt-3 inline-flex items-center gap-2 font-heading text-sm font-semibold text-[#FA7D54] hover:text-[#FFB59A]"
       >
-        Talk to us
+        Discuss your project
         <ArrowRight className="size-4" aria-hidden="true" />
       </Link>
     </div>

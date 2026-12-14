@@ -95,10 +95,10 @@ function Header({
   return (
     <div className="flex items-end justify-between gap-12">
       <div className="flex max-w-[900px] flex-col gap-3.5 lg:gap-5">
-        <p className="flex items-center gap-2 font-heading text-xs font-semibold tracking-[0.14em] text-[#1A1614] uppercase lg:gap-2.5 lg:text-sm">
+        {/* <p className="flex items-center gap-2 font-heading text-xs font-semibold tracking-[0.14em] text-[#1A1614] uppercase lg:gap-2.5 lg:text-sm">
           <span aria-hidden="true" className="size-[7px] rounded-full bg-[#FA7D54] lg:size-2" />
           Website transformations
-        </p>
+        </p> */}
         <h2 className="font-heading text-[1.75rem] leading-[1.2] font-bold tracking-[-0.02em] text-balance text-[#1A1614] lg:text-[3.25rem] lg:leading-[1.12]">
           See the dramatic improvements we&apos;ve made to our clients&apos; websites
         </h2>

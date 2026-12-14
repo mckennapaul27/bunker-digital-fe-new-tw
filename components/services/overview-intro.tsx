@@ -24,14 +24,14 @@ export default function OverviewIntro({ data }: OverviewIntroProps) {
       <div className="container mx-auto px-6 xl:px-12">
         <div className="grid items-center gap-5 lg:grid-cols-2 lg:gap-16 xl:gap-24">
           <div className="flex flex-col gap-5 lg:gap-6">
-            {data.overline ? (
+            {/* {data.overline ? (
               <p className="flex items-center gap-2 font-heading text-xs font-semibold tracking-[0.14em] text-[#1A1614] uppercase lg:gap-2.5 lg:text-sm">
                 <span aria-hidden="true" className="h-0.5 w-5 bg-[#FA7D54] lg:w-6" />
                 {data.overline}
               </p>
-            ) : null}
+            ) : null} */}
             {data.heading ? (
-              <h2 className="font-heading text-[1.75rem] leading-[1.2] font-bold tracking-[-0.02em] text-balance text-[#1A1614] lg:text-5xl lg:leading-[1.14]">
+              <h2 className="font-heading text-[1.75rem] leading-[1.2] font-bold tracking-[-0.02em] text-balance text-[#1A1614] lg:text-[3.25rem] lg:leading-[1.12]">
                 {data.heading}
               </h2>
             ) : null}
@@ -78,7 +78,7 @@ export default function OverviewIntro({ data }: OverviewIntroProps) {
                           </h3>
                         ) : null}
                         {item.description ? (
-                          <p className="font-body text-sm leading-[1.55] text-[#4A4440] lg:text-[15px] lg:leading-[1.6]">
+                          <p className="font-body text-[15px] leading-[1.6] text-[#4A4440] lg:text-base">
                             {item.description}
                           </p>
                         ) : null}

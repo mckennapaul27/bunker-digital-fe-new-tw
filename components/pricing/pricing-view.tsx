@@ -434,7 +434,7 @@ function Mark({ className }: { className: string }) {
 }
 
 function QuoteButton({
-  label = "Request a quote",
+  label = "Discuss your project",
   variant = "default",
   className,
 }: {
@@ -817,7 +817,7 @@ export function PricingIndex({ data }: { data: PricingData }) {
                     </span>
                   </span>
                   <span className="inline-flex items-center gap-2 font-heading text-[15px] font-semibold text-[#FA7D54] underline-offset-4 group-hover:underline">
-                    View flagship packages{" "}
+                    View business growth packages{" "}
                     <ArrowRight className="size-4" aria-hidden="true" />
                   </span>
                 </div>
@@ -1390,7 +1390,7 @@ function Glance({
             You save {save} at this scope
           </span>
         ) : null}
-        <QuoteButton label="Discuss this package" className="w-full" />
+        <QuoteButton className="w-full" />
       </div>
     </aside>
   );
@@ -1791,7 +1791,7 @@ export function FlagshipPage({
           <Breadcrumb
             items={[
               { href: "/packages", label: "Packages" },
-              { href: "/packages/growth", label: "Flagship packages" },
+              { href: "/packages/growth", label: "Business growth packages" },
               { label: story.content.display_name },
             ]}
           />
