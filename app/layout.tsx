@@ -79,7 +79,9 @@ const jsonLd = {
     },
   ],
   sameAs: [
-    "https://www.facebook.com/profile.php?id=61578199581517",
+    "https://www.facebook.com/BunkerDigitalUk/",
+    "https://www.instagram.com/bunkerdigitaluk/",
+    "https://www.linkedin.com/company/bunker-digital-uk/",
     "https://www.google.com/search?kgmid=/g/11l6ymcs8q&q=BunkerDigital",
     "https://www.bark.com/en/gb/b/bunkerdigital/Xo0AX/",
   ],
