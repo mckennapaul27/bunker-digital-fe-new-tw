@@ -7,7 +7,7 @@ export default function NavbarDesktop() {
   return (
     <>
       <NavbarStickyDesktopWrapper />
-      <nav className="relative top-0 left-0 z-50 block w-full bg-[#1A1614]">
+      <nav className="relative top-0 left-0 z-[100] block w-full bg-[#1A1614]">
         <div className="container mx-auto px-6 xl:px-12">
           <div className="flex items-center justify-between py-5">
             {/* Logo Section */}

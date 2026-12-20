@@ -1,0 +1,259 @@
+Content ideas
+
+1. Comparison page: best email software for small business  like Zoho vs google vs Microsoft for small business
+    1. depends heavily on the use case. 
+    2. If you just need a simple domain specific business email, then it makes sense to go with Zoho because Zoho is by far the cheapest option. For just business email 
+    3. can include a comparison table just for the basic packages. 
+    4. If users have a bigger organisation and need to use Microsoft apps such as Outlook and calendars, shared calendars, Teams, SharePoint, then it makes more sense to consider Microsoft. 
+    5. I've never really usually worked with Google Workspace, so you will have to come up with some angles on what Google Workspace could be better at. 
+    6. Overall, the main thing is to say: if you just want a business email, go with Zoho. If you need more of an organisational-type setup, go with Microsoft or Google. 
+    7. Also note that Zoho offers workspace-related products too, so we want to just focus on the best email software in this comparison because the question about business management tool is a different question. 
+2. gardeners and landscapers: How to stay busy over winter 
+    1. we've worked with a number of different gardeners and landscapers. 
+    2. Obviously, at the time of year (winter), they tend to go quiet. 
+    3. Best jobs to offer over winter: garden tidy-ups, clearouts, tree services, hard landscaping jobs, artificial grass
+    4.  so, how to do this? You can have different Google campaigns: one structured for autumn/winter, one for spring and summer. Then you can reactivate one campaign and deactivate another, so you know that at each time of year, you've got a perfectly set up campaign for the correct season.
+    5.  If quiet, can use other alternative marketing like Bark. This is quite competitive. But there are a lot of people who use Bark, so it's worth considering those other platforms.
+    6.  Bunker Digital can assist with setting up properly on Bark and some automations (use this as a small CTA. )
+    7.  also, a good time to do your business admin and look at what other services you can offer and plan for the spring and summer. 
+    8.  Can also look to get into things like snow clearance and gritting, decking etc. 
+    9. Also, start booking in jobs for spring and summer. Book early to avoid delays. Get yourself booked in now for spring and summer. For spring, to get you ready, get your garden sparkling ready for spring, and that will be more like hard landscaping-type jobs and the things we've mentioned above. 
+3. why not to ignore Bing and just focus all attention on Google
+    1.  this article will focus on organic traffic from Bing and not on Microsoft Ads versus Google Ads.  
+    2. a lot of people just think you need to focus on Google. However, it's important to note that bing is increasingly playing a bigger part in things. 
+    3. A lot of people have Windows computers, and Windows comes with the default browser of Bing. Anyone buying a new computer, especially those tech-savvy people who may be looking for service-based businesses, is going to default to using Bing. 
+    4. Because so much focus is on Google, Bing is less competitive. Also, some of the AI chatbots are scraping Bing instead of Microsoft for businesses. 
+    5. Therefore, ranking well on Bing is now important to assist with ranking on the AI chatbots such as Claude and ChatGPT. 
+    6. How to get started with Bing: set up with Bing Places, submit your sitemap. Set up Bing Webmaster tools the equivalent of Google Search Console. 
+    7. Do the regular SEO work that you do using Google Search Console. 
+    8. Also, try to get some reviews on your Bing Places profile, like you do with your Google Business Profile. 
+    9. This article could do with a how-to bit at the bottom: how to get started with Bing
+4.  importance of replying to reviews on Google Business Profile 
+    1. this is a ranking factor. Businesses that regularly reply to reviews frequently and reply quickly have a higher chance of ranking well on Google Map Pack. It would be useful to include a source somewhere in the article from an authoritative site saying it is a ranking factor for your Google Business Profile. 
+    2. Shows other customers that you are active and in good communication. 
+    3. If there's a negative review and you reply and engage with that, that also can go in your favour, despite what you might think. There can always be disputes, but if you engage with it, it shows other customers that if something goes wrong on their job unexpectedly, then you will engage in a positive format (rather than being aggressive or critical). 
+    4. It counts overall towards your branding. 
+    5. People are more likely to leave a review if they see that you're likely to reply to a review. 
+5. most important things to optimise your Google Business Profile
+    1.  ensuring all your categories and services within those categories are up to date 
+    2. maximise the 750-character limit on the description to accurately describe your business and what you do. 
+    3. Actively seek reviews. Ask every customer for a review. This could show a screenshot of where the "Ask for a Review" link is in the Google Business Profile. 
+    4. Reply to all reviews promptly. 
+    5. If you're a service-based business and you have fixed-price services, add them as services and not products. Add a a link to Google's guidelines where it recommends this.
+    6.  Review and improve the photos on your profile. On a regular basis
+    7.  Regularly review your opening hours, especially for special occasions like national holidays. 
+    8. Add any other social profiles on there. And link to them. And on this, make sure that your website has JSON schema, sameAs links with all your social profiles. 
+    9. Post updates now and again on Google Business Profile. This could be stuff like recent jobs, things in the news, things that have been completed, or any important information for customers. The content itself is less important than just adding an update now and again. 
+    10. If you run Google Ads and you're a fixed location-based business, link your Google Business Profile to Google Ads. 
+6. is Bark any good for service-based businesses? A review 
+    1. give a breakdown of how Bark works, which is: people create a job on Bark for what they want done, and Bark sells that lead to a maximum of five service providers. 
+    2. One of the most important things with Bunker is getting there first. Because once two or three people have called the lead, they're less likely to answer the phone to you. 
+    3. Also, important to contact the people via all methods. Try and call them, send a WhatsApp, send an email, send an SMS. It might feel over the top, but you really do need to maximise the most out of each lead potential. 
+    4. Ensure your Bark profile is up to date with a good description and strong category choice. Good photos 
+    5. is Elite Pro worth it? It can be worth it because of the discount on credits. And the other thing as well is that your Bark profile is actively indexed on Google, which can help with SEO. 
+    6. Are “Bark enquiries” worth it? This is where you allow the leads to contact you directly, and you still get charged. The way it works is somebody puts a job on, and then Bark will immediately display a number of potential service providers or professionals. When you have Bark inquiries on, that allows them to contact you directly through Bark, rather than you having to purchase the lead first to get in contact with them. This can be useful, and one good element of it is that you have to spend less time sifting through the leads, deciding which one to buy. However, you run the risk, this way, of leads that you would class as not a good fit getting in contact with you, and you still getting charged. 
+    7. But if you're just using it for one-offs when it goes a bit quiet, Elite Pro might not be worth it. 
+    8. Bark's a good way for any new business to immediately get access to potential customers. 
+    9. Bark works especially well when your regular marketing channels go a little bit quiet because Bark has such a huge resource of people looking for professionals. 
+    10. Always try and get as many reviews on Bark as possible. 
+    11. Important to only buy Bark leads that are no older than 5 to 10 minutes because, at that stage, they already would have had multiple people contact them. We never recommend purchasing older leads. 
+    12. For leads where there's clearly an issue (like the phone number doesn't work or the customer made a mistake entering the details), you can request your credits back from Bark. 
+    13. Bunker Digital has created an automated Bark system that can automate the outreach, so if you're interested in this, get in touch. Just make this a small CTA. 
+7. what are location and service pages, and the importance of them? 
+    1. Location and service pages. We give a breakdown of what they are. A service page is targeting a particular service, pretty self-explanatory. Let's say you are a landscape gardener, for example (we could use a different example than that). On a service page, you'd say things like a service page for garden maintenance, for hard landscaping, soft landscaping, artificial grass. 
+    2. A location page is the same and can be structured two ways. You can have a standard location page. Again, use the example of a landscape gardener. A location page targets, let's say, Motherwell, and then within that page, even though the business might not be based in Motherwell, we can say, "We are a Motherwell-based garden landscaping firm. Here are the services that we offer in Motherwell." You can expand this further to have service location pages, which are specific services in a specific location. You might have artificial grass fitters in Stockport. That's combining a service, a very specific service, with a location. 
+    3. What's the importance of them? The importance is threefold: to rank on search engines when somebody searches for a specific service or a specific service and location. Increasingly important for AEO or ranking on chatbots. This is because, if your website has different pages and references different services and locations, when chatbots are summarising this website or looking to answer customers' queries (let's say somebody says, "I need a gardener in this specific area who does this"), if your website simply has that content on there, you can be referenced by the chatbot. And thirdly, for use as landing pages for ads, Google Ads, Microsoft Ads, etc.  A very frequent pattern we see is: We create a new website. We do the keyword research. We create service and location pages for a Google Ads campaign. We run a Google Ads campaign targeting those services and locations where people land on the service and location pages. Over time, those pages start to rank organically on Google and Bing. The strategy works in this way: you start off with a new website with landing pages used, then you have a successful ads account, and over time, the organic and the AEO or GEO also catch up with that.
+    4.  These are by far the most commercially intent keywords because if somebody says, "I need this service in this location," then that is a very specific inquiry. If your landing page, whether organic or paid, can answer that query directly, they have a much higher chance of converting into a customer. 
+8. What is JSON-LD schema, otherwise known as structured data and its importance? 
+    1. It gives search engines such as Google and Bing the ability to structure your content, or the important parts about your business, in a structured way (so that it makes your website easier to crawl and easier for these crawl bots to be able to immediately understand what your website is about). 
+    2. Examples might be LocalBusinesses. We can explain that. 
+    3. Give some other examples of schema. Like article, service, catalogue, price, rating, address, etc. 
+    4. These are all important to help with your SEO. 
+    5. Explain how somebody can check the structured data on their website. We're using the Google structured data tools. 
+    6. The structured data for stuff like address, telephone, and contact (these sorts of things): it's important for SEO that those details match anywhere else your business is listed on the internet, such as in directories and citations. 
+    7. Explain the importance of "sameAs" especially for local SEO. Which basically means all your social profiles are all essentially stored in one place. 
+9. What is an llms.txt file and is it important for a local business?
+    1.  It's a way to summarise your business services, everything about your business. Basically, a snapshot that you can give about your own business to LLMs that, in their training, have crawled your site. 
+    2. Almost just like a summary, really, to say: this is what our business is about. These are the services we offer. These are the areas we operate in. 
+    3. Probably not that important for a local business, probably because of the slow pickup by AI crawlers. 
+    4. However, as things are changing so much anyway, it's not a bad idea to include one. 
+10. How to rank a local service-based business on ChatGPT and Claude? 
+    1. The reality is, for small business, ranking on ChatGPT and Claude is really not that much different from traditional SEO. 
+    2. You need a fast website, citations in directories, and structured data. You need location and service pages. 
+    3. Basically, what you want to do is, anywhere that somebody is searching for your services, you want to show up because AI chatbots are aggregating the information that they find. 
+    4. You want to show up everywhere that they would look. 
+    5. One important thing is not to disregard Bing. Could be an opportunity for an internal link to the Bing article. 
+    6. You want to make sure that you have topical coverage of all services and all locations. Crucially important to have an active social profile, especially for service-based businesses on Google Business Profile and Bing Places, with reviews. 
+    7. Similar to location and service pages strategy 
+    8. again, I think this article has got potential to link out to different articles in terms of internal linking. 
+    9. Important to say that there's no 100% truthful source of how to rank in ChatGPT and Claude because that's not been revealed, but your best bet is just sticking as closely to traditional local SEO strategies as possible. 
+11. What is actually involved in on-page local SEO? Thinking here, things like analysing pages from Search Console, looking for top 10 positions but low click-through rate: Optimise the heading. Positions 10 to 30: improve the page itself. Get more backlinks/citations. 
+    1. You probably see or have heard about optimising your SEO. We'll do this: we'll publish four blog posts, or we'll “Optimise meta titles“ 
+    2. What actually is on-page local SEO? Comes down to a few things. 
+    3. The starting point is that you want to make sure, when you build your website, that you do the keyword research first and structure your whole website based on the keyword research. That's going to be your starting point. Then you're going to submit your site to Google and wait for some of the pages to get indexed. 
+    4. How do you optimise these things? You can break it down into different buckets. You look at queries in the top 10 positions, but with a lower-than-average click-through rate against the benchmarked average. Why are people seeing your link (your business on Google) but not clicking through to it? The obvious thing would be the headline. Again, here, the important thing to do is make changes to your headline to get people more likely to click through, and then measure that over a 28-day and a 56-day period to track any improvements. 
+    5. Again, we can look at page queries where you are, say, in position 10 to 30. It means Google likes your page, it's indexed the page, but it thinks that other pages are better. In terms of the on-page SEO, what you can do is add extra sections to that page. You can also improve the internal linking to give that page a little bit more juice. Perhaps were they linked from the homepage? 
+    6. The key thing is to be using Bing Webmaster Tools and Google Search Console to actually analyse the data and make improvements based on the data, and track those changes over a sufficient period to see the improvements. 
+    7. Again, we can look at something called keyword cannibalization. If you have two pages that are ranking for the same query, that's not a great thing because, really, we want to have a page targeting a specific query. So what do we do about cannibalization? 
+    8. Also, to say, on-page SEO includes crawling your site and looking for issues, things like redirects and missing robots.txt. Anything else you can think of? Basically, to ensure your website is fully crawlable by LLMs and search engines. 
+    9. Anything else you can think of?  
+12.  How to do keyword research and keyword clustering for a local service-based business 
+    1. it's actually quite a straightforward process. 
+    2. You need to think about all the areas that you cover. 
+    3. Think about all the services you often think about, the services that people would actually Google for: what would be the Google search? 
+    4. Then you want to combine all the services and locations. Such as “{service} in {location} and check the search volumes in your country or region. 
+    5. You can use SEO tools for this. 
+    6. You can also find out what keywords your competitors are ranking for. That's actually one of the best ways to find keywords. Just analyse a load of competitors, find out what keywords they're ranking for, and steal those keywords. 
+    7. Once you've got a long list of keywords with recognisable search volume, you then need to group them into related terms. So, for example, if we have, and really, this strategy informs your whole page structures on the website. You need to find keywords that are in the same group. For example, garden maintenanc, garden services and similar could be put into the same group. Then you might have things like for an air conditioning company, for example, you might have a group called "Air Conditioning Residential." And that will contain keywords like residential air conditioning, domestic air conditioning, and air conditioning for home. Essentially, all these keywords mean very similar sorts of things. 
+    8. If you do all this properly, you end up with with a decent group (in our experience, usually 25 to 50 groups) containing a small cluster of semantically related keywords. Then you can create pages and ads targeting those specific things. 
+    9. List the other benefits of keyword research and keyword clustering for a local service-based business. I can provide more context if necessary. 
+13. what is keyword cannibalization? 
+    1. Pretty self-explanatory article. I will just go into detail about it and the importance of it. 
+14. If Google switches to full AI chat mode, how will that affect Google Ads? Obviously, this is the golden goose for Google, so they won't want to kill it, but let's discuss it. 
+    1. It feels inevitable that, at some point, when you load up Google, it's not going to be a list of links. It's going to be a chatbot. That feels like the direction we're going, so we need to prepare for that. 
+    2. It's interesting because Google Ads for Google is the golden goose, so they're not going to kill it. 
+    3. However, it's going to be interesting. We already see a big push over the last few years with Google trying to move people off phrase and exact match keywords and move people off solely search campaigns. Instead, they've been pushing broad match keywords and Performance Max campaigns, where it shows your ads all over the different platforms like YouTube, display, etc. 
+    4. I think it's inevitable that we're going to move to a place where, essentially, exact and phrase matches are going to be phased out indefinitely. This is because, as people interact with the search engines in a more conversational way, phrase and exact match are never going to work with that model. 
+    5. The problem with broad and Performance Max campaigns, but especially with broad, is that from the very beginning, if you start on broad match (which is the way Google tries to push even now), it tries to onboard new people who are just going through the onboarding wizard with Google Ads. It tries to push you onto PMax and broad keywords. The problem with it is that a lot is showing for a lot of irrelevant keywords. 
+    6. And for people who are not having the ads managed by a professional, they quickly think, "Oh, Google Ads doesn't work. It's too expensive. Wasted all this money." 
+    7. The crucial things going forwards are going to be accepting that things are moving in a different direction and waiting to see what developments come from Google. More than likely, it's going to have to be a strong use of negative keywords, and we may need to start using even more negative themes or negative broads.
+    8. Negative broad matches will allow us to... Maybe in the future, it won't be the search terms report that we see in Google Ads. It'll be summarised in some sort of way because, obviously, every conversation that people have with a chatbot is different. There are going to be maybe negative questions or, I don't know, something like that. I think that's the way it's going. 
+    9. I think it's important to say it's reassuring that Google's not going to kill the golden goose, but Google Ads has evolved over the last 20 years and changed almost consistently. Whatever changes come, we need to adapt to it, and there'll always be people who are searching for services. But it's likely in the next few years that things will change quite significantly. 
+    10. The most important thing is therefore going to be guardrails, negative associations, and very strong conversion tracking, because everything is likely going to go down the route of AI features. It's really important to track what is working with strong conversion tracking, not just tracking clicks, but tracking revenue from Google Ads. Return on ad spend, basically. 
+    11. Could be good to include in this article some sources from other people. Do some research and find out what other companies or publications are saying about the likely move where Google Ads goes next. 
+15. The importance of core web vitals for user experience and for SEO 
+    1. again, pretty self-explanatory article 
+    2. Core Web Vitals is a ranking factor. I should include a source about that. 
+    3. It's also crucial for user experience. Find a stat somewhere that says what percentage of people leave a website if it's not loaded within 3 seconds or something. I'm sure you'd be able to find a source. 
+    4. So it's twofold: SEO and user experience. 
+    5. And in the modern era, it's harder to accept a slow, clunky, or buggy website, but unfortunately, we still see lots of examples of it with old WordPress in particular sites. It's not really that difficult to have a fast-loading site. 
+16. how to check backlinks of your competitors and get similar backlinks 
+    1. you need to use tools for this. We actually have internal tools to do this. 
+    2. But I think for this article, maybe we give a breakdown of AHrefs and Semrush.
+    3.  Probably need to just do that. Don't point them in that direction of dataforSEO.
+    4.  Once you find backlinks linking to your competitors, as long as they don't look like spammy sites, and if you think your business is a good fit, you can simply email the webmaster or owner of that website and ask if they will feature your company. 
+    5. I'm not exactly sure how to structure this article, so I think you'll have to assist me with it.   
+17. recommended lengths for meta title and description and the best way to structure them for a local service-based business 
+    1. The title target is 50–60 characters. The description target is 150–160.
+    2.  Why is this important? So that, on all screen sizes, the user will be able to see your full title and description. It's really useful for it not to be truncated or cut off. 
+    3. It makes your page look clean in the SERPs. 
+    4. It keeps you focused on structuring titles and descriptions in the by the way. 
+    5. For service-based businesses on location pages, in the titles, you want to say what service it is, potentially a price range in the titles, or some sort of commercial incentive. You just think of something like "Get inquiries now"  or “refresh your garden”.
+    6.  Titles should use title case. Meta description should use sentence case. 
+    7. Meta descriptions should try and include things like rating, reviews, and a summary of what that page does. 
+    8. When setting up meta titles and descriptions, it's also important not to forget about structured data and Open Graph metadata. Internal linking opportunity 
+    9. This article would benefit from some screenshots of SERPs and internal linking to other pages. 
+18. what are the different Google Ads campaign types, and which ones work best? A review of the different campaign types: search, display, Pmax, etc. 
+    1. Google Ads offers a number of different campaign types that are suitable for service-based businesses but generally, the choice is between a search campaign and a Performance Max campaign we're going to explain what the difference is between these two, primarily, plus say whether it's worth doing a display campaign. 
+    2. Essentially, a search campaign is just search engine marketing. In terms of when somebody Google's something, you appear on Google in the search results under sponsored results. If you've linked your Google Business Profile with your Google Ads account, you can also still show in Google Maps with a search campaign. 
+    3. Performance Max combines multiple different channels. The way you set it up is a bit different. You add asset groups. Including images, banners, and video Google Search, Maps, Gmail, YouTube and on Google partner websites
+    4.  this article should go through the main differences. 
+    5. Performance Max still includes a search campaign. You can still view the search terms report and add negative keywords. 
+    6. Our recommendation is still to start with a search campaign, and when you get some success with that, you switch to Performance Max and use the same negative keywords. 
+    7. Obviously, we'll fill out this article with more details, screenshots, etc. 
+19. What is Google Ads quality score, and how to improve it? 
+    1. Again, this is a generic article that we can write with AI. 
+20. Why sending all your Google Ads traffic to one homepage is a common pattern and rarely works well 
+    1. this is a very common pattern that we see all the time. Somebody has generally set up their own website using AI or some sort of website builder and has built one homepage. They then go through Google Ads themselves. Google Ads onboards them to a Performance Max campaign. And then they don't get any results. And they think Google Ads doesn't work. 
+    2. The reason why is because it's all too general, and you get results with Google Ads by going as granular and detailed as possible. 
+    3. If you only have one page (a homepage), then it doesn't give you the opportunity to target those different keyword clusters, specific services, specific locations, and specific services within locations. 
+    4. Success comes with Google Ads when you break down very granularly. 
+    5. However, it's especially becoming even more common where somebody has created their own website using AI or something, and it looks good. The website itself looks good, the one-page website, but if you operate in multiple areas, here's just one example: if you operate in multiple areas and somebody types in, mobile locksmiths in Felixstowe and they land on a page about a homepage, which is just a generic locksmith site which doesn't mention Felixstowe. Maybe it's got a little section at the bottom saying, "We operate in Felixstowe." You compare this to somebody types in "mobile locksmiths in Felixstowe." They say Google Ads about "mobile locksmiths in Felixstowe." They click the ad, and the page is all about mobile locksmiths in Felixstowe. So it's all about the flow. 
+    6. Unfortunately, this is a very common mistake, and it leads to people experiencing opportunity costs because things that could work for them don't work.
+21. how to track phone calls like the Dalton Cyber situation using something like WhatConverts? 
+    1.  we use this on Dalton Cyber because that is a company where, generally, unlike most service-based businesses, most people access Dalton Cyber (or a cybersecurity company) via desktop computer. so if somebody clicks a Google Ads, for example, and clicks through to the website, reads the number manually, and then uses an office phone or mobile phone to call the number that they see on the screen, there's no way to track that to Google Ads. as a conversion 
+    2.  I have made notes about this from a technical point of view in a Markdown document, which I could share to help put this together. 
+    3.  I see this as an informational-type article, quite technical, but also explaining the logic behind why and what to do, and why it's important. 
+22. Why we use Next.js and Astro over legacy systems like WordPress 
+    1.  next, JS and Astro are the more modern ways of doing something, part of the so-called Jamstack or headless CMS infrastructure. 
+    2.  new technology that doesn't rely on buggy plugins and old code vulnerabilities 
+    3.  good point to link out to the news recently about the PHP vulnerability that was found, I think it was about October time. 
+    4. benefits of these  frameworks  would be things like website speed, accessibility, and the ability to build complex integrations easily.  shared programming language on the front and backend
+    5.  separation of concerns in terms of having a headless CMS and that separation of content: having a content store and being able to use that in multiple places 
+23. what is a headless CMS? And reviews of the different options 
+    1.  good opportunity for internal linking between this and the previous article. 
+    2.  compare headless CMSs like Storyblok, Strapi, Contentful, Ghost, Sanity, etc.
+    3.  maybe even have two separate articles: "What is a headless CMS?"  and then a separate article: headless CMS compared ?  I think it probably makes sense to split them into two. 
+24. how to set up Microsoft conversion tracking? We're using Google Tag Manager. 
+    1.  this will be a sort of technical guide about how to implement Microsoft Conversion Tracking with the Microsoft UET tags 
+    2.  works quite similarly to Google Ads.
+    3.  and can share the same Google Tag Manager triggers. 
+25. Best domain name registrars GoDaddy versus Namecheap versus Porkbun, etc. 
+    1.  this will be a general breakdown article comparing the different providers. 
+    2. I want to be quite negative towards GoDaddy and positive towards Namecheap. 
+    3.  this is because GoDaddy tries to force you to take out lots of additional packages that you don't want.  and I think they're quite predatory. 
+    4.  namecheap is simple, it's cheap, and easy to use. 
+    5.  we can compare multiple here: GoDaddy, Namecheap, Hawkborn, 123reg, etc. 
+26. Ultimate Guide Google Ads for tree surgeon 
+    1.  for these ultimate guides, I sort of always want to give away the secret sauce to some extent. I'll guide somebody through the full process, which will be: keyword research, keyword clustering, website creation, website structure, Google Ads campaign setup, which will be a search campaign only, conversion tracking
+    2.  to differentiate the ultimate guide articles, I think it would be useful to actually provide some real search data for the UK. For example, we'll list, let's say, the search volumes, and we'll give them. Let's say, in the article, we'll break down, and for each one, maybe we give 3 to 4 ad groups with their, respective keywords  with volumes, ad group, ad copy, landing page  requirements,  negative keywords etc
+    3.  we wouldn't give away absolutely everything, but I would like these articles to give, let's say, 30% of what to do in terms of search volumes, all the stuff listed above. 
+    4.  in the ultimate guides, we can  we can say what you can actually expect to pay as cost per lead for this particular type of business.  obviously, with some regional variations, but because this is UK-focused, we can say, for example, gardening leads will come in between £5 and £15. Roller shutter companies between £15 and £25 cost per lead.  I won't add any additional notes to the below articles because I want all these Ultimate Guide articles to have the same format. 
+27. Ultimate Guide: Google Ads for Roller Shutter Companies 
+28. Ultimate Guide: Google Ads for Car Tuning Companies 
+29. Ultimate Guide: Google Ads for Locksmiths 
+30. Ultimate Guide: Google Ads for Gardeners and Landscapers 
+31. Ultimate Guide: Google Ads for Car Detailers 
+32. Ultimate Guide: Google Ads for Dentists 
+33. importance of applying and dismissing recommendations on Google Ads and Microsoft Ads 
+    1.  having a high optimisation score can lead to higher quality scores and lower cost per click (I think)
+    2.  it's important to review them regularly, and even if they're not relevant, just dismiss them and give an accurate reason why.
+    3.  you'll find yourself often rejecting or dismissing the same sort of recommendations, usually with Google Ads trying to and Microsoft Ads trying to encourage you to use a display extension or Search Partner Network. 
+    4. Fixes tracking and policy blockers,  closes obvious creative gaps,  can surface new opportunities such as missing assets like sitelinks or callouts 
+    5.  can be worth implementing some things as an experiment, like a new campaign type or broad match keyword experiment. 
+    6.  dismissing counts because sometimes Google's pushing, for example, budgets that are not relevant for the business. 
+    7.  also, Google often recommends irrelevant keywords or to add keywords that aren't going to convert. 
+    8. also, just dismiss things because, for example, when Google tries to prompt you to switch to maximise conversions or to switch to broad match keywords when you don't have enough conversion volume 
+34. on Google Ads  should I enable “Search Partner Network”?
+    1.  for a new campaign, I would always keep it off. 
+    2.  you need to focus on the core product, which is the Google search engine. 
+    3.  switching on  Search Partner Network can be useful when you have got a profitable and working search campaign and you need to look for new opportunities. 
+    4.  important to note that you cannot opt out of search partners in Performance Max campaigns.  so again, that's a reason why we recommend always starting with a search campaign. When you get that working, then you can do an experiment with Performance Max.
+    5.  search partner network can also expose your site on fake or low-quality websites, and you can often end up with fake or low-quality leads, which can pollute your conversion data.]
+    6.  I'd say don't rule it out, but definitely don't start with it. 
+35. why do I keep getting calls from the Philippines and India about my Google Ads account? 
+    1. say that Google Ads  has representatives who are loosely associated with them, based in the Philippines and India. 
+    2.  their job is to cold call and cold email as many Google Ads account owners as possible to encourage them to jump on a call to help manage them. 
+    3.  I'm not saying that they're not useful or they provide negative advice. 
+    4.  but always treat the advice with a level of caution because usually what they try to do is get you to click on a lot of the automatic settings.  so the stuff like auto-apply recommendations  auto-change things. 
+    5.  they also quite often push the AI features.
+    6. you can think of these calls as being a little bit like the recommendations that you get automatically on your Google Ads and Microsoft Ads dashboard. 
+    7.  so again, not being negative or saying that they're not going to provide any useful information, but just be aware that they usually push a certain way of doing things. 
+36. what is Open Graph meta data? 
+    1.  I don't need to describe this to you. I think this is just going to be a simple "What is this?"    article.  I think the main point, just to stress, is that when people share your article on social media, OpenGraph has a nicely formatted image, title, and description when you include it (because different social networks require different aspect ratio or pixel size images). 
+    2.  we can include a little table in this article about the social networks' image expectations.
+37. The importance and why we use multiple, even tens of, landing pages per Google Ads campaign and why do this instead of dynamic location insertion especially for a new website. 
+    1.  there's nothing inherently wrong with using dynamic location insertion (DLI ) however, it just restricts you a little bit in terms of: the SEO potential making the content unique
+    2.  the way dynamic location insertion works is: you have one landing page and, let's say, one ad group. When somebody makes a Google search, when Google recognises that there's a location in this keyword search, let's say "roller shutter installers Manchester"  or roller shutters installers Warrington,   the Google ad then changes the location in the ad to what somebody searched for.  i.e, it's dynamic.  then, if you've got a script running on your landing page (for example, somebody clicks on the Google ad, and it goes through to your website using query strings), then it can automatically update the content on the landing page. It could input the headline on that page as "Roller Shots Manchester". It will change it to "Manchester" or "Warrington". It can also even do things using a script, like change an image or anything else  that you would like it to be unique 
+    3.  so it is viable to some extent to use DLI. 
+    4.  however, creating multiple pages works well for a few reasons when you talk about overall website growth and ads. 
+    5.  firstly, if you're going to build a landing page that changes a load of content dynamically based on the location, then there's an argument to be said: you may as well just build the individual pages. You're still going to have to create a sort of lookup table of different sentences, different images, or anything else that you want to make unique for that location when somebody clicks on it. 
+    6.  however this means that those pages aren't going to be indexed on Google, and that's fine. Some pages are naturally just used for paid ads and landing pages. However, when building a service-based business, especially building from scratch, it's important to have the topical coverage, especially for SEO and GEO, because those individual location pages can rank on Google. Also, because you've got index pages covering lots of different locations, those pages are more likely to be picked up by chatbot engines. 
+    7. on the ad side of things as well, but if you've just created those, if you've got a template and you need to create a bit of unique content, let's say the location is Warrington. On that page, you want to include: some suburbs, some smaller suburbs of Warrington, an image recognisable as somewhere related to Warrington, all these different things  you're still relying on Google correctly identifying a location, adding the correct query strings, and your landing page quickly populating that unique content on that page.  so there are some risks that that page & process  can just break down. 
+    8.  having multiple  location ad groups as well Gives you more control  you can do things like pause certain locations and push certain locations more. 
+38. Local SEO versus GEO: is there a difference, or is it business as usual? 
+    1.  there's no real evidence at this stage to say exactly what helps with GEO that's different from local SEO.
+    2.  again, like the other article, I think one important thing would be to not disregard Bing. as that is used by numerous AI providers to scrape the data 
+    3.  but at this stage, it's our belief that applying the same local SEO techniques will help you with GEO. there's no evidence to suggest otherwise. 
+    4.  however, this is a rapidly changing landscape, so we will keep updating this when we find evidence that something has changed or there's some evidence. 
+    5.  maybe here we could mention things like the parasite SEO techniques, because GEO chatbots  are sometimes cited as pulling from other platforms like LinkedIn 
+    6.  and things like listicles and placing your own brand in those lists (listicle-type content) seem to be favoured by the chatbots, so that is something to consider as a difference, actually. ‘
+    7.  happy for you to do your own research on this and see if you can add any value. 
+39. How to avoid contact form spam why does contact form spam exist? And what do we do about it? 
+    1.  as email service providers have got better at spam detection  it gets harder for spammers to send an email directly to your business email and ensure that it lands in your inbox
+    2.  what we see regularly now is, especially in the age of AI, people deploying autonomous agents and also using just scripts to submit spam through the contact form on a website (because they know that the contact form submission will go to the business owner). 
+    3.  so, what can we do about this?  with all our websites, we implement this a certain way.  firstly, we sanitise all input fields, so no links can be added into any of the standard input fields on a contact form.
+    4.  we do frontend validation to ensure that when somebody is submitting a contact form, to be able to submit it, what they enter has to fit certain criteria. We can give a few examples of this. 
+    5.  on the backend, we do the same validation and do some further sanitization.  explain what sanitization is. 
+    6.  and then finally, we utilise AI so that when somebody submits a contact form through one of the websites that we've built, it makes, on the backend, an API call to our service. If the AI judges that this is spam by certain known criteria, it blocks the contact form from being submitted. 
+    7.  it's also good practise to include a recapta box on every contact  contact form to stop bots from being able to submit 
+    8.  it's also good to include rate limiting on your contact form to stop multiple requests from the same IP address. 
+40. When switching from an IMAP email inbox, when you are using the Outlook app, how to then start using the new Microsoft 365 account in Outlook? 
+    1.  okay, this is a problem that we see often. user has previously had a mailbox at a different hosting provider, something like Stack CP  or whatever, give a few different examples of this sort of mailbox hosting.
+    2.  they've then previously linked this to their Outlook app on their desktop or phone by IMAP. 
+    3.  so when an email migration is completed  they can easily log into their new Microsoft 365 account on the browser.  but then, when they try to access it on the desktop app, because their email address is still in the Outlook account, Outlook is trying to connect to the old email hosting provider via IMAP. 
+    4.  what you need to do is you go into File > Account Info, or Account Settings.  find the account. then remove the account.  and re-add it with your new Microsoft email and password.  this then logs you into Outlook in your new Microsoft 365 account rather than the IMAP. 
+41. How to set up the Microsoft SharePoint and Teams integration that I've just been working on GCS Care
+    1. - you can reference this because it's in a previous chat, so you'll have all the information about this in here https://chatgpt.com/c/6b0feded-8c04-83ed-a23d-02168f7884fb
+42. What is dynamic keyword insertion? 
+    1. Explain how it works and the use cases by using it directly in headlines and descriptions. Can be useful because the ad can show exactly what the user searched Google for.

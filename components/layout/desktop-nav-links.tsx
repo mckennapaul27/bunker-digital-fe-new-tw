@@ -14,11 +14,14 @@ export default function DesktopNavLinks() {
     <div className="flex items-center gap-8">
       {menus.map((menu) => (
         <div key={menu.label} className="relative group">
-          <button className="flex items-center gap-1 text-lg text-white transition-colors hover:text-[var(--color-primary)]">
+          <button
+            type="button"
+            className="flex cursor-pointer items-center gap-1 text-lg text-white transition-colors hover:text-[var(--color-primary)]"
+          >
             {menu.label}
             <ChevronDown className="h-4 w-4 transition-transform group-hover:rotate-180" />
           </button>
-          <div className="invisible absolute top-full left-0 z-50 pt-2 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100">
+          <div className="invisible absolute top-full left-0 z-[110] pt-2 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100">
             <div
               className={`${menu.width} rounded-lg border border-charcoal/80 bg-[#1A1614] py-2 shadow-lg`}
             >
@@ -26,7 +29,7 @@ export default function DesktopNavLinks() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="block px-4 py-2 text-base text-white transition-colors hover:bg-charcoal/80"
+                  className="block cursor-pointer px-4 py-2 text-base text-white transition-colors hover:bg-charcoal/80"
                 >
                   {item.title}
                 </Link>

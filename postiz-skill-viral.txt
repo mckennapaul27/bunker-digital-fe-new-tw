@@ -1,0 +1,104 @@
+I'm brand new to this, so explain what you're doing in plain English as you go, with no technical words. Set up my weekly content system. Do these in order and tell me when each one is done.
+
+1. Use the content project folder as my content folder. If it isn't named content, create a folder called content inside it and use that. Inside the content folder create these folders: footage/in, footage/out, ready, research. Also create an empty file called hooks.txt. The folder is inside Google Drive, so keep every path relative to it.
+
+2. Ask me these questions one at a time. Wait for my answer each time.
+   - What is your app, in one line?
+   - What niche is it in?
+   - Describe your voice in 3 words.
+   - Who is your audience?
+   - What line should every caption end on?
+   - Which words should we never use?
+   - What times should posts go out? (suggest 3 for Instagram, 1 for TikTok, 1 for X)
+   - What is your timezone?
+   - How many Instagram posts, TikTok posts and X posts per day? (suggest 3, 1 and 1)
+   - Paste 3 to 5 captions of yours that did well. (I can skip this one.)
+   Save my answers in brand.md inside the content folder, under the headings Voice, Audience, CTA, Posting times, Banned words, Captions we liked.
+
+3. Save the file between the START and END lines below as ~/.agents/skills/content-week/SKILL.md (Codex's personal skills folder). Create the folders if they don't exist. Don't copy the START and END lines. Fill in the [bracketed placeholders] in the Settings section with my answers (app, niche, timezone, per day). Change nothing else.
+
+4. Check that ffmpeg and Node.js are installed. Install whichever is missing. If you need Homebrew and it's missing, tell me exactly what to do.
+
+5. Connect Postiz. Check whether the Postiz MCP server (postiz) is set up and signed in. If it is, go to step 6. If it isn't, run: codex mcp add postiz --url https://mcp.postiz.com/mcp-oauth-dynamic and then: codex mcp login postiz and tell me to sign in to Postiz in the browser tab that opens and approve. If you can't run those commands, tell me the other way: open Settings, select MCP servers, select Add server, enter the name postiz, choose Streamable HTTP, paste https://mcp.postiz.com/mcp-oauth-dynamic, save the server, select Restart, then select Authenticate, sign in to Postiz and approve. Wait until I say done.
+
+6. Use the Postiz connection to list my channels and show me what you find. I should see TikTok, Instagram and X.
+
+7. Open the content folder in my file manager (Finder on Mac, File Explorer on Windows). Then give me a 3-line summary of what I do each week.
+
+=== SKILL.md START ===
+---
+name: content-week
+description: Plans, writes, cuts and schedules one week of short-form videos for our app. Studies what is going viral in the niche, writes hooks, on-screen text and captions in our brand voice, cuts the footage with ffmpeg, then drafts every post in Postiz for approval. Use only when the user mentions content-week.
+---
+
+# Content week
+
+Work in the content folder, the folder open in this session (normally content inside My Drive in Google Drive). If the open folder is My Drive, Documents or another parent folder, use the content folder inside it.
+Clips reach this folder through Google Drive sync, so a file in footage/in/ may still be downloading. If a file looks incomplete (0 bytes or still downloading), wait or skip it and tell me.
+Mode: the words after content-week in my message.
+- No argument: steps 1 to 4, then stop so I can add sound in Edits.
+- `schedule`: step 5 only, using the finished files in ready/.
+
+## Settings
+- App: [YOUR APP] - [one line on what it does and who it's for]
+- Niche: [YOUR NICHE]
+- Timezone: [America/New_York]
+- Per day: [3] Instagram trial reels, [1] TikTok, [1] X post
+- Week starts: ask me for the date every time you run steps 1 to 4. Never guess it.
+- On-screen text font: find a bold font already on this computer.
+
+Always read brand.md and hooks.txt first. Never use a word from the banned list in brand.md.
+
+## 1. Study the week
+- Search the web for the top short-form posts in the niche from the last 7 days (TikTok, Instagram Reels, X). Also read every link and screenshot in research/.
+- Write research/week.md: the 10 strongest hooks word for word, the format behind each (length, shot, text style), and 3 ideas we have not tried yet.
+- If a site blocks you, say so and work from research/ only. Never make up view counts.
+
+## 2. Write
+For each folder in footage/in/:
+- 6 hooks in our voice, built from research/week.md and the winners in hooks.txt. Max 8 words.
+- On-screen text for each hook, max 2 short lines.
+- Captions:
+  - TikTok: one line + 3 to 5 niche hashtags
+  - Instagram: 1 to 3 short lines + the CTA from brand.md
+  - X: one punchy line, no hashtags
+- Save to footage/out/[folder]/copy.md.
+
+## 3. Cut
+For each folder in footage/in/:
+- ffprobe every clip (length, resolution, audio). Pick the strongest opening shot for each hook, fill with b-roll.
+- Make 6 Instagram versions between 7 and 20 seconds and 1 TikTok cut of 7 to 11 seconds. Change the hook, the length and the clip order in each.
+- Commands (9:16, 1080x1920, 30fps):
+
+  Clip with audio:
+  ffmpeg -y -ss START -t SECONDS -i IN.mov -vf "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,setsar=1" -c:v libx264 -preset fast -crf 20 -c:a aac -ar 48000 -ac 2 seg_01.mp4
+
+  Clip without audio (adds silence so joins work):
+  ffmpeg -y -ss START -t SECONDS -i IN.mov -f lavfi -i anullsrc=r=48000:cl=stereo -map 0:v:0 -map 1:a:0 -shortest -vf "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,setsar=1" -c:v libx264 -preset fast -crf 20 -c:a aac -ar 48000 -ac 2 seg_02.mp4
+
+  Join (list.txt has one line per segment: file 'seg_01.mp4'):
+  ffmpeg -y -f concat -safe 0 -i list.txt -c copy joined.mp4
+
+  Hook text for the first 3 seconds (hook.txt holds the text):
+  ffmpeg -y -i joined.mp4 -vf "drawtext=textfile=hook.txt:fontfile='FONT':fontsize=64:fontcolor=white:borderw=5:bordercolor=black:x=(w-text_w)/2:y=h*0.2:enable='lt(t,3)'" -c:v libx264 -preset fast -crf 20 -c:a copy FINAL.mp4
+
+- Name files [folder]_[hook-slug]_[ig|tt]_[seconds]s.mp4 in footage/out/[folder]/. Delete the seg and joined files.
+- If a folder is too messy to cut well, skip it and tell me why.
+
+## 4. Report and stop
+List every file with its hook, platform and length. Open footage/out in the file manager. Then stop.
+Tell me the next move in plain words: add sound in Edits, save the finished files in ready/ with the same names, then run @content-week schedule.
+
+## 5. Schedule (schedule mode only)
+Use the Postiz MCP server (postiz) I connected in Codex with the Postiz link https://mcp.postiz.com/mcp-oauth-dynamic. Use its tools for every step below.
+1. If ready/ is empty, stop and tell me. If a file name does not match a file in footage/out, ask me which one it is.
+2. List my connected channels with the Postiz connection. If Postiz isn't connected, stop and tell me how to connect the Postiz MCP server in Codex.
+3. From that list, get the TikTok, Instagram and X channel ids.
+4. Read the posting rules and settings for each channel and follow them. Instagram versions go out as trial reels using the trial reel setting it lists. TikTok uses content_posting_method DIRECT_POST.
+5. Get every file in ready/ into my Postiz media library. The Postiz connection uploads a video from a public link, or lists videos I already uploaded. If it can't take a video from this computer, stop and tell me to open the ready folder, upload those files to the Postiz media library, and then say "uploaded, continue". Then find each uploaded video in the media library by its file name and use its path.
+6. Create every post as a draft with the Postiz connection: the channel id, the caption, the video's path, the date and time, and the channel settings. Set every post to draft.
+   Spread the trial reels across the posting times in brand.md, in the timezone above. TikTok and X get the [tt] cut.
+7. Never publish and never move a draft to scheduled unless I tell you to. I approve everything in the Postiz calendar.
+8. Write footage/out/schedule-log.md: date, time, channel, file, caption, post id.
+9. Finish with a short summary: how many drafts, on which channels, and "Open Postiz, Calendar, week view to approve."
+=== SKILL.md END ===
