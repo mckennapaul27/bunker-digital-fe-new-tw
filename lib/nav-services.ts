@@ -43,4 +43,5 @@ export const navPackages = [
 export const navWork = [
   { title: "Recent Projects", href: "/work" },
   { title: "Case Studies", href: "/case-studies" },
+  { title: "Testimonials", href: "/testimonials" },
 ];
