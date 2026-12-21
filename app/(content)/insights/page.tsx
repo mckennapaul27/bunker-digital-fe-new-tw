@@ -49,7 +49,7 @@ function getMetaData(post: BlogPost): MetaDataComponent | null {
   return metaData || null;
 }
 
-function formatDate(dateString?: string) {
+function formatDate(dateString?: string | null) {
   if (!dateString) return "";
   const date = new Date(dateString);
   if (Number.isNaN(date.getTime())) return "";

@@ -42,7 +42,7 @@ function getCTA(post: BlogPost): CTAComponent | null {
   return cta || null;
 }
 
-function formatDateForSchema(dateString?: string): string {
+function formatDateForSchema(dateString?: string | null): string {
   if (!dateString) return "";
   try {
     const date = new Date(dateString);
@@ -52,7 +52,7 @@ function formatDateForSchema(dateString?: string): string {
   }
 }
 
-function formatDisplayDate(dateString?: string) {
+function formatDisplayDate(dateString?: string | null) {
   if (!dateString) return "";
   const date = new Date(dateString);
   if (Number.isNaN(date.getTime())) return "";
@@ -160,8 +160,10 @@ export async function generateMetadata({
           ]
         : [],
       type: "article",
-      publishedTime: blogPost.first_published_at || blogPost.published_at,
-      modifiedTime: blogPost.published_at || blogPost.first_published_at,
+      publishedTime:
+        blogPost.first_published_at || blogPost.published_at || undefined,
+      modifiedTime:
+        blogPost.published_at || blogPost.first_published_at || undefined,
       authors: ["Paul McKenna"],
     },
     twitter: {

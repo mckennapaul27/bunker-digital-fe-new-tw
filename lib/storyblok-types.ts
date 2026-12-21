@@ -246,6 +246,11 @@ export interface CaseStudyContainerComponent extends StoryblokComponent {
   case_studies?: (string | CaseStudy)[]; // References to case studies
 }
 
+export interface CaseStudySingleComponent extends StoryblokComponent {
+  component: "case_study_single";
+  case_study?: (string | CaseStudy)[];
+}
+
 export interface ServiceCTAComponent extends StoryblokComponent {
   component: "cta";
   title?: string;

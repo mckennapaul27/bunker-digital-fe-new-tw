@@ -88,6 +88,44 @@ export function LoadMoreLabel({ remaining }: { remaining: number }) {
   );
 }
 
+export function CaseStudyInlineCard({ card }: { card: CaseStudyCardModel }) {
+  return (
+    <Link
+      href={card.href}
+      className={cn(
+        "group grid grid-cols-[96px_minmax(0,1fr)] items-center gap-3.5 rounded-[2px] border border-[#F0E2D9] bg-white p-2",
+        "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FA7D54]",
+        "hover:border-[#FA7D54] hover:shadow-[0_24px_40px_-24px_rgba(31,26,23,0.3)]",
+        "motion-safe:transition-[border-color,box-shadow] motion-safe:duration-300",
+      )}
+    >
+      <div className="relative size-24 overflow-hidden rounded-[2px]">
+        {card.image ? (
+          <Image
+            src={card.image}
+            alt={card.imageAlt}
+            fill
+            className="object-cover"
+            sizes="96px"
+          />
+        ) : (
+          <div className="absolute inset-0 bg-[#F5EDE8]" />
+        )}
+      </div>
+      <div className="flex min-w-0 flex-col gap-1 pr-1.5">
+        {card.client ? (
+          <span className="font-body text-xs font-semibold text-[#6B615B]">
+            {card.client}
+          </span>
+        ) : null}
+        <h3 className="font-heading text-[15px] leading-[1.3] font-bold text-pretty text-[#1A1614]">
+          {card.headline}
+        </h3>
+      </div>
+    </Link>
+  );
+}
+
 function CaseStudyCard({
   card,
   domId,

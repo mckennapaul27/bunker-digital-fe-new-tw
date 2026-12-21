@@ -2,7 +2,15 @@ import React from "react";
 import Image from "next/image";
 import BeforeAfterWrapper from "@/components/before-after/wrapper";
 import FAQContainer from "@/components/services/faq-container";
-import type { FAQContainerComponent } from "@/lib/storyblok-types";
+import {
+  cardsFromStudies,
+  CaseStudyInlineCard,
+  resolvedCaseStudies,
+} from "@/components/case-studies/shared";
+import type {
+  CaseStudySingleComponent,
+  FAQContainerComponent,
+} from "@/lib/storyblok-types";
 import Link from "next/link";
 import { isValidHref, warnInvalidHref, cn } from "@/lib/utils";
 import InsightCode from "@/components/insights/code-block";
@@ -124,6 +132,24 @@ function renderEmbeddedBlok(
         data={component as FAQContainerComponent}
         embedded
       />
+    );
+  }
+
+  if (component?.component === "case_study_single") {
+    const cards = cardsFromStudies(
+      resolvedCaseStudies(
+        (component as CaseStudySingleComponent).case_study,
+      ),
+    );
+
+    if (cards.length === 0) return null;
+
+    return (
+      <div key={key} className="flex flex-col gap-2.5">
+        {cards.map((card) => (
+          <CaseStudyInlineCard key={card.id} card={card} />
+        ))}
+      </div>
     );
   }
 

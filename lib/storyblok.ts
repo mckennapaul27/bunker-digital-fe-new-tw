@@ -90,6 +90,48 @@ async function publishedStoryOrNull<T extends { published_at?: string | null }>(
   return isPublishedStory(story) ? story : null;
 }
 
+const CASE_STUDY_SINGLE_RELATION = "case_study_single.case_study";
+
+function relsByUuid(rels: unknown): Map<string, CaseStudy> {
+  const map = new Map<string, CaseStudy>();
+  if (!Array.isArray(rels)) return map;
+
+  for (const rel of rels) {
+    if (
+      rel &&
+      typeof rel === "object" &&
+      "uuid" in rel &&
+      typeof rel.uuid === "string"
+    ) {
+      map.set(rel.uuid, rel as CaseStudy);
+    }
+  }
+
+  return map;
+}
+
+function hydrateCaseStudySingles(
+  value: unknown,
+  rels: Map<string, CaseStudy>,
+): void {
+  if (Array.isArray(value)) {
+    value.forEach((item) => hydrateCaseStudySingles(item, rels));
+    return;
+  }
+
+  if (!value || typeof value !== "object") return;
+
+  const record = value as Record<string, unknown>;
+  if (record.component === "case_study_single" && Array.isArray(record.case_study)) {
+    record.case_study = record.case_study.map((item) => {
+      if (typeof item === "string") return rels.get(item) || item;
+      return item;
+    });
+  }
+
+  Object.values(record).forEach((child) => hydrateCaseStudySingles(child, rels));
+}
+
 function newestFirst(studies: CaseStudy[]): CaseStudy[] {
   const time = (study: CaseStudy) =>
     Date.parse(
@@ -155,10 +197,14 @@ export async function getCaseStudyBySlug(
       `cdn/stories/case-studies/${slug}`,
       {
         ...(await storyblokPublishedContentParams()),
+        resolve_relations: CASE_STUDY_SINGLE_RELATION,
       }
     );
 
-    return publishedStoryOrNull((data.story || null) as CaseStudy | null);
+    const story = (data.story || null) as CaseStudy | null;
+    if (story) hydrateCaseStudySingles(story, relsByUuid(data.rels));
+
+    return publishedStoryOrNull(story);
   } catch (error) {
     console.error(`Error fetching case study with slug ${slug}:`, error);
     return null;
@@ -370,9 +416,13 @@ export async function getBlogPostBySlug(
   try {
     const { data } = await storyblokClient.get(`cdn/stories/insights/${slug}`, {
       ...(await storyblokPublishedContentParams()),
+      resolve_relations: CASE_STUDY_SINGLE_RELATION,
     });
 
-    return publishedStoryOrNull((data.story || null) as BlogPost | null);
+    const story = (data.story || null) as BlogPost | null;
+    if (story) hydrateCaseStudySingles(story, relsByUuid(data.rels));
+
+    return publishedStoryOrNull(story);
   } catch (error) {
     console.error(`Error fetching blog post with slug ${slug}:`, error);
     return null;
