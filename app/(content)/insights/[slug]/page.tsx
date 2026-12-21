@@ -19,10 +19,15 @@ import InsightTakeaways from "@/components/insights/takeaways";
 import ShareLinks, { shareItemClass } from "@/components/insights/share-links";
 import CopyLink from "@/components/insights/copy-link";
 import { jetbrains } from "@/components/insights/font";
-import Script from "next/script";
 import Image from "next/image";
 import Link from "next/link";
 import { Calendar, ChevronRight, Clock } from "lucide-react";
+import {
+  buildBlogPostingJsonLd,
+  buildBreadcrumbJsonLd,
+  buildWebPageJsonLd,
+  escapeJsonLd,
+} from "@/lib/seo/json-ld";
 
 interface BlogPostPageProps {
   params: Promise<{ slug: string }>;
@@ -63,49 +68,21 @@ function formatDisplayDate(dateString?: string | null) {
   });
 }
 
-function buildBlogPostingSchema({
-  slug,
-  title,
-  description,
-  featuredImage,
-  publishedAt,
-  updatedAt,
-  tags = [],
-}: {
-  slug: string;
-  title: string;
-  description?: string;
-  featuredImage?: string;
-  publishedAt?: string;
-  updatedAt?: string;
-  tags?: string[];
-}) {
-  const baseUrl = "https://www.bunkerdigital.co.uk";
-  const url = `${baseUrl}${slug.startsWith("/") ? slug : `/${slug}`}`;
+function JsonLd({ data }: { data: object | null }) {
+  if (!data) return null;
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{
+        __html: escapeJsonLd(data),
+      }}
+    />
+  );
+}
 
-  return {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    mainEntityOfPage: {
-      "@type": "WebPage",
-      "@id": url,
-    },
-    headline: title,
-    description: description,
-    image: featuredImage ? [featuredImage] : [],
-    datePublished: publishedAt,
-    dateModified: updatedAt || publishedAt,
-    author: {
-      "@type": "Person",
-      name: "Paul McKenna",
-    },
-    publisher: {
-      "@type": "Organization",
-      "@id": "https://www.bunkerdigital.co.uk/#bunker-digital",
-    },
-    articleSection: "Insights",
-    keywords: tags,
-  };
+function categoryHref(category?: string) {
+  if (!category) return "/insights";
+  return `/insights?category=${encodeURIComponent(category)}`;
 }
 
 export async function generateStaticParams() {
@@ -202,25 +179,39 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     blogPost.content?.body,
   ]);
   const headings = caseStudyHeadings(blogPost.content?.body);
-  const shareUrl = `https://www.bunkerdigital.co.uk/insights/${slug}`;
-
-  const jsonLd = buildBlogPostingSchema({
-    slug: `/insights/${slug}`,
-    title,
-    description,
-    featuredImage: ogImage,
-    publishedAt: formatDateForSchema(publishedAt),
-    updatedAt: formatDateForSchema(updatedAt),
-    tags: category ? [category] : [],
-  });
+  const path = `/insights/${slug}`;
+  const shareUrl = `https://www.bunkerdigital.co.uk${path}`;
+  const pageName = metaData?.title || title;
+  const pageDescription = metaData?.description || description;
+  const breadcrumbs = [
+    { name: "Insights", path: "/insights" },
+    ...(category ? [{ name: category, path: categoryHref(category) }] : []),
+    { name: title, path },
+  ];
 
   return (
     <>
-      <Script
-        id="blog-posting-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      <JsonLd
+        data={buildWebPageJsonLd({
+          path,
+          name: pageName,
+          description: pageDescription,
+        })}
       />
+      <JsonLd
+        data={buildBlogPostingJsonLd({
+          path,
+          headline: title,
+          description: pageDescription,
+          image: ogImage,
+          datePublished: formatDateForSchema(publishedAt),
+          dateModified: formatDateForSchema(updatedAt),
+          authorName: AUTHOR.name,
+          articleSection: category || "Insights",
+          keywords: category ? [category] : [],
+        })}
+      />
+      <JsonLd data={buildBreadcrumbJsonLd(breadcrumbs)} />
       <div className="hidden xl:block">
         <NavbarDesktop />
       </div>
@@ -243,16 +234,28 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         </div>
         <div className="container relative mx-auto px-6 pt-9 xl:px-12 lg:pt-[72px]">
           <div className="flex max-w-[900px] flex-col gap-4 lg:gap-6">
-            <nav className="flex items-center gap-1.5 text-[13px] text-[#8A7F78] lg:gap-2 lg:text-sm">
-              <Link href="/insights" className="hover:text-[#4A4440]">
+            <nav
+              aria-label="Breadcrumb"
+              className="flex min-w-0 items-center gap-1.5 text-[13px] text-[#8A7F78] lg:gap-2 lg:text-sm"
+            >
+              <Link href="/insights" className="shrink-0 hover:text-[#4A4440]">
                 Insights
               </Link>
               {category ? (
                 <>
-                  <ChevronRight className="size-3 lg:size-3.5" aria-hidden="true" />
-                  <span className="text-[#4A4440]">{category}</span>
+                  <ChevronRight className="size-3 shrink-0 lg:size-3.5" aria-hidden="true" />
+                  <Link
+                    href={categoryHref(category)}
+                    className="shrink-0 hover:text-[#4A4440]"
+                  >
+                    {category}
+                  </Link>
                 </>
               ) : null}
+              <ChevronRight className="size-3 shrink-0 lg:size-3.5" aria-hidden="true" />
+              <span aria-current="page" className="truncate text-[#4A4440]">
+                {title}
+              </span>
             </nav>
             <h1 className="font-heading text-[1.875rem] leading-[1.12] font-bold tracking-[-0.02em] text-balance text-[#1A1614] lg:text-[3.5rem] lg:leading-[1.08] lg:tracking-[-0.025em]">
               {title}

@@ -11,6 +11,7 @@ import {
   type InsightCardModel,
 } from "@/components/insights/index-cards";
 import type { Metadata } from "next";
+import { buildWebPageJsonLd, escapeJsonLd } from "@/lib/seo/json-ld";
 
 export const metadata: Metadata = {
   title: "Practical Insights on Websites, Ads and Local Search",
@@ -111,6 +112,19 @@ export default async function InsightsPage({ searchParams }: InsightsPageProps) 
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: escapeJsonLd(
+            buildWebPageJsonLd({
+              path: "/insights",
+              name: "Practical Insights on Websites, Ads and Local Search",
+              description:
+                "Practical notes on websites, Google Ads, local SEO and the work of getting a small business found by nearby customers online.",
+            }),
+          ),
+        }}
+      />
       <div className="hidden xl:block">
         <NavbarDesktop />
       </div>
