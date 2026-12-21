@@ -1,5 +1,5 @@
 import type { FAQContainerComponent } from "@/lib/storyblok-types";
-import FAQWrapper from "../faqs/wrapper";
+import FAQ from "../faqs/faq";
 
 interface FAQContainerProps {
   data: FAQContainerComponent;
@@ -23,35 +23,12 @@ export default function FAQContainer({
     return null;
   }
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((faq) => ({
-      "@type": "Question",
-      name: faq.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: faq.answer,
-      },
-    })),
-  };
-
   return (
-    <>
-      {faqs.length > 0 && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-          }}
-        />
-      )}
-      <FAQWrapper
-        faqs={faqs}
-        heading={data.heading}
-        subheading={data.subheading}
-        embedded={embedded}
-      />
-    </>
+    <FAQ
+      faqs={faqs}
+      heading={data.heading}
+      subheading={data.subheading}
+      embedded={embedded}
+    />
   );
 }

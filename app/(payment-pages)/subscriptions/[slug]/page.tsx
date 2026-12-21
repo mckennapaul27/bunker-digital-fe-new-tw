@@ -13,7 +13,9 @@ import type {
 import NavbarDesktop from "@/components/layout/navbar-desktop";
 import NavbarTouchWrapper from "@/components/layout/navbar-touch/wrapper";
 import SubscriptionSignup from "@/components/subscriptions/signup-page";
+import FAQ from "@/components/faqs/faq";
 import {
+  HOSTING_FAQ,
   HOSTING_FORM_INTRO,
   HOSTING_INCLUDED,
   HOSTING_INTRO,
@@ -151,7 +153,6 @@ export default async function PaymentPage({ params }: PaymentPageProps) {
         included={
           isHosting ? HOSTING_INCLUDED : richTextListItems(payment?.items)
         }
-        showFaq={isHosting}
         signedIn={
           session?.user?.email
             ? {
@@ -161,6 +162,16 @@ export default async function PaymentPage({ params }: PaymentPageProps) {
             : null
         }
       />
+      {isHosting ? (
+        <FAQ
+          faqs={HOSTING_FAQ}
+          heading="Frequently asked questions"
+          subheading="Answers to common questions about our hosting and maintenance subscription."
+          overline=""
+          contactNote="Speak to Paul directly. No call centres, no account handlers."
+          ctaHref="/contact"
+        />
+      ) : null}
     </>
   );
 }

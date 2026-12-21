@@ -7,6 +7,7 @@ import { draftMode } from "next/headers";
 import WhatsAppBtnWrapper from "@/components/layout/whatsapp-btn-wrapper";
 import Analytics from "@/components/google/analytics";
 import { siteProof } from "@/lib/site";
+import { buildWebSiteJsonLd, escapeJsonLd } from "@/lib/seo/json-ld";
 // import NavbarDesktop from "@/components/layout/navbar-desktop";
 import SiteFooter from "@/components/layout/site-footer";
 
@@ -124,7 +125,13 @@ export default async function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+            __html: escapeJsonLd(jsonLd),
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: escapeJsonLd(buildWebSiteJsonLd()),
           }}
         />
       </head>

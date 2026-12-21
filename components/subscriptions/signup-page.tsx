@@ -9,9 +9,7 @@ import { useSession } from "next-auth/react";
 import { signIn } from "next-auth/react";
 import { ArrowRight, Check } from "lucide-react";
 import * as z from "zod";
-import FAQWrapper from "@/components/faqs/wrapper";
 import { FieldError, FormLabel, formControlClass } from "@/components/forms/field-styles";
-import { HOSTING_FAQ } from "@/components/subscriptions/hosting-content";
 import { serverUrl } from "@/config";
 import { clearRememberedProductId, rememberProductId } from "@/lib/product-intent";
 import { cn } from "@/lib/utils";
@@ -45,7 +43,6 @@ type SubscriptionSignupProps = {
   currency: string;
   productId: string;
   included: string[];
-  showFaq: boolean;
   signedIn: SignedInVisitor | null;
 };
 
@@ -71,7 +68,6 @@ export default function SubscriptionSignup({
   currency,
   productId,
   included,
-  showFaq,
   signedIn,
 }: SubscriptionSignupProps) {
   const { data: session, status } = useSession();
@@ -387,17 +383,6 @@ export default function SubscriptionSignup({
           </aside>
         </div>
       </div>
-
-      {showFaq ? (
-        <FAQWrapper
-          faqs={HOSTING_FAQ}
-          heading="Frequently asked questions"
-          subheading="Answers to common questions about our hosting and maintenance subscription."
-          overline=""
-          contactNote="Speak to Paul directly. No call centres, no account handlers."
-          ctaHref="/contact"
-        />
-      ) : null}
     </>
   );
 }

@@ -2,6 +2,7 @@ import { getServiceBySlug, getServices } from "@/lib/storyblok";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import type {
+  HeroServiceComponent,
   Service,
   ServiceMetaDataComponent,
   SchemaBlockComponent,
@@ -9,6 +10,11 @@ import type {
 import SectionRenderer from "@/components/services/section-renderer";
 import NavbarDesktop from "@/components/layout/navbar-desktop";
 import NavbarTouchWrapper from "@/components/layout/navbar-touch/wrapper";
+import {
+  buildBreadcrumbJsonLd,
+  buildServicePageJsonLd,
+  escapeJsonLd,
+} from "@/lib/seo/json-ld";
 
 interface ServicePageProps {
   params: Promise<{ slug: string }>;
@@ -28,6 +34,25 @@ function getSchemaBlock(service: Service): SchemaBlockComponent | null {
     (item): item is SchemaBlockComponent => item.component === "schema_block"
   );
   return schemaBlock || null;
+}
+
+function getHero(service: Service): HeroServiceComponent | null {
+  const hero = service.content?.blocks?.find(
+    (item): item is HeroServiceComponent => item.component === "hero_service"
+  );
+  return hero || null;
+}
+
+function JsonLd({ data }: { data: object | null }) {
+  if (!data) return null;
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{
+        __html: escapeJsonLd(data),
+      }}
+    />
+  );
 }
 
 // Generate static params for all services at build time
@@ -106,6 +131,19 @@ export default async function ServicePage({ params }: ServicePageProps) {
 
   const allBlocks = service.content?.blocks || [];
   const schemaBlock = getSchemaBlock(service);
+  const metaData = getMetaData(service);
+  const hero = getHero(service);
+  const path = `/services/${slug}`;
+  const pageName = metaData?.title || service.name;
+  const pageDescription = metaData?.description || "";
+  const serviceName = hero?.headline || service.name;
+  const serviceDescription =
+    metaData?.description || hero?.subheadline || "";
+  const breadcrumb = {
+    parentLabel: "Services",
+    parentHref: "/services",
+    current: service.name,
+  };
 
   // Filter out meta_data and schema_block from sections (they're handled separately)
   const sections = allBlocks.filter(
@@ -114,30 +152,44 @@ export default async function ServicePage({ params }: ServicePageProps) {
   );
 
   // Parse and stringify JSON-LD to ensure valid formatting
-  let jsonLdContent: string | null = null;
+  let schemaBlockJsonLd: object | string | null = null;
   if (schemaBlock?.json_ld) {
     try {
-      // Parse to validate JSON, then stringify to ensure clean formatting
-      const parsed = JSON.parse(schemaBlock.json_ld);
-      jsonLdContent = JSON.stringify(parsed);
+      schemaBlockJsonLd = JSON.parse(schemaBlock.json_ld) as object;
     } catch (error) {
       console.error("Invalid JSON-LD in schema_block:", error);
-      // If parsing fails, use the original string as fallback
-      jsonLdContent = schemaBlock.json_ld;
+      schemaBlockJsonLd = schemaBlock.json_ld;
     }
   }
 
   return (
     <>
-      {/* JSON-LD Structured Data */}
-      {jsonLdContent && (
+      <JsonLd
+        data={buildServicePageJsonLd({
+          path,
+          pageName,
+          pageDescription,
+          serviceName,
+          serviceDescription,
+        })}
+      />
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: breadcrumb.parentLabel, path: breadcrumb.parentHref },
+          { name: breadcrumb.current, path },
+        ])}
+      />
+      {schemaBlockJsonLd && typeof schemaBlockJsonLd === "object" ? (
+        <JsonLd data={schemaBlockJsonLd} />
+      ) : null}
+      {typeof schemaBlockJsonLd === "string" ? (
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: jsonLdContent,
+            __html: schemaBlockJsonLd.replace(/</g, "\\u003c"),
           }}
         />
-      )}
+      ) : null}
       <div className="hidden xl:block">
         <NavbarDesktop />
       </div>
@@ -146,12 +198,8 @@ export default async function ServicePage({ params }: ServicePageProps) {
       </div>
       <SectionRenderer
         sections={sections}
-        pagePath={`/services/${slug}`}
-        breadcrumb={{
-          parentLabel: "Services",
-          parentHref: "/services",
-          current: service.name,
-        }}
+        pagePath={path}
+        breadcrumb={breadcrumb}
       />
     </>
   );
