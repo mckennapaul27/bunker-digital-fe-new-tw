@@ -47,7 +47,7 @@ const jsonLd = {
     url: "https://a.storyblok.com/f/288302830974942/1800x1800/5a6177ec98/bunkerdigital-logo-square.png",
   },
   "@context": "https://schema.org",
-  "@type": ["LocalBusiness", "ProfessionalService"],
+  "@type": "LocalBusiness",
   "@id": "https://www.bunkerdigital.co.uk/#bunker-digital",
   name: "BunkerDigital",
   alternateName: "Bunker Digital",

@@ -4,6 +4,7 @@ import HomeSectionRenderer from "@/components/home/section-renderer";
 import NavbarDesktop from "@/components/layout/navbar-desktop";
 import NavbarTouchWrapper from "@/components/layout/navbar-touch/wrapper";
 import type { Metadata } from "next";
+import { buildWebPageJsonLd, escapeJsonLd } from "@/lib/seo/json-ld";
 
 const fallbackTitle =
   "Bunker Digital - Modern Websites & Digital Marketing for Small Businesses";
@@ -55,7 +56,10 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function Home() {
   const home = await getHomePage();
+  const metaData = getMetaData(home);
   const blocks = home?.content?.blocks || [];
+  const title = metaData?.title || fallbackTitle;
+  const description = metaData?.description || fallbackDescription;
 
   if (!home || home.content?.component !== "home_page_structure") {
     console.error(
@@ -65,6 +69,18 @@ export default async function Home() {
 
   return (
     <div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: escapeJsonLd(
+            buildWebPageJsonLd({
+              path: "/",
+              name: title,
+              description,
+            }),
+          ),
+        }}
+      />
       <div className="hidden xl:block">
         <NavbarDesktop />
       </div>
