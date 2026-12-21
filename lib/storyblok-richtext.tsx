@@ -56,6 +56,7 @@ interface RichTextContext {
   paragraphCursor: { current: number };
   inList?: boolean;
   inTable?: boolean;
+  inQuote?: boolean;
   listKind?: "ul" | "ol";
   listIndex?: number;
 }
@@ -424,14 +425,19 @@ function renderNode(
       context.paragraphCursor.current += 1;
     }
     const paragraphClass =
-      context.variant === "takeaways" ||
-      context.variant === "insight-takeaways" ||
-      context.inTable ||
-      ((context.variant === "case-study" ||
-        context.variant === "legal" ||
-        insight) &&
-        context.inList)
-        ? "m-0"
+      context.inQuote
+        ? cn(
+            "m-0 font-body text-[15px] leading-[1.7] text-pretty text-[#1A1614] italic lg:text-[17px]",
+            align,
+          )
+        : context.variant === "takeaways" ||
+            context.variant === "insight-takeaways" ||
+            context.inTable ||
+            ((context.variant === "case-study" ||
+              context.variant === "legal" ||
+              insight) &&
+              context.inList)
+          ? "m-0"
         : lead && context.variant === "about"
           ? cn(
               "font-heading text-[17px] leading-[1.55] font-medium text-[#1A1614] lg:text-[21px]",
@@ -803,11 +809,32 @@ function renderNode(
 
   // Handle blockquote
   if (node.type === "blockquote") {
+    const quoteContext = { ...context, inQuote: true };
     const children = node.content
       ? // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        node.content.map((child: any, idx: number) => renderNode(child, idx, context))
+        node.content.map((child: any, idx: number) =>
+          renderNode(child, idx, quoteContext),
+        )
       : null;
-    return <blockquote key={key}>{children}</blockquote>;
+    const styledQuote =
+      context.variant === "insight" ||
+      context.variant === "insight-lead" ||
+      context.variant === "case-study" ||
+      context.variant === "about" ||
+      context.variant === "legal";
+
+    return (
+      <blockquote
+        key={key}
+        className={
+          styledQuote
+            ? "m-0 rounded-[2px] border-l-[3px] border-[#FA7D54] bg-[#FFF6F1] px-4 py-3.5 lg:px-6 lg:py-5 [&_p+p]:mt-3 [&_p:first-of-type]:before:mr-1 [&_p:first-of-type]:before:font-heading [&_p:first-of-type]:before:text-[1.35em] [&_p:first-of-type]:before:leading-none [&_p:first-of-type]:before:font-semibold [&_p:first-of-type]:before:not-italic [&_p:first-of-type]:before:text-[#D2552B] [&_p:first-of-type]:before:content-['“'] [&_p:last-of-type]:after:content-['”']"
+            : "border-l-4 border-[#FA7D54] pl-4 italic before:content-['“'] after:content-['”']"
+        }
+      >
+        {children}
+      </blockquote>
+    );
   }
 
   // Handle code block
