@@ -37,21 +37,57 @@ export async function getStoryblokVersion(): Promise<StoryblokVersion> {
   return process.env.NODE_ENV === "development" ? "draft" : "published";
 }
 
+async function isStoryblokPreview(): Promise<boolean> {
+  try {
+    const draft = await draftMode();
+    return draft.isEnabled;
+  } catch {
+    return false;
+  }
+}
+
 async function storyblokVersionParams(): Promise<{
   version: StoryblokVersion;
   cv?: number;
 }> {
   const version = await getStoryblokVersion();
-  let isPreview = false;
-  try {
-    const draft = await draftMode();
-    isPreview = draft.isEnabled;
-  } catch {
-    isPreview = false;
-  }
+  const isPreview = await isStoryblokPreview();
 
   // Bypass the Storyblok CDN cache while the Visual Editor is open.
   return isPreview ? { version, cv: Date.now() } : { version };
+}
+
+/** Insights and case studies stay published unless the Visual Editor is open. */
+async function storyblokPublishedContentParams(): Promise<{
+  version: StoryblokVersion;
+  cv?: number;
+}> {
+  if (await isStoryblokPreview()) {
+    return { version: "draft", cv: Date.now() };
+  }
+
+  return { version: "published" };
+}
+
+function isPublishedStory(story: {
+  published_at?: string | null;
+} | null): boolean {
+  return Boolean(story?.published_at);
+}
+
+async function publishedStoriesOnly<T extends { published_at?: string | null }>(
+  stories: T[],
+): Promise<T[]> {
+  if (await isStoryblokPreview()) return stories;
+  return stories.filter((story) => isPublishedStory(story));
+}
+
+async function publishedStoryOrNull<T extends { published_at?: string | null }>(
+  story: T | null,
+): Promise<T | null> {
+  if (!story) return null;
+  if (await isStoryblokPreview()) return story;
+  return isPublishedStory(story) ? story : null;
 }
 
 function newestFirst(studies: CaseStudy[]): CaseStudy[] {
@@ -70,10 +106,12 @@ export async function getCaseStudies(): Promise<CaseStudy[]> {
       starts_with: "case-studies/",
       per_page: 100,
       sort_by: "first_published_at:desc",
-      ...(await storyblokVersionParams()),
+      ...(await storyblokPublishedContentParams()),
     });
 
-    return newestFirst((data.stories || []) as CaseStudy[]);
+    return newestFirst(
+      await publishedStoriesOnly((data.stories || []) as CaseStudy[]),
+    );
   } catch (error) {
     console.error("Error fetching case studies:", error);
     return [];
@@ -89,10 +127,12 @@ export async function getFeaturedCaseStudies(): Promise<CaseStudy[]> {
       starts_with: "case-studies/",
       per_page: 100,
       sort_by: "first_published_at:desc",
-      ...(await storyblokVersionParams()),
+      ...(await storyblokPublishedContentParams()),
     });
 
-    const allCaseStudies = newestFirst((data.stories || []) as CaseStudy[]);
+    const allCaseStudies = newestFirst(
+      await publishedStoriesOnly((data.stories || []) as CaseStudy[]),
+    );
 
     // Filter for featured case studies
     const featured = allCaseStudies.filter(
@@ -114,11 +154,11 @@ export async function getCaseStudyBySlug(
     const { data } = await storyblokClient.get(
       `cdn/stories/case-studies/${slug}`,
       {
-        ...(await storyblokVersionParams()),
+        ...(await storyblokPublishedContentParams()),
       }
     );
 
-    return (data.story || null) as CaseStudy | null;
+    return publishedStoryOrNull((data.story || null) as CaseStudy | null);
   } catch (error) {
     console.error(`Error fetching case study with slug ${slug}:`, error);
     return null;
@@ -312,11 +352,11 @@ export async function getBlogPosts(): Promise<BlogPost[]> {
   try {
     const { data } = await storyblokClient.get("cdn/stories", {
       starts_with: "insights/",
-      ...(await storyblokVersionParams()),
+      ...(await storyblokPublishedContentParams()),
       sort_by: "first_published_at:desc",
     });
 
-    return (data.stories || []) as BlogPost[];
+    return publishedStoriesOnly((data.stories || []) as BlogPost[]);
   } catch (error) {
     console.error("Error fetching blog posts:", error);
     return [];
@@ -329,10 +369,10 @@ export async function getBlogPostBySlug(
 ): Promise<BlogPost | null> {
   try {
     const { data } = await storyblokClient.get(`cdn/stories/insights/${slug}`, {
-      ...(await storyblokVersionParams()),
+      ...(await storyblokPublishedContentParams()),
     });
 
-    return (data.story || null) as BlogPost | null;
+    return publishedStoryOrNull((data.story || null) as BlogPost | null);
   } catch (error) {
     console.error(`Error fetching blog post with slug ${slug}:`, error);
     return null;

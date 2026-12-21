@@ -549,8 +549,8 @@ export interface BlogPost {
   slug: string;
   uuid: string;
   content: BlogPostContent;
-  first_published_at?: string;
-  published_at?: string;
+  first_published_at?: string | null;
+  published_at?: string | null;
   [key: string]: unknown;
 }
 
