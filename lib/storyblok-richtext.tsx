@@ -145,7 +145,7 @@ function renderEmbeddedBlok(
     if (cards.length === 0) return null;
 
     return (
-      <div key={key} className="flex flex-col gap-2.5">
+      <div key={key} className="my-1 flex flex-col gap-4 lg:my-2 lg:gap-5">
         {cards.map((card) => (
           <CaseStudyInlineCard key={card.id} card={card} />
         ))}

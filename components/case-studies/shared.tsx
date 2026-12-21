@@ -93,34 +93,46 @@ export function CaseStudyInlineCard({ card }: { card: CaseStudyCardModel }) {
     <Link
       href={card.href}
       className={cn(
-        "group grid grid-cols-[96px_minmax(0,1fr)] items-center gap-3.5 rounded-[2px] border border-[#F0E2D9] bg-white p-2",
+        "group relative mt-2 grid grid-cols-[88px_minmax(0,1fr)] items-center gap-3.5 rounded-[2px] border border-[#EADBD1] bg-[#FFF6F1] p-3.5",
+        "lg:grid-cols-[112px_minmax(0,1fr)] lg:gap-5 lg:p-5",
         "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FA7D54]",
-        "hover:border-[#FA7D54] hover:shadow-[0_24px_40px_-24px_rgba(31,26,23,0.3)]",
-        "motion-safe:transition-[border-color,box-shadow] motion-safe:duration-300",
+        "hover:border-[#FA7D54] hover:shadow-[0_18px_36px_-28px_rgba(31,26,23,0.4)]",
+        "motion-safe:transition-[border-color,box-shadow,transform] motion-safe:duration-300",
+        "motion-safe:hover:-translate-y-0.5",
       )}
     >
-      <div className="relative size-24 overflow-hidden rounded-[2px]">
+      <span className="absolute -top-[9px] left-3.5 bg-white px-2 font-heading text-[11px] font-semibold tracking-[0.16em] text-[#D2552B] uppercase lg:left-5 lg:text-xs">
+        Case study
+      </span>
+      <div className="relative size-[88px] overflow-hidden rounded-[2px] lg:size-28">
         {card.image ? (
           <Image
             src={card.image}
             alt={card.imageAlt}
             fill
             className="object-cover"
-            sizes="96px"
+            sizes="(max-width: 1024px) 88px, 112px"
           />
         ) : (
           <div className="absolute inset-0 bg-[#F5EDE8]" />
         )}
       </div>
-      <div className="flex min-w-0 flex-col gap-1 pr-1.5">
+      <div className="flex min-w-0 flex-col gap-1 pr-1 lg:gap-1.5 lg:pr-0">
         {card.client ? (
-          <span className="font-body text-xs font-semibold text-[#6B615B]">
+          <span className="font-body text-xs font-semibold text-[#6B615B] lg:text-[13px]">
             {card.client}
           </span>
         ) : null}
-        <h3 className="font-heading text-[15px] leading-[1.3] font-bold text-pretty text-[#1A1614]">
+        <h3 className="font-heading text-[15px] leading-[1.3] font-bold text-pretty text-[#1A1614] lg:text-lg lg:leading-[1.35]">
           {card.headline}
         </h3>
+        <span className="mt-0.5 inline-flex items-center gap-1.5 font-heading text-[13px] font-semibold text-[#1A1614] lg:text-sm">
+          Read
+          <ArrowRight
+            className="size-3.5 text-[#D2552B] motion-safe:transition-transform motion-safe:duration-300 group-hover:translate-x-0.5 lg:size-4"
+            aria-hidden="true"
+          />
+        </span>
       </div>
     </Link>
   );
