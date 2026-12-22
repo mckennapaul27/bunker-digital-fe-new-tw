@@ -301,9 +301,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 alt={title}
                 fill
                 priority
-                sizes="100vw"
+                sizes="(min-width: 1280px) 1184px, (min-width: 1024px) calc(100vw - 48px), 100vw"
                 className="object-cover"
-                unoptimized={featuredImage.includes("a.storyblok.com")}
               />
             </div>
             </div>

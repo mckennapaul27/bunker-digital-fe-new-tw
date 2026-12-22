@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
@@ -62,7 +63,16 @@ export default function DashboardAdminWrapper({
     <div className="flex min-h-screen bg-gray-50">
       {/* Desktop Sidebar */}
       <aside className="hidden xl:flex xl:flex-col xl:w-64 xl:fixed xl:inset-y-0 xl:bg-white xl:border-r xl:border-gray-200">
-        <div className="flex flex-col flex-1 pt-20 pb-4 overflow-y-auto">
+        <div className="flex flex-col flex-1 pb-4 overflow-y-auto">
+          <Link href="/admin" className="flex items-center px-5 py-5">
+            <Image
+              src="/bunker-digital-logo-dark.svg"
+              alt="Bunker Digital"
+              width={148}
+              height={24}
+              className="h-6 w-auto"
+            />
+          </Link>
           <div className="flex-1 px-4 space-y-2">
             <MenuContent />
           </div>
@@ -77,7 +87,15 @@ export default function DashboardAdminWrapper({
         {/* Mobile Header */}
         <header className="xl:hidden sticky top-0 z-50 bg-white border-b border-gray-200">
           <div className="flex items-center justify-between px-6 h-16">
-            <h1 className="text-lg font-bold text-charcoal">Dashboard</h1>
+            <Link href="/admin" className="flex items-center">
+              <Image
+                src="/bunker-digital-logo-dark.svg"
+                alt="Bunker Digital"
+                width={140}
+                height={22}
+                className="h-[22px] w-auto"
+              />
+            </Link>
             <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
               <SheetTrigger asChild>
                 <Button variant="ghost" size="icon" className="xl:hidden">
@@ -87,8 +105,16 @@ export default function DashboardAdminWrapper({
               </SheetTrigger>
               <SheetContent side="left" className="w-64 p-0">
                 <div className="flex flex-col h-full">
-                  <div className="flex items-center justify-between p-4 border-b">
-                    <h2 className="text-lg font-bold text-charcoal">Menu</h2>
+                  <div className="flex items-center justify-between border-b pr-2">
+                    <Link href="/admin" className="flex items-center px-5 py-5">
+                      <Image
+                        src="/bunker-digital-logo-dark.svg"
+                        alt="Bunker Digital"
+                        width={148}
+                        height={24}
+                        className="h-6 w-auto"
+                      />
+                    </Link>
                     <Button
                       variant="ghost"
                       size="icon"
