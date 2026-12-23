@@ -95,7 +95,7 @@ export default function Login({ callbackUrl }: { callbackUrl?: string }) {
           Forgot password?
         </Link>
       </div>
-      <Toaster position="top-right" />
+      <Toaster position="bottom-center" />
     </form>
   );
 }

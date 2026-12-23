@@ -74,7 +74,7 @@ export default function ResetPassword({ token }: { token: string }) {
         >
           Go to login
         </Link>
-        <Toaster position="top-right" />
+        <Toaster position="bottom-center" />
       </div>
     );
   }
@@ -121,7 +121,7 @@ export default function ResetPassword({ token }: { token: string }) {
           Back to login
         </Link>
       </div>
-      <Toaster position="top-right" />
+      <Toaster position="bottom-center" />
     </form>
   );
 }

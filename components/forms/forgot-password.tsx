@@ -66,7 +66,7 @@ export default function ForgotPassword() {
         >
           Back to login
         </Link>
-        <Toaster position="top-right" />
+        <Toaster position="bottom-center" />
       </div>
     );
   }
@@ -103,7 +103,7 @@ export default function ForgotPassword() {
           Back to login
         </Link>
       </div>
-      <Toaster position="top-right" />
+      <Toaster position="bottom-center" />
     </form>
   );
 }

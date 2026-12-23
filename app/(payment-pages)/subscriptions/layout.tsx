@@ -11,7 +11,7 @@ export default function HostingMaintenanceLayout({
   return (
     <NextAuthProvider>
       {children}
-      <Toaster position="top-right" />
+      <Toaster position="bottom-center" />
     </NextAuthProvider>
   );
 }

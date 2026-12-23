@@ -179,7 +179,7 @@ export default function ContactForm() {
           </Button>
         </div>
       </form>
-      <Toaster position="top-right" />
+      <Toaster position="bottom-center" />
       <SpamBlockedModal open={blocked.open} message={blocked.message} onClose={blocked.close} />
     </>
   );

@@ -141,6 +141,38 @@ function newestFirst(studies: CaseStudy[]): CaseStudy[] {
   return [...studies].sort((a, b) => time(b) - time(a));
 }
 
+const STORYBLOK_MAX_PER_PAGE = 100;
+
+async function getAllStories<T>(params: {
+  starts_with: string;
+  sort_by?: string;
+  version: StoryblokVersion;
+  cv?: number;
+}): Promise<T[]> {
+  const stories: T[] = [];
+  let page = 1;
+
+  while (true) {
+    const { data, total } = await storyblokClient.get("cdn/stories", {
+      ...params,
+      per_page: STORYBLOK_MAX_PER_PAGE,
+      page,
+    });
+    const batch = (data.stories || []) as T[];
+    stories.push(...batch);
+
+    const reachedTotal =
+      typeof total === "number" && total > 0 && stories.length >= total;
+    if (batch.length < STORYBLOK_MAX_PER_PAGE || reachedTotal) {
+      break;
+    }
+
+    page += 1;
+  }
+
+  return stories;
+}
+
 // Fetch all case studies
 export async function getCaseStudies(): Promise<CaseStudy[]> {
   try {
@@ -396,13 +428,13 @@ export async function getDiscussProjectPage(): Promise<Service | null> {
 // Fetch all blog posts (insights)
 export async function getBlogPosts(): Promise<BlogPost[]> {
   try {
-    const { data } = await storyblokClient.get("cdn/stories", {
+    const stories = await getAllStories<BlogPost>({
       starts_with: "insights/",
       ...(await storyblokPublishedContentParams()),
       sort_by: "first_published_at:desc",
     });
 
-    return publishedStoriesOnly((data.stories || []) as BlogPost[]);
+    return publishedStoriesOnly(stories);
   } catch (error) {
     console.error("Error fetching blog posts:", error);
     return [];

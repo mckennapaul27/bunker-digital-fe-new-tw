@@ -558,7 +558,7 @@ export default function DiscussProjectForm() {
           </Button>
         </div>
       </form>
-      <Toaster position="top-right" />
+      <Toaster position="bottom-center" />
       <SpamBlockedModal
         open={blocked.open}
         message={blocked.message}
